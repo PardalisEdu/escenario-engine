@@ -1,0 +1,36 @@
+# Revisa cada cambio antes de fusionarlo: tipos, pruebas y que el paquete se construya.
+# Corre en cada pull request y en cada push a main.
+name: Revisar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  revisar:
+    name: Tipos, pruebas y construcción
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Instalar dependencias
+        run: bun install --frozen-lockfile
+
+      - name: Revisar tipos
+        run: bun run check
+
+      - name: Correr las pruebas
+        run: bun test
+
+      - name: Construir dist/
+        run: bun run construir
