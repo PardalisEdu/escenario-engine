@@ -45,7 +45,7 @@ Con **npm**, **pnpm** o **yarn** no hay que hacer nada más (hace falta tener [B
 porque la construcción lo usa):
 
 ```bash
-npm install github:tuysh/engine-game-pardalis
+npm install github:PardalisEdu/escenario-engine
 ```
 
 Con **Bun** hacen falta dos cosas en el `package.json` del proyecto que lo usa, porque Bun no corre los scripts
@@ -53,7 +53,7 @@ de una dependencia sin permiso ni instala lo que esa dependencia necesita para c
 
 ```json
 {
-  "dependencies": { "@pardalis/escenario-engine": "github:tuysh/engine-game-pardalis" },
+  "dependencies": { "@pardalis/escenario-engine": "github:PardalisEdu/escenario-engine" },
   "trustedDependencies": ["@pardalis/escenario-engine"],
   "devDependencies": { "typescript": "^7.0.2", "@types/bun": "^1.4.4", "@types/three": "^0.187.0" }
 }
@@ -62,7 +62,7 @@ de una dependencia sin permiso ni instala lo que esa dependencia necesita para c
 Después de `bun install` ya funcionan `import { crearEscenario } from '@pardalis/escenario-engine'` y
 `bunx escenario-engine validar ...`. Si `dist/` no aparece, `bun pm untrusted` dice si el script quedó bloqueado.
 
-Conviene fijar un commit (`github:tuysh/engine-game-pardalis#<commit>`) para que el motor no cambie solo.
+Conviene fijar un commit (`github:PardalisEdu/escenario-engine#<commit>`) para que el motor no cambie solo.
 
 ## Uso
 
