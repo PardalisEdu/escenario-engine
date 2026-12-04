@@ -1,5 +1,8 @@
 # escenario-engine
 
+[![Revisar](https://github.com/PardalisEdu/escenario-engine/actions/workflows/revisar.yml/badge.svg)](https://github.com/PardalisEdu/escenario-engine/actions/workflows/revisar.yml)
+[![Licencia: MPL 2.0](https://img.shields.io/badge/licencia-MPL%202.0-brightgreen.svg)](LICENSE)
+
 Motor del **modo Aventura de Pardalis**: juegos educativos libres para que niñas y niños de 1.º a 3.º de primaria
 aprendan inglés. Dibuja personajes y objetos 2D «de papel» parados dentro de un escenario 3D.
 
