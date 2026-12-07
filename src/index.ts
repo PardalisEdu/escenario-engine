@@ -11,7 +11,6 @@ export type {
   AvisoDeCinematica,
   AvisoDeDialogo,
   AvisoDeMinijuego,
-  CambiosDeVolumen,
   CambioDeEstado,
   CambioDeNivel,
   EventosDeJuego,
@@ -19,32 +18,25 @@ export type {
   InicioDeMinijuego,
   Juego,
   NombreDeEvento,
-  OpcionesDeVoz,
   PalabraMostrada,
 } from './juego.ts';
-export type { CanalDeAudio, VolumenesPorCanal } from './dominio/volumenes.ts';
 
 export type {
-  CambioDeVariable,
   CambiosDeEstado,
   LectorDeEstado,
-  OperacionConNumero,
   ValorDeEstado,
   VariablesDeEstado,
 } from './dominio/estado.ts';
 export type { Idioma } from './dominio/idioma.ts';
 export type { OrigenDeDialogo } from './aplicacion/conversacion.ts';
-export type { Partida, PartidaDeNivel } from './dominio/partida.ts';
+export type { Partida } from './dominio/partida.ts';
 
 export type {
   AnimacionDeImagen,
-  AssetsParaMinijuego,
-  AudioParaMinijuego,
   ContextoDeMinijuego,
   CuadrosDeAsset,
   ImagenAnimable,
   Minijuego,
-  OpcionesDeSonidoParaMinijuego,
   ResultadoDeMinijuego,
 } from './dominio/minijuego.ts';
 export type {

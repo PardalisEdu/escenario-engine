@@ -14,7 +14,7 @@ import type { DeclaracionDeEstado, ValorDeEstado, VariablesDeEstado } from './es
 const VERSION_DE_PARTIDA = 1;
 
 /** Lo que se guarda de un nivel ya visitado. */
-export interface PartidaDeNivel {
+interface PartidaDeNivel {
   readonly estado: VariablesDeEstado;
 }
 
