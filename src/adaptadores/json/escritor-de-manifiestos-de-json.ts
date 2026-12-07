@@ -4,7 +4,7 @@ import type { ConfiguracionDeAssets, Manifiesto } from '../../dominio/manifiesto
 import type { EscritorDeManifiestos } from '../../puertos/escritor-de-manifiestos.ts';
 import type { Lectura } from '../../puertos/lector-de-niveles.ts';
 import { convertirAssetAJson, esquemaDeConfiguracionDeAssets } from './esquema-de-manifiesto.ts';
-import { leerJsonConEsquema } from './leer-json-con-esquema.ts';
+import { leerJsonConEsquema } from './leer-json.ts';
 
 const ESPACIOS_DE_SANGRIA = 2;
 

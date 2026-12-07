@@ -21,7 +21,7 @@ import type {
 import { esquemaDeCondicion } from './esquema-de-condicion.ts';
 import { FORMAS_DE_PASOS_DE_ESCENA } from './esquema-de-pasos-de-escena.ts';
 import type { FormaDePaso } from './esquema-de-pasos-de-escena.ts';
-import { leerConEsquema } from './leer-con-esquema.ts';
+import { leerConEsquema } from './leer-json.ts';
 
 // Lo que un `pon` le hace a una variable: un valor fijo, o una suma o una resta a su número.
 const esquemaDeCambio = z.union(
