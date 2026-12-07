@@ -22,7 +22,7 @@ import type {
   OpcionesDeLinea,
   VideoPorIdioma,
 } from '../dominio/cinematica-en-codigo.ts';
-import type { EjecucionDePasos } from './ejecucion-de-pasos.ts';
+import type { EjecucionDePasos } from './ejecutar-pasos.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
 import { armarLineaDesdeCodigo } from './linea-desde-codigo.ts';
 

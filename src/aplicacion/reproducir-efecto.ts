@@ -9,7 +9,6 @@
 import type { Punto } from '../dominio/geometria.ts';
 import type { PasoDeEfecto } from '../dominio/paso.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
-import { tocarSonidoEnEscena } from './sonar-en-escena.ts';
 
 /** Una nota de la musiquita de un efecto. */
 interface Nota {
@@ -74,7 +73,11 @@ async function mostrarEfecto(nombre: string, senal: AbortSignal, piezas: PiezasD
 /** Con el sonido que el paso nombra, si lo nombra; si no, con las notas del efecto. */
 async function sonarEfecto(efecto: EfectoPorReproducir, senal: AbortSignal, piezas: PiezasDeEscena): Promise<void> {
   if (efecto.sonido !== undefined) {
-    tocarSonidoEnEscena(efecto.sonido, piezas);
+    // Un sonido que no está en los assets ya se advirtió al validar: no suena.
+    const direccion = piezas.direccionDeAsset(efecto.sonido);
+    if (direccion !== undefined) {
+      piezas.audio.tocar(direccion);
+    }
     return;
   }
   let segundosTranscurridos = 0;
