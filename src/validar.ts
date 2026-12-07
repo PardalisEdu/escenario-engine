@@ -7,10 +7,10 @@
 //   if (resultado.errores.length > 0) { ... }
 
 import { CargadorDeArchivos } from './adaptadores/archivos/cargador-de-archivos.ts';
-import { LectorDeNivelesDeJson } from './adaptadores/json/lector-de-niveles-de-json.ts';
-import { LectorDeMapasDeTiled } from './adaptadores/tiled/lector-de-mapas-de-tiled.ts';
+import { leerContenido, leerDescripcionDeNivel, leerManifiesto } from './adaptadores/json/lector-de-niveles-de-json.ts';
+import { leerMundo } from './adaptadores/tiled/lector-de-mapas-de-tiled.ts';
 // Se importa con otro nombre porque la función pública de este archivo también se llama `validarNivel`.
-import { validarNivel as validarNivelConPuertos } from './aplicacion/validar-nivel.ts';
+import { validarNivel as validarNivelConDependencias } from './aplicacion/validar-nivel.ts';
 import type { ResultadoDeValidacion } from './aplicacion/validar-nivel.ts';
 
 export { ErrorDeEscenario } from './dominio/error-de-escenario.ts';
@@ -38,15 +38,17 @@ export async function validarNivel(
   rutaDelNivel: string,
   opciones: OpcionesDeValidacion = {},
 ): Promise<ResultadoDeValidacion> {
-  const puertos = {
+  const dependencias = {
     cargador: new CargadorDeArchivos(),
-    lector: new LectorDeNivelesDeJson(),
-    lectorDeMapas: new LectorDeMapasDeTiled(),
+    leerDescripcionDeNivel,
+    leerContenido,
+    leerManifiesto,
+    leerMundo,
   };
   const pedido = {
     direccionDelNivel: rutaDelNivel,
     minijuegos: opciones.minijuegos,
     cinematicas: opciones.cinematicas,
   };
-  return validarNivelConPuertos(pedido, puertos);
+  return validarNivelConDependencias(pedido, dependencias);
 }

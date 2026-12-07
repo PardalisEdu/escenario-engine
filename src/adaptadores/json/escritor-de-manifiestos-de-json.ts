@@ -2,7 +2,7 @@
 
 import type { ConfiguracionDeAssets, Manifiesto } from '../../dominio/manifiesto.ts';
 import type { EscritorDeManifiestos } from '../../puertos/escritor-de-manifiestos.ts';
-import type { Lectura } from '../../puertos/lector-de-niveles.ts';
+import type { Lectura } from '../../dominio/lectura.ts';
 import { convertirAssetAJson, esquemaDeConfiguracionDeAssets } from './esquema-de-manifiesto.ts';
 import { leerJsonConEsquema } from './leer-json.ts';
 

@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test';
 import type { Contenido } from '../../dominio/contenido.ts';
 import type { Paso } from '../../dominio/paso.ts';
-import { LectorDeNivelesDeJson } from './lector-de-niveles-de-json.ts';
+import { leerContenido, leerDescripcionDeNivel } from './lector-de-niveles-de-json.ts';
 
 const META = { id: 'tortilleria', titulo: 'La Tortillería', personajes: { tortu: { idioma: 'es', sprite: 'spr_tortu' } } };
 
 /** Lee un contenido cuyo único diálogo son esos pasos y devuelve los pasos ya convertidos. */
 function leerPasos(pasosEnJson: unknown[]): readonly Paso[] {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     npcs: { tortu: { dialogo: [{ dice: pasosEnJson }] } },
   });
@@ -17,13 +17,13 @@ function leerPasos(pasosEnJson: unknown[]): readonly Paso[] {
 
 /** Lee un contenido que debe estar mal y devuelve sus errores. */
 function erroresDe(contenidoEnJson: unknown): readonly string[] {
-  const lectura = new LectorDeNivelesDeJson().leerContenido(contenidoEnJson);
+  const lectura = leerContenido(contenidoEnJson);
   if (lectura.tipo !== 'invalido') throw new Error('se esperaba un contenido inválido');
   return lectura.errores;
 }
 
 test('un contenido con solo "meta" se lee con todas las demás secciones vacías', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({ meta: META });
+  const lectura = leerContenido({ meta: META });
 
   const esperado: Contenido = {
     meta: { id: 'tortilleria', titulo: 'La Tortillería', personajes: { tortu: { idioma: 'es', sprite: 'spr_tortu' } } },
@@ -47,7 +47,7 @@ test('un contenido con solo "meta" se lee con todas las demás secciones vacías
 });
 
 test('el jugador y el mundo se leen con sus unidades, y lo que falta toma su valor por defecto', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     jugador: { personaje: 'tortu', velocidad: 3 },
     mundo: { pixelesPorMetro: 64, camara: { giro: 20 }, sonidos: { musica: 'mus_barrio' } },
@@ -65,7 +65,7 @@ test('el jugador y el mundo se leen con sus unidades, y lo que falta toma su val
 });
 
 test('jugador.distanciaDelAcompanante se lee en metros y debe ser un número positivo', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     jugador: { personaje: 'tortu', acompanante: 'tortu', distanciaDelAcompanante: 1.4 },
   });
@@ -242,7 +242,7 @@ test('un contenido que no es un objeto se reporta en la raíz', () => {
 });
 
 test('nivel.json se lee con sus tres rutas', () => {
-  const lectura = new LectorDeNivelesDeJson().leerDescripcionDeNivel({
+  const lectura = leerDescripcionDeNivel({
     mapa: 'mapa.tmj',
     contenido: 'contenido.json',
     assets: ['.', '../comun'],
@@ -255,13 +255,13 @@ test('nivel.json se lee con sus tres rutas', () => {
 });
 
 test('en nivel.json, sin "assets" se usa la carpeta del propio nivel', () => {
-  const lectura = new LectorDeNivelesDeJson().leerDescripcionDeNivel({ mapa: 'mapa.tmj', contenido: 'contenido.json' });
+  const lectura = leerDescripcionDeNivel({ mapa: 'mapa.tmj', contenido: 'contenido.json' });
 
   expect(lectura).toEqual({ tipo: 'leido', valor: { mapa: 'mapa.tmj', contenido: 'contenido.json', assets: ['.'] } });
 });
 
 test('en nivel.json, una ruta que falta se reporta por su nombre', () => {
-  const lectura = new LectorDeNivelesDeJson().leerDescripcionDeNivel({ mapa: 'mapa.tmj' });
+  const lectura = leerDescripcionDeNivel({ mapa: 'mapa.tmj' });
 
   expect(lectura).toEqual({
     tipo: 'invalido',
@@ -312,7 +312,7 @@ test('cada paso de escena del JSON se convierte en su forma con "tipo"', () => {
 });
 
 test('una cinemática se lee con su inicio, y sin "cuando" solo empieza si no se ha visto', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     cinematicas: {
       intro: { inicia: 'alEntrar', pasos: [{ espera: 1 }] },
@@ -375,7 +375,7 @@ test('una cinemática con un inicio desconocido explica cuáles se aceptan', () 
 });
 
 test('un plano de cámara se lee con sus medidas en metros y grados', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     mundo: { planos: { plano_sala: { mira: 'sillon', distancia: 6, altura: 2.5, giro: 20 } } },
   });
@@ -387,7 +387,7 @@ test('un plano de cámara se lee con sus medidas en metros y grados', () => {
 });
 
 test('el fondo del mundo se lee como color, y uno mal escrito es un error que dice cómo va', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({ meta: META, mundo: { fondo: '#2b1a0c' } });
+  const lectura = leerContenido({ meta: META, mundo: { fondo: '#2b1a0c' } });
   if (lectura.tipo !== 'leido') throw new Error(`no se pudo leer: ${lectura.errores.join('; ')}`);
   expect(lectura.valor.mundo.colorDeFondo).toBe('#2b1a0c');
 
@@ -423,7 +423,7 @@ test('una línea puede traer la pose de quien habla, las reacciones de quienes e
 });
 
 test('el jugador puede traer acompañante, y el paso "acompana" lo cambia o lo quita con null', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     jugador: { personaje: 'tortu', acompanante: 'bobby' },
   });
@@ -437,7 +437,7 @@ test('el jugador puede traer acompañante, y el paso "acompana" lo cambia o lo q
 });
 
 test('la voz de un personaje se lee con su tono y su velocidad, y lo que falta queda en 1', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: {
       id: 'mercado',
       titulo: 'El mercado',
@@ -473,19 +473,18 @@ test('un tono o una velocidad fuera de sus límites dice cuáles son y qué es l
 });
 
 test('mundo.franjas acepta "normales", "delgadas" y "ninguna"; otro valor es error', () => {
-  const lector = new LectorDeNivelesDeJson();
-  const delgadas = lector.leerContenido({ meta: META, mundo: { franjas: 'delgadas' } });
+  const delgadas = leerContenido({ meta: META, mundo: { franjas: 'delgadas' } });
   if (delgadas.tipo !== 'leido') throw new Error(`no se pudo leer: ${delgadas.errores.join('; ')}`);
   expect(delgadas.valor.mundo.franjas).toBe('delgadas');
 
-  const gruesas = lector.leerContenido({ meta: META, mundo: { franjas: 'gruesas' } });
+  const gruesas = leerContenido({ meta: META, mundo: { franjas: 'gruesas' } });
   expect(gruesas.tipo).toBe('invalido');
   if (gruesas.tipo !== 'invalido') return;
   expect(gruesas.errores).toEqual(['mundo.franjas: Opción inválida: se esperaba una de "normales"|"delgadas"|"ninguna"']);
 });
 
 test('un paso "efecto" puede nombrar el sonido que lo acompaña', () => {
-  const lectura = new LectorDeNivelesDeJson().leerContenido({
+  const lectura = leerContenido({
     meta: META,
     secuencias: { foto: [{ efecto: 'destello', sonido: 'sfx_foto' }, { efecto: 'magia' }] },
   });
@@ -498,8 +497,7 @@ test('un paso "efecto" puede nombrar el sonido que lo acompaña', () => {
 });
 
 test('un NPC puede llevar "senal" con su visibleCuando; otra clave dentro de "senal" es error', () => {
-  const lector = new LectorDeNivelesDeJson();
-  const lectura = lector.leerContenido({
+  const lectura = leerContenido({
     meta: META,
     npcs: { tortu: { dialogo: [], senal: { visibleCuando: 'no tengo tortillas' } } },
   });
@@ -508,7 +506,7 @@ test('un NPC puede llevar "senal" con su visibleCuando; otra clave dentro de "se
     visibleCuando: { tipo: 'no', condicion: { tipo: 'variable', nombre: 'tortillas' } },
   });
 
-  const conError = lector.leerContenido({ meta: META, npcs: { tortu: { dialogo: [], senal: { cuando: 'x' } } } });
+  const conError = leerContenido({ meta: META, npcs: { tortu: { dialogo: [], senal: { cuando: 'x' } } } });
   expect(conError.tipo).toBe('invalido');
   if (conError.tipo !== 'invalido') return;
   expect(conError.errores).toEqual(['npcs.tortu.senal: Llave desconocida: "cuando"']);

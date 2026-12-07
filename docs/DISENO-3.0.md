@@ -112,7 +112,6 @@ no ponerla (salvo `nivel`, que es obligatoria).
 | `alCargar` | `({ cargados, total }) => void` | — | Progreso de carga de las imágenes de cada nivel, para que el host dibuje su propia barra. Avisa una vez al empezar (0 de `total`) y otra por cada archivo. |
 | `senal` | `AbortSignal` | — | Cancela la creación (por ejemplo, si el componente se desmonta mientras carga). |
 | `depurar` | `boolean` | `false` | Dibuja piso, huellas y zonas, y activa la cámara libre (§9.3). |
-| `semilla` | `number` | — | Hace reproducible el azar (pruebas). |
 
 ### El objeto `juego`
 
@@ -322,7 +321,7 @@ export function Tortilleria({ elemento, config, estado, audio, assets, azar, sen
 | `config` | Lo que venga en el paso `{ "juego": ..., "config": ... }`. |
 | `estado` | Solo lectura: `obtener(nombre)`, `cumple(condicion)`. Para cambiarlo se usa `otorgar` en el resultado. |
 | `audio` | `tocar(clave, { volumen?, tono? })` (`volumen` de 0 a 1; `tono` de 0.25 a 4 es la velocidad de reproducción, y con ella la nota: `1.2` suena más agudo, para que un acierto tras otro suba de nota), `tocarTono(frecuenciaEnHertz, duracionEnSegundos)` (un «ding» sin archivo) y `decir(texto, idioma, clave?, quien?)`. `decir` devuelve una promesa que termina cuando acaba de hablar: `await audio.decir('¡Lechuga!', 'es'); await audio.decir('lettuce!', 'en');`. Solo se dice una frase a la vez: una frase nueva **corta** la que estuviera sonando. `quien` es el id de un personaje del nivel: la frase suena con su `voz` de `meta.personajes`, como sus líneas (`audio.decir('lettuce!', 'en', undefined, 'bobby')`). Una clave sin voz grabada o un `quien` que el nivel no tiene se avisan una vez por nivel y nunca lanzan un error. |
-| `azar` | `azar()` entrega un número de 0 a 1, como `Math.random`, pero sale del azar del motor: con la opción `semilla`, el minijuego también es repetible. |
+| `azar` | `azar()` entrega un número de 0 a 1, como `Math.random`. |
 | `assets` | `url(clave)` para usar imágenes del manifiesto (de una animación, su primer cuadro); `cuadros(clave)` y `animar(imagen, clave, senal?)` para las animaciones: ver «Imágenes animadas en un minijuego». |
 | `senal` | `AbortSignal`: se dispara si el host destruye el juego. El minijuego debe limpiar lo suyo. |
 | `pausado` | `true` mientras el juego está en pausa (`juego.pausar()`, la página oculta o antes del botón de inicio). Ver «Pausa en un minijuego». |

@@ -13,7 +13,6 @@
 import type { Diagnostico } from '../../dominio/diagnostico.ts';
 import type { Punto } from '../../dominio/geometria.ts';
 import type { Decorado, LugarDePersonaje, Mundo, Suelo, Telon } from '../../dominio/mundo.ts';
-import type { LectorDeMapas } from '../../puertos/lector-de-mapas.ts';
 import { aMetros } from './conversion.ts';
 import type { Conversion } from './conversion.ts';
 import { convertirDecorado, convertirPisos, convertirSuelo, convertirTelones } from './convertir-escenografia.ts';
@@ -22,64 +21,69 @@ import type { LugaresDeInteraccion } from './convertir-lugares.ts';
 import { leerMapaDeTiled } from './mapa-de-tiled.ts';
 import type { CapaDeTiled } from './mapa-de-tiled.ts';
 
-export class LectorDeMapasDeTiled implements LectorDeMapas {
-  leerMundo(json: unknown, pixelesPorMetro: number, diagnostico: Diagnostico): Mundo | undefined {
-    const mapa = leerMapaDeTiled(json);
-    if (mapa === undefined) {
-      diagnostico.errores.push(
-        'mapa: el archivo no es un mapa de Tiled en formato JSON: le falta la lista "layers"; ' +
-          'en Tiled, guárdalo con «Guardar como» y el formato .tmj',
-      );
-      return undefined;
-    }
-    const conversion: Conversion = { pixelesPorMetro, diagnostico };
-
-    let suelo: Suelo | undefined;
-    let telones: Telon[] = [];
-    let decorado: Decorado[] = [];
-    let npcs: Record<string, LugarDePersonaje> = {};
-    let pisos: Punto[][] = [];
-    let lugares: LugaresDeInteraccion = { iniciosDelJugador: [], puntos: {}, zonas: {}, salida: undefined };
-
-    for (const capa of mapa.capas) {
-      switch (capa.nombre) {
-        case 'suelo':
-          suelo = convertirSuelo(capa, conversion);
-          break;
-        case 'telones':
-          telones = convertirTelones(capa, conversion);
-          break;
-        case 'decorado':
-          decorado = convertirDecorado(capa, conversion);
-          break;
-        case 'npcs':
-          npcs = convertirNpcs(capa, conversion);
-          break;
-        case 'interaccion':
-          lugares = convertirInteraccion(capa, conversion);
-          break;
-        case 'piso':
-          pisos = convertirPisos(capa, conversion);
-          break;
-        default:
-          avisarCapaDesconocida(capa, diagnostico);
-      }
-    }
-
-    return {
-      anchoEnMetros: aMetros(mapa.anchoEnPixeles, conversion),
-      profundidadEnMetros: aMetros(mapa.altoEnPixeles, conversion),
-      suelo,
-      telones,
-      decorado,
-      npcs,
-      iniciosDelJugador: lugares.iniciosDelJugador,
-      puntos: lugares.puntos,
-      salida: lugares.salida,
-      zonas: lugares.zonas,
-      pisos,
-    };
+/**
+ * Lee el JSON de un mapa tal como llega de afuera. Las medidas del mapa vienen en píxeles
+ * y se convierten a metros con `pixelesPorMetro`.
+ *
+ * Los problemas se anotan en `diagnostico`, cada uno nombrando la capa o el objeto del mapa.
+ * Devuelve `undefined` si el archivo no es un mapa que se pueda leer.
+ */
+export function leerMundo(json: unknown, pixelesPorMetro: number, diagnostico: Diagnostico): Mundo | undefined {
+  const mapa = leerMapaDeTiled(json);
+  if (mapa === undefined) {
+    diagnostico.errores.push(
+      'mapa: el archivo no es un mapa de Tiled en formato JSON: le falta la lista "layers"; ' +
+        'en Tiled, guárdalo con «Guardar como» y el formato .tmj',
+    );
+    return undefined;
   }
+  const conversion: Conversion = { pixelesPorMetro, diagnostico };
+
+  let suelo: Suelo | undefined;
+  let telones: Telon[] = [];
+  let decorado: Decorado[] = [];
+  let npcs: Record<string, LugarDePersonaje> = {};
+  let pisos: Punto[][] = [];
+  let lugares: LugaresDeInteraccion = { iniciosDelJugador: [], puntos: {}, zonas: {}, salida: undefined };
+
+  for (const capa of mapa.capas) {
+    switch (capa.nombre) {
+      case 'suelo':
+        suelo = convertirSuelo(capa, conversion);
+        break;
+      case 'telones':
+        telones = convertirTelones(capa, conversion);
+        break;
+      case 'decorado':
+        decorado = convertirDecorado(capa, conversion);
+        break;
+      case 'npcs':
+        npcs = convertirNpcs(capa, conversion);
+        break;
+      case 'interaccion':
+        lugares = convertirInteraccion(capa, conversion);
+        break;
+      case 'piso':
+        pisos = convertirPisos(capa, conversion);
+        break;
+      default:
+        avisarCapaDesconocida(capa, diagnostico);
+    }
+  }
+
+  return {
+    anchoEnMetros: aMetros(mapa.anchoEnPixeles, conversion),
+    profundidadEnMetros: aMetros(mapa.altoEnPixeles, conversion),
+    suelo,
+    telones,
+    decorado,
+    npcs,
+    iniciosDelJugador: lugares.iniciosDelJugador,
+    puntos: lugares.puntos,
+    salida: lugares.salida,
+    zonas: lugares.zonas,
+    pisos,
+  };
 }
 
 function avisarCapaDesconocida(capa: CapaDeTiled, diagnostico: Diagnostico): void {

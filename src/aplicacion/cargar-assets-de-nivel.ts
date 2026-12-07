@@ -6,8 +6,9 @@ import type { AssetsDeNivel, ManifiestoDeCarpeta } from '../dominio/assets-de-ni
 import type { DescripcionDeNivel } from '../dominio/descripcion-de-nivel.ts';
 import type { Diagnostico } from '../dominio/diagnostico.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
+import type { Lectura } from '../dominio/lectura.ts';
 import { NOMBRE_DEL_MANIFIESTO } from '../dominio/manifiesto.ts';
-import type { LectorDeNiveles } from '../puertos/lector-de-niveles.ts';
+import type { Manifiesto } from '../dominio/manifiesto.ts';
 import { direccionDeArchivoDeAssets } from './direccion-de-asset.ts';
 import type { UbicacionDeAssets } from './direccion-de-asset.ts';
 
@@ -15,7 +16,8 @@ import type { UbicacionDeAssets } from './direccion-de-asset.ts';
 export interface PedidoDeAssets {
   readonly descripcion: DescripcionDeNivel;
   readonly ubicacion: UbicacionDeAssets;
-  readonly lector: LectorDeNiveles;
+  /** Convierte el JSON de un `assets.json` en un manifiesto, o dice qué está mal. */
+  readonly leerManifiesto: (json: unknown) => Lectura<Manifiesto>;
 }
 
 export async function cargarAssetsDeNivel(pedido: PedidoDeAssets, diagnostico: Diagnostico): Promise<AssetsDeNivel> {
@@ -36,7 +38,7 @@ export async function cargarAssetsDeNivel(pedido: PedidoDeAssets, diagnostico: D
       continue;
     }
 
-    const lectura = pedido.lector.leerManifiesto(json);
+    const lectura = pedido.leerManifiesto(json);
     if (lectura.tipo === 'invalido') {
       for (const error of lectura.errores) {
         diagnostico.errores.push(`${direccion}: ${error}`);

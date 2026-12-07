@@ -58,7 +58,7 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
         │   adaptadores/   three/   dom/   audio/   red/   archivos/   tiled/   json/   memoria/
         │        │ implementan
         │        ▼
-        │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · LectorDeNiveles · LectorDeMapas · Reloj
+        │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · Reloj
         │                  (el de depuración: PanelDeDepuracion; los de la línea de comandos: Carpetas · EscritorDeManifiestos)
         │        ▲ usan
         │        │
@@ -90,8 +90,8 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 | `adaptadores/audio/` | Web Audio y voz del navegador | `Audio`: voces, sonidos, música |
 | `adaptadores/red/` | `fetch` | `Cargador`: descarga niveles, manifiestos y assets |
 | `adaptadores/archivos/` | Archivos del disco (`node:fs`) | `Cargador` y `Carpetas` para la línea de comandos |
-| `adaptadores/json/` | Zod | `LectorDeNiveles`: convierte el JSON de `nivel.json`, del contenido y de `assets.json` en tipos del dominio. `EscritorDeManifiestos`: escribe `assets.json` |
-| `adaptadores/tiled/` | Formato `.tmj` | `LectorDeMapas`: convierte el mapa de Tiled en el `Mundo` del dominio (sin Zod: revisa el JSON a mano) |
+| `adaptadores/json/` | Zod | Funciones `leerDescripcionDeNivel`, `leerContenido` y `leerManifiesto`: convierten el JSON de `nivel.json`, del contenido y de `assets.json` en tipos del dominio (no son un puerto: `crear.ts`, `validar.ts` y `cli.ts` se las entregan a `validarNivel`). `EscritorDeManifiestos`: escribe `assets.json` |
+| `adaptadores/tiled/` | Formato `.tmj` | Función `leerMundo`: convierte el mapa de Tiled en el `Mundo` del dominio (sin Zod: revisa el JSON a mano; tampoco es un puerto) |
 | `adaptadores/memoria/` | Ninguna | Versiones falsas de cada puerto, para las pruebas |
 
 ### Reglas de dependencia

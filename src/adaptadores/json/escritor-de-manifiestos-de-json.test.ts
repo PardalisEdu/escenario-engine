@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import type { Manifiesto } from '../../dominio/manifiesto.ts';
 import { EscritorDeManifiestosDeJson } from './escritor-de-manifiestos-de-json.ts';
-import { LectorDeNivelesDeJson } from './lector-de-niveles-de-json.ts';
+import { leerManifiesto } from './lector-de-niveles-de-json.ts';
 
 const MANIFIESTO: Manifiesto = {
   vo_hola: { tipo: 'audio', archivo: 'voz/vo_hola.mp3' },
@@ -38,13 +38,13 @@ test('el manifiesto se escribe con las claves en orden alfabético y los nombres
 test('lo que se escribe se vuelve a leer igual', () => {
   const texto = new EscritorDeManifiestosDeJson().redactarManifiesto(MANIFIESTO);
 
-  const lectura = new LectorDeNivelesDeJson().leerManifiesto(JSON.parse(texto));
+  const lectura = leerManifiesto(JSON.parse(texto));
 
   expect(lectura).toEqual({ tipo: 'leido', valor: MANIFIESTO });
 });
 
 test('un manifiesto con una ruta que sale de la carpeta no se acepta', () => {
-  const lectura = new LectorDeNivelesDeJson().leerManifiesto({
+  const lectura = leerManifiesto({
     spr_mama: { tipo: 'imagen', archivo: '../../secreto.svg', ancho: 110, alto: 170 },
     remoto: { tipo: 'audio', archivo: 'https://otro-sitio.com/a.mp3' },
   });
@@ -57,7 +57,7 @@ test('un manifiesto con una ruta que sale de la carpeta no se acepta', () => {
 });
 
 test('un asset de un tipo desconocido no se acepta', () => {
-  const lectura = new LectorDeNivelesDeJson().leerManifiesto({ modelo: { tipo: 'modelo3d', archivo: 'casa.glb' } });
+  const lectura = leerManifiesto({ modelo: { tipo: 'modelo3d', archivo: 'casa.glb' } });
 
   expect(lectura.tipo).toBe('invalido');
 });

@@ -135,8 +135,7 @@ export interface ContextoDeMinijuego {
   readonly assets: AssetsParaMinijuego;
   /**
    * El azar del motor: cada llamada entrega un número mayor o igual a 0 y menor que 1, como `Math.random`.
-   * Un host puede entregar otro azar (por ejemplo, uno repetible para pruebas); por eso conviene usarlo
-   * en vez de `Math.random`.
+   * Hoy es `Math.random`; usar este campo deja un solo lugar para cambiarlo.
    */
   readonly azar: () => number;
   /** Se dispara si el host destruye el juego. El minijuego debe limpiar lo suyo. */

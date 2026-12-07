@@ -8,16 +8,19 @@
 //   5. assets: cada carpeta de assets tiene su manifiesto, y existe cada imagen y voz que se nombra
 
 import { crearDiagnostico } from '../dominio/diagnostico.ts';
+import type { Contenido } from '../dominio/contenido.ts';
+import type { DescripcionDeNivel } from '../dominio/descripcion-de-nivel.ts';
 import type { Diagnostico } from '../dominio/diagnostico.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
+import type { Lectura } from '../dominio/lectura.ts';
+import type { Manifiesto } from '../dominio/manifiesto.ts';
+import type { Mundo } from '../dominio/mundo.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import { revisarAssetsDelMundo } from '../dominio/revisar-assets-del-mundo.ts';
 import { revisarAssets } from '../dominio/revisar-assets.ts';
 import { revisarCruce } from '../dominio/revisar-cruce.ts';
 import { revisarEnlaces } from '../dominio/revisar-enlaces.ts';
 import type { Cargador } from '../puertos/cargador.ts';
-import type { LectorDeMapas } from '../puertos/lector-de-mapas.ts';
-import type { LectorDeNiveles } from '../puertos/lector-de-niveles.ts';
 import { cargarAssetsDeNivel } from './cargar-assets-de-nivel.ts';
 
 export interface PedidoDeValidacion {
@@ -31,10 +34,24 @@ export interface PedidoDeValidacion {
   readonly raizDeAssets?: string;
 }
 
-export interface PuertosParaValidar {
+/**
+ * Lo que `validarNivel` necesita de afuera: el cargador y las funciones que convierten cada archivo,
+ * tal como llega, en tipos del dominio. Las entradas (`crear.ts`, `validar.ts`) entregan las de verdad;
+ * las pruebas, funciones simples.
+ */
+export interface DependenciasParaValidar {
   readonly cargador: Cargador;
-  readonly lector: LectorDeNiveles;
-  readonly lectorDeMapas: LectorDeMapas;
+  /** Lee el JSON de un `nivel.json`. */
+  readonly leerDescripcionDeNivel: (json: unknown) => Lectura<DescripcionDeNivel>;
+  /** Lee el JSON de un archivo de contenido. Cada error lleva la ruta del problema dentro del archivo. */
+  readonly leerContenido: (json: unknown) => Lectura<Contenido>;
+  /** Lee el JSON de un manifiesto de assets (`assets.json`). */
+  readonly leerManifiesto: (json: unknown) => Lectura<Manifiesto>;
+  /**
+   * Lee el JSON de un mapa; las medidas vienen en píxeles y se pasan a metros con `pixelesPorMetro`.
+   * Anota los problemas en `diagnostico` y devuelve `undefined` si el archivo no es un mapa que se pueda leer.
+   */
+  readonly leerMundo: (json: unknown, pixelesPorMetro: number, diagnostico: Diagnostico) => Mundo | undefined;
 }
 
 export interface ResultadoDeValidacion {
@@ -46,13 +63,13 @@ export interface ResultadoDeValidacion {
 
 export async function validarNivel(
   pedido: PedidoDeValidacion,
-  puertos: PuertosParaValidar,
+  dependencias: DependenciasParaValidar,
 ): Promise<ResultadoDeValidacion> {
   const diagnostico = crearDiagnostico();
   let nivel: Nivel | undefined;
 
   try {
-    nivel = await leerYRevisar(pedido, puertos, diagnostico);
+    nivel = await leerYRevisar(pedido, dependencias, diagnostico);
   } catch (error) {
     // Un archivo que no se pudo traer es un problema del nivel y se reporta con los demás.
     // Cualquier otro error es una falla del motor y no se esconde.
@@ -69,13 +86,13 @@ export async function validarNivel(
 /** Devuelve el nivel, o `undefined` si una fase anotó errores y no tiene caso seguir. */
 async function leerYRevisar(
   pedido: PedidoDeValidacion,
-  puertos: PuertosParaValidar,
+  dependencias: DependenciasParaValidar,
   diagnostico: Diagnostico,
 ): Promise<Nivel | undefined> {
   const direccionDelNivel = pedido.direccionDelNivel;
 
-  const jsonDelNivel = await puertos.cargador.cargarJson(direccionDelNivel);
-  const lecturaDelNivel = puertos.lector.leerDescripcionDeNivel(jsonDelNivel);
+  const jsonDelNivel = await dependencias.cargador.cargarJson(direccionDelNivel);
+  const lecturaDelNivel = dependencias.leerDescripcionDeNivel(jsonDelNivel);
   if (lecturaDelNivel.tipo === 'invalido') {
     for (const error of lecturaDelNivel.errores) {
       diagnostico.errores.push(`${direccionDelNivel}: ${error}`);
@@ -84,9 +101,9 @@ async function leerYRevisar(
   }
   const descripcion = lecturaDelNivel.valor;
 
-  const direccionDelContenido = puertos.cargador.resolverJuntoA(direccionDelNivel, descripcion.contenido);
-  const jsonDelContenido = await puertos.cargador.cargarJson(direccionDelContenido);
-  const lecturaDelContenido = puertos.lector.leerContenido(jsonDelContenido);
+  const direccionDelContenido = dependencias.cargador.resolverJuntoA(direccionDelNivel, descripcion.contenido);
+  const jsonDelContenido = await dependencias.cargador.cargarJson(direccionDelContenido);
+  const lecturaDelContenido = dependencias.leerContenido(jsonDelContenido);
   if (lecturaDelContenido.tipo === 'invalido') {
     diagnostico.errores.push(...lecturaDelContenido.errores);
     return undefined;
@@ -96,16 +113,17 @@ async function leerYRevisar(
   revisarEnlaces(contenido, { minijuegos: pedido.minijuegos, cinematicas: pedido.cinematicas }, diagnostico);
   if (diagnostico.errores.length > 0) return undefined;
 
-  const direccionDelMapa = puertos.cargador.resolverJuntoA(direccionDelNivel, descripcion.mapa);
-  const jsonDelMapa = await puertos.cargador.cargarJson(direccionDelMapa);
-  const mundo = puertos.lectorDeMapas.leerMundo(jsonDelMapa, contenido.mundo.pixelesPorMetro, diagnostico);
+  const direccionDelMapa = dependencias.cargador.resolverJuntoA(direccionDelNivel, descripcion.mapa);
+  const jsonDelMapa = await dependencias.cargador.cargarJson(direccionDelMapa);
+  const mundo = dependencias.leerMundo(jsonDelMapa, contenido.mundo.pixelesPorMetro, diagnostico);
   if (mundo === undefined || diagnostico.errores.length > 0) return undefined;
 
   revisarCruce(contenido, mundo, diagnostico);
   if (diagnostico.errores.length > 0) return undefined;
 
-  const ubicacion = { direccionDelNivel, raizDeAssets: pedido.raizDeAssets, cargador: puertos.cargador };
-  const assets = await cargarAssetsDeNivel({ descripcion, ubicacion, lector: puertos.lector }, diagnostico);
+  const ubicacion = { direccionDelNivel, raizDeAssets: pedido.raizDeAssets, cargador: dependencias.cargador };
+  const pedidoDeAssets = { descripcion, ubicacion, leerManifiesto: dependencias.leerManifiesto };
+  const assets = await cargarAssetsDeNivel(pedidoDeAssets, diagnostico);
   if (diagnostico.errores.length > 0) return undefined;
 
   revisarAssets(contenido, assets, diagnostico);

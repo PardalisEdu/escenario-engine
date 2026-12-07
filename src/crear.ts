@@ -9,10 +9,10 @@ import { leerSiSePrefiereMenosMovimiento } from './adaptadores/dom/preferencia-d
 import { RelojDelNavegador } from './adaptadores/dom/reloj-del-navegador.ts';
 import { VideoDelNavegador } from './adaptadores/dom/video-del-navegador.ts';
 import { vigilarLaVisibilidadDeLaPagina } from './adaptadores/dom/visibilidad-de-la-pagina.ts';
-import { LectorDeNivelesDeJson } from './adaptadores/json/lector-de-niveles-de-json.ts';
+import { leerContenido, leerDescripcionDeNivel, leerManifiesto } from './adaptadores/json/lector-de-niveles-de-json.ts';
 import { CargadorDeRed } from './adaptadores/red/cargador-de-red.ts';
 import { EscenarioDeThree } from './adaptadores/three/escenario-de-three.ts';
-import { LectorDeMapasDeTiled } from './adaptadores/tiled/lector-de-mapas-de-tiled.ts';
+import { leerMundo } from './adaptadores/tiled/lector-de-mapas-de-tiled.ts';
 import { JuegoEnCurso } from './aplicacion/juego-en-curso.ts';
 import { leerNivelPorJugar } from './aplicacion/leer-nivel-por-jugar.ts';
 import type { FuenteDeNiveles, NivelPorJugar } from './aplicacion/leer-nivel-por-jugar.ts';
@@ -215,7 +215,7 @@ async function empezarElPrimerNivel(
 
 /** Los niveles se leen de la red y se validan con los minijuegos y las cinemáticas que registró el host. */
 function crearFuenteDeNiveles(opciones: OpcionesDeEscenario, cargador: CargadorDeRed): FuenteDeNiveles {
-  const lectores = { cargador, lector: new LectorDeNivelesDeJson(), lectorDeMapas: new LectorDeMapasDeTiled() };
+  const dependencias = { cargador, leerDescripcionDeNivel, leerContenido, leerManifiesto, leerMundo };
   return {
     niveles: opciones.niveles ?? {},
     leerNivel: (direccionDelNivel) => {
@@ -225,7 +225,7 @@ function crearFuenteDeNiveles(opciones: OpcionesDeEscenario, cargador: CargadorD
         cinematicas: Object.keys(opciones.cinematicas ?? {}),
         raizDeAssets: opciones.raizDeAssets,
       };
-      return validarNivel(pedido, lectores);
+      return validarNivel(pedido, dependencias);
     },
   };
 }
