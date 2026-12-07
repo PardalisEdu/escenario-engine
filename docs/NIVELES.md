@@ -3,10 +3,6 @@
 Referencia para quien dibuja mapas y escribe diálogos. El ejemplo completo está en
 [`ejemplo/niveles/barrio/`](../ejemplo/niveles/barrio).
 
-> **Estado:** todo lo que este documento describe ya se lee, se valida y se puede jugar: caminar, hablar con
-> personajes y objetos, elegir opciones, minijuegos, efectos, comentarios de las zonas, música, cinemáticas,
-> y pasar de un nivel a otro.
-
 Un nivel es **una carpeta** con estos archivos, que se unen por `id` y por clave:
 
 | Archivo | Responde | Lo edita |
@@ -20,6 +16,7 @@ Mover algo en Tiled nunca rompe un diálogo, y cambiar un diálogo nunca rompe u
 
 Los dos ejemplos del repositorio se juegan uno tras otro: [`casa`](../ejemplo/niveles/casa) (un nivel sin jugador:
 solo una cinemática de entrada que termina saliendo al barrio) y [`barrio`](../ejemplo/niveles/barrio).
+La API para el host (opciones, eventos, minijuegos) está en [`DISENO-3.0.md`](DISENO-3.0.md).
 
 > **Principios de Pardalis que todo nivel respeta:** nada requiere leer (todo texto lleva `audio` o se dice con voz
 > sintetizada, y las opciones llevan `imagen`); nunca castigar (un minijuego sin éxito lleva a un diálogo amable, `siNo`);
@@ -458,6 +455,7 @@ Quien reacciona debe estar en el escenario.
 ### Pasos de escena
 
 Mueven la cámara y a los personajes. Nacieron para las cinemáticas, pero sirven igual dentro de cualquier diálogo.
+Su equivalente en código está en [`DISENO-3.0.md` §7.2](DISENO-3.0.md).
 
 | Paso | Ejemplo | Qué hace |
 | --- | --- | --- |
@@ -712,8 +710,7 @@ secuencia de arriba deja los ojos abiertos cinco cuadros y los cierra uno; a `"f
 casi dos segundos abiertos y un instante cerrados. Cada número es el del archivo; nombrar uno que no existe
 es error. Sin `secuencia`, los cuadros pasan del primero al último.
 
-Los minijuegos usan las mismas animaciones, con el mismo ritmo y la misma secuencia: `assets.animar(img, clave)`
-mueve un `<img>` (ver `docs/DISENO-3.0.md` §6, «Imágenes animadas en un minijuego»).
+Los minijuegos usan las mismas animaciones: ver [`DISENO-3.0.md` §6](DISENO-3.0.md), «Imágenes animadas en un minijuego».
 
 El generador avisa si un SVG enlaza archivos externos (una foto, una fuente): al usarse en el juego no se cargan.
 
@@ -772,34 +769,9 @@ Y los de las cinemáticas y los pasos de escena:
 ⚠ cinematicas.intro.pasos[1]: "tommy_sentado" es una imagen fija y el paso no lleva "repite": no se alcanzará a ver; agrega "repite": true para dejar al personaje con ese dibujo
 ```
 
-### Cómo se juega
-
-| Para… | Con dedo o ratón | Con teclado |
-| --- | --- | --- |
-| Caminar | Tocar un lugar del piso | Mantener oprimida `W` `A` `S` `D` o una flecha (rodea lo pequeño que estorba) |
-| Hablar con alguien o usar un objeto | Tocarlo: el jugador camina hasta ahí | — |
-| Hablar con quien se tiene a la mano | — | `E`, `Enter` o la barra espaciadora |
-| Seguir un diálogo | Tocar la pantalla | `Enter` o la barra espaciadora |
-| Elegir una opción | Tocar su tarjeta | Las teclas `1` a `9`; o `Enter`, la barra espaciadora o `Tab` para llegar a la primera tarjeta, `Tab` hasta la que se quiere y otra vez `Enter` o la barra |
-| Saltar una cinemática | Tocar el botón de saltar | `Tab` hasta el botón y `Enter` |
-
-Si el foco está en un botón, un enlace, un campo o algo con `role="button"` o `role="dialog"` (los del tablero
-del host, los de un minijuego, las tarjetas), `Enter` y la barra espaciadora oprimen ese botón: el motor no
-las toma para hablar ni para seguir el diálogo. `E` sigue sirviendo para hablar, salvo dentro de un
-minijuego o de un diálogo del host, que tapan a quien está detrás; ahí tampoco las flechas mueven al jugador.
-
-Con las tarjetas de un `elige` a la vista y el foco en ningún lado, `Enter` o la barra espaciadora no eligen:
-llevan el foco a la primera tarjeta (se ve su marco), y la segunda vez la eligen. Así quien venía siguiendo el
-diálogo con `Enter` sigue con la misma tecla, pero un `Enter` de más no escoge algo sin querer. Por lo mismo,
-`Enter` y la barra descansan medio segundo al salir las tarjetas y al enfocar una: dos oprimidas seguidas, de
-prisa, no eligen la primera. Una tecla que se queda oprimida tampoco elige: hay que soltarla y oprimirla otra vez. `Tab` también va
-directo a la primera tarjeta (con mayúsculas, a la última), antes que los botones del host.
-
-Después de que un toque, `Enter` o la barra espaciadora cierran la última línea de una plática o de una escena,
-hablar descansa medio segundo: el segundo toque (o la segunda tecla) de un doble toque no empieza otra plática
-con quien quedó debajo del dedo o con quien está a la mano, casi siempre el acompañante.
-
 ### Verlo en la demo
+
+Los controles del jugador (tocar, teclado, elegir opciones) están en [`DISENO-3.0.md` §9.5](DISENO-3.0.md).
 
 ```bash
 bun ejemplo/servidor.ts     # y abrir http://localhost:3000

@@ -370,7 +370,6 @@ bun ejemplo/servidor.ts     # la demo, en http://localhost:3000
 En la dirección de la demo, `?nivel=barrio` entra directo a ese nivel y `&depurar` muestra las guías del mapa
 y activa la cámara libre (tecla `C`).
 
-Los comandos de demo se documentan aquí conforme se agreguen.
 Usa Bun para todo; no Node, npm ni vitest. Ver `CLAUDE.md`.
 
 **Antes de dar un cambio por terminado:**
