@@ -8,14 +8,14 @@
 
 import { z } from 'zod';
 import type { Asset, ConfiguracionDeAssets, Manifiesto } from '../../dominio/manifiesto.ts';
-import { esImagenDePixeles, esRutaSeguraDeAsset } from '../../dominio/ruta-de-asset.ts';
+import { MENSAJE_SOLO_SVG, esRutaSeguraDeAsset, extensionDe } from '../../dominio/ruta-de-asset.ts';
 
 const esquemaDeRuta = z.string().refine(esRutaSeguraDeAsset, {
   error: 'ruta no permitida: debe ser relativa a la carpeta de assets, sin ".." y sin ser una URL',
 });
 
-const esquemaDeRutaDeImagen = esquemaDeRuta.refine((ruta) => !esImagenDePixeles(ruta), {
-  error: 'el motor solo acepta imágenes SVG; conviértela a .svg',
+const esquemaDeRutaDeImagen = esquemaDeRuta.refine((ruta) => extensionDe(ruta) === '.svg', {
+  error: MENSAJE_SOLO_SVG,
 });
 
 const esquemaDeTamano = z.number().positive();

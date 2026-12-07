@@ -65,6 +65,7 @@ test('el tipo de un archivo sale de su extensión', () => {
 test('las imágenes de píxeles se reconocen para rechazarlas, aunque no tengan tipo de asset', () => {
   expect(esImagenDePixeles('fondo.webp')).toBe(true);
   expect(esImagenDePixeles('img/Fondo.PNG')).toBe(true);
+  expect(esImagenDePixeles('img/foto.jpg')).toBe(true);
   expect(esImagenDePixeles('img/fondo.svg')).toBe(false);
   expect(tipoDeArchivoDeAsset('fondo.png')).toBeUndefined();
 });

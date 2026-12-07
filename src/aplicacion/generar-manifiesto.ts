@@ -23,9 +23,7 @@ import {
 } from '../dominio/manifiesto.ts';
 import type { ConfiguracionDeAssets, Manifiesto } from '../dominio/manifiesto.ts';
 import { enlacesExternosDeSvg, medirSvg } from '../dominio/medir-svg.ts';
-import { esImagenDePixeles, tipoDeArchivoDeAsset } from '../dominio/ruta-de-asset.ts';
-
-const MENSAJE_SOLO_SVG = 'el motor solo acepta imágenes SVG; conviértela a .svg';
+import { MENSAJE_SOLO_SVG, esImagenDePixeles, tipoDeArchivoDeAsset } from '../dominio/ruta-de-asset.ts';
 
 /**
  * Lo que `generarManifiesto` necesita de afuera: cómo recorrer la carpeta y cómo leer la configuración.

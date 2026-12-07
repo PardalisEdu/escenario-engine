@@ -56,6 +56,9 @@ a metros del escenario, igual que a las imágenes. Un personaje dibujado de 160 
 Solo `piso` es obligatoria. Otra capa da advertencia, salvo que lleve la propiedad booleana `ignorar` marcada
 (por ejemplo, notas del equipo).
 
+Una imagen PNG, JPG o WebP dentro de la carpeta del nivel impide generar `assets.json`. Los bocetos van fuera de
+esa carpeta, o dentro de una carpeta oculta (su nombre empieza con punto, como `.bocetos/`): el generador no la recorre.
+
 ### Catálogo de decorado
 
 La clase de un objeto de `decorado` dice cómo se dibuja:
@@ -672,7 +675,7 @@ niveles/
 
 | Tipo | Archivos | Notas |
 | --- | --- | --- |
-| Imagen | `.svg` (único formato de imagen: un `.png` o `.webp` es error) | Un SVG debe traer `viewBox` (o `width` y `height`): de ahí sale su tamaño. |
+| Imagen | `.svg` (único formato de imagen: un `.png` o `.webp` es error, y un `assets.json` que apunte a otra extensión no se acepta) | Un SVG debe traer `viewBox` (o `width` y `height`): de ahí sale su tamaño. |
 | Animación | `clave_1.svg`, `clave_2.svg`… | Dos o más imágenes numeradas se agrupan solas en la animación `clave`, en orden numérico. Todos los cuadros deben medir lo mismo. |
 | Audio | `.mp3`, `.ogg`, `.wav`, `.m4a` | Voces, sonidos y música. |
 | Video | `.mp4` | H.264 + AAC, que funciona en iPad y en Chrome. Suena junto con la música que esté puesta: si el video trae su propio sonido, conviene que el nivel no tenga música en ese momento. |

@@ -16,6 +16,9 @@ const TIPO_POR_EXTENSION: Readonly<Record<string, 'imagen' | 'audio' | 'video'>>
 // Imágenes que no son SVG. No son assets válidos: se rechazan con un error en vez de ignorarse sin avisar.
 const EXTENSIONES_DE_IMAGEN_DE_PIXELES = ['.png', '.webp', '.jpg', '.jpeg', '.gif', '.avif', '.bmp'];
 
+/** Lo que se dice cuando una imagen no es SVG. */
+export const MENSAJE_SOLO_SVG = 'el motor solo acepta imágenes SVG; conviértela a .svg';
+
 // Una barra normal o invertida. Sirve para separar las carpetas de una ruta escrita en cualquier sistema.
 const SEPARADOR_DE_CARPETAS = /[\\/]/;
 
