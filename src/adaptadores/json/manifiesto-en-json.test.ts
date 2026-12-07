@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import type { Manifiesto } from '../../dominio/manifiesto.ts';
-import { EscritorDeManifiestosDeJson } from './escritor-de-manifiestos-de-json.ts';
 import { leerManifiesto } from './lector-de-niveles-de-json.ts';
+import { leerConfiguracionDeAssets, redactarManifiesto } from './manifiesto-en-json.ts';
 
 const MANIFIESTO: Manifiesto = {
   vo_hola: { tipo: 'audio', archivo: 'voz/vo_hola.mp3' },
@@ -17,7 +17,7 @@ const MANIFIESTO: Manifiesto = {
 };
 
 test('el manifiesto se escribe con las claves en orden alfabético y los nombres del archivo', () => {
-  const texto = new EscritorDeManifiestosDeJson().redactarManifiesto(MANIFIESTO);
+  const texto = redactarManifiesto(MANIFIESTO);
 
   expect(JSON.parse(texto)).toEqual({
     intro_tele: { tipo: 'video', archivo: 'video/intro_tele.mp4' },
@@ -36,7 +36,7 @@ test('el manifiesto se escribe con las claves en orden alfabético y los nombres
 });
 
 test('lo que se escribe se vuelve a leer igual', () => {
-  const texto = new EscritorDeManifiestosDeJson().redactarManifiesto(MANIFIESTO);
+  const texto = redactarManifiesto(MANIFIESTO);
 
   const lectura = leerManifiesto(JSON.parse(texto));
 
@@ -63,13 +63,13 @@ test('un asset de un tipo desconocido no se acepta', () => {
 });
 
 test('assets.config.json se lee como velocidades por animación', () => {
-  const lectura = new EscritorDeManifiestosDeJson().leerConfiguracion({ fps: { tommy_tele: 4 } });
+  const lectura = leerConfiguracionDeAssets({ fps: { tommy_tele: 4 } });
 
   expect(lectura).toEqual({ tipo: 'leido', valor: { cuadrosPorSegundo: { tommy_tele: 4 }, secuencias: {} } });
 });
 
 test('assets.config.json con una velocidad que no es un número positivo no se acepta', () => {
-  const lectura = new EscritorDeManifiestosDeJson().leerConfiguracion({ fps: { tommy_tele: 0 } });
+  const lectura = leerConfiguracionDeAssets({ fps: { tommy_tele: 0 } });
 
   expect(lectura).toEqual({
     tipo: 'invalido',
@@ -78,7 +78,7 @@ test('assets.config.json con una velocidad que no es un número positivo no se a
 });
 
 test('la configuración puede traer la secuencia de cuadros de una animación', () => {
-  const lectura = new EscritorDeManifiestosDeJson().leerConfiguracion({ secuencia: { spr_pardi: [1, 1, 2] } });
+  const lectura = leerConfiguracionDeAssets({ secuencia: { spr_pardi: [1, 1, 2] } });
 
   expect(lectura).toEqual({ tipo: 'leido', valor: { cuadrosPorSegundo: {}, secuencias: { spr_pardi: [1, 1, 2] } } });
 });

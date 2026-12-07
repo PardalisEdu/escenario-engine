@@ -59,7 +59,7 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
         │        │ implementan
         │        ▼
         │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · Reloj
-        │                  (el de depuración: PanelDeDepuracion; los de la línea de comandos: Carpetas · EscritorDeManifiestos)
+        │                  (y el de depuración: PanelDeDepuracion)
         │        ▲ usan
         │        │
         │   aplicacion/    cargar un nivel · ejecutar pasos · cinemáticas · minijuegos · guardar
@@ -89,8 +89,8 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 | `adaptadores/dom/` | DOM y CSS | `Interfaz`: globos, opciones, tarjetas, botones, franjas de cine; `Video`; `Controles` del teclado; `Reloj` del navegador; `PanelDeDepuracion` |
 | `adaptadores/audio/` | Web Audio y voz del navegador | `Audio`: voces, sonidos, música |
 | `adaptadores/red/` | `fetch` | `Cargador`: descarga niveles, manifiestos y assets |
-| `adaptadores/archivos/` | Archivos del disco (`node:fs`) | `Cargador` y `Carpetas` para la línea de comandos |
-| `adaptadores/json/` | Zod | Funciones `leerDescripcionDeNivel`, `leerContenido` y `leerManifiesto`: convierten el JSON de `nivel.json`, del contenido y de `assets.json` en tipos del dominio (no son un puerto: `crear.ts`, `validar.ts` y `cli.ts` se las entregan a `validarNivel`). `EscritorDeManifiestos`: escribe `assets.json` |
+| `adaptadores/archivos/` | Archivos del disco (`node:fs`) | `Cargador` para la línea de comandos, y las funciones `listarArchivos`, `leerArchivo` y `escribirTexto` con las que `cli.ts` recorre y escribe una carpeta de assets (no son un puerto) |
+| `adaptadores/json/` | Zod | Funciones `leerDescripcionDeNivel`, `leerContenido` y `leerManifiesto`: convierten el JSON de `nivel.json`, del contenido y de `assets.json` en tipos del dominio (no son un puerto: `crear.ts`, `validar.ts` y `cli.ts` se las entregan a `validarNivel`). Funciones `leerConfiguracionDeAssets` y `redactarManifiesto`: leen `assets.config.json` y escriben `assets.json` (tampoco son un puerto: `cli.ts` se las entrega a `generarManifiesto` y guarda el resultado) |
 | `adaptadores/tiled/` | Formato `.tmj` | Función `leerMundo`: convierte el mapa de Tiled en el `Mundo` del dominio (sin Zod: revisa el JSON a mano; tampoco es un puerto) |
 | `adaptadores/memoria/` | Ninguna | Versiones falsas de cada puerto, para las pruebas |
 

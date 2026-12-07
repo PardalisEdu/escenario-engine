@@ -2,9 +2,11 @@
 // Línea de comandos del motor: valida niveles y genera manifiestos de assets, sin navegador.
 // Corre en Bun y en Node. Uso: `escenario-engine ayuda`.
 //
-import { CarpetasDeDisco } from './adaptadores/archivos/carpetas-de-disco.ts';
-import { EscritorDeManifiestosDeJson } from './adaptadores/json/escritor-de-manifiestos-de-json.ts';
+import { escribirTexto, leerArchivo, listarArchivos } from './adaptadores/archivos/carpetas-de-disco.ts';
+import { leerConfiguracionDeAssets, redactarManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
 import { generarManifiesto } from './aplicacion/generar-manifiesto.ts';
+import { ErrorDeEscenario } from './dominio/error-de-escenario.ts';
+import { NOMBRE_DEL_MANIFIESTO } from './dominio/manifiesto.ts';
 import { interpretarComando, TEXTO_DE_AYUDA } from './aplicacion/interpretar-comando.ts';
 import { redactarInformeDeAssets, redactarInformeDeValidacion } from './aplicacion/informes.ts';
 import { validarNivel } from './validar.ts';
@@ -46,8 +48,18 @@ async function validar(rutaDelNivel: string, registros: OpcionesDeValidacion): P
 }
 
 async function generarAssets(carpeta: string): Promise<number> {
-  const puertos = { carpetas: new CarpetasDeDisco(), escritor: new EscritorDeManifiestosDeJson() };
-  const resultado = await generarManifiesto(carpeta, puertos);
+  const dependencias = { listarArchivos, leerArchivo, leerConfiguracion: leerConfiguracionDeAssets };
+  let resultado = await generarManifiesto(carpeta, dependencias);
+
+  if (resultado.manifiesto !== undefined) {
+    try {
+      await escribirTexto(carpeta, NOMBRE_DEL_MANIFIESTO, redactarManifiesto(resultado.manifiesto));
+    } catch (error) {
+      // Un archivo que no se pudo escribir se informa como los demás problemas; otro error es una falla del motor.
+      if (!(error instanceof ErrorDeEscenario)) throw error;
+      resultado = { ...resultado, errores: [...resultado.errores, ...error.problemas], manifiesto: undefined };
+    }
+  }
 
   for (const linea of redactarInformeDeAssets(carpeta, resultado)) {
     console.log(linea);
