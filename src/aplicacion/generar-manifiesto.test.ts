@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import type { ConfiguracionDeAssets } from '../dominio/manifiesto.ts';
-import { generarManifiesto } from './generar-manifiesto.ts';
+import { generarManifiesto, generarYEscribirManifiesto } from './generar-manifiesto.ts';
 
 /** El contenido de un archivo falso: texto, o bytes para imágenes como PNG. */
 type ContenidoDeArchivo = string | Uint8Array;
@@ -49,7 +49,7 @@ test('genera el manifiesto con imágenes medidas, audio y video, e ignora lo que
   const resultado = await generarManifiesto('niveles/casa', dependencias);
 
   const { manifiesto, ...informe } = resultado;
-  expect(informe).toEqual({ errores: [], advertencias: [], cantidadDeAssets: 3, animaciones: [] });
+  expect(informe).toEqual({ errores: [], advertencias: [] });
   expect(manifiesto).toEqual({
     spr_mama: { tipo: 'imagen', archivo: 'img/spr_mama.svg', anchoEnPixeles: 110, altoEnPixeles: 170 },
     intro_tele: { tipo: 'video', archivo: 'video/intro_tele.mp4' },
@@ -80,7 +80,7 @@ test('las imágenes numeradas salen como animación, con la velocidad de assets.
   });
 });
 
-test('un SVG sin viewBox es un error y entonces no se escribe el manifiesto', async () => {
+test('un SVG sin viewBox es un error y entonces no se entrega manifiesto', async () => {
   const dependencias = crearDependencias({
     'niveles/casa': {
       'img/spr_mama.svg': svgDe(110, 170),
@@ -95,8 +95,6 @@ test('un SVG sin viewBox es un error y entonces no se escribe el manifiesto', as
       'img/sin_medidas.svg: el SVG no tiene viewBox (ni width y height); agrégale un viewBox para saber su tamaño',
     ],
     advertencias: [],
-    cantidadDeAssets: 0,
-    animaciones: [],
   });
   expect(resultado.manifiesto).toBeUndefined();
 });
@@ -111,7 +109,7 @@ test('una imagen PNG dañada es un error', async () => {
   ]);
 });
 
-test('un SVG que enlaza archivos externos da advertencia, pero el manifiesto se escribe', async () => {
+test('un SVG que enlaza archivos externos da advertencia, pero el manifiesto se entrega igual', async () => {
   const dependencias = crearDependencias({
     'niveles/casa': { 'img/cartel.svg': '<svg viewBox="0 0 10 10"><image href="foto.png"/></svg>' },
   });
@@ -122,8 +120,6 @@ test('un SVG que enlaza archivos externos da advertencia, pero el manifiesto se 
     errores: [],
     advertencias: ['img/cartel.svg: el SVG enlaza archivos externos (foto.png); al usarse como textura no se cargan'],
     manifiesto: { cartel: { tipo: 'imagen', archivo: 'img/cartel.svg', anchoEnPixeles: 10, altoEnPixeles: 10 } },
-    cantidadDeAssets: 1,
-    animaciones: [],
   });
 });
 
@@ -135,8 +131,6 @@ test('una carpeta que no existe se reporta como error', async () => {
   expect(resultado).toEqual({
     errores: ['no existe la carpeta niveles/no_existe'],
     advertencias: [],
-    cantidadDeAssets: 0,
-    animaciones: [],
   });
 });
 
@@ -157,7 +151,7 @@ test('un assets.config.json con otra forma se reporta con el nombre del archivo'
   expect(resultado.errores).toEqual(['assets.config.json: falta cuadrosPorSegundo']);
 });
 
-test('el resultado lista las animaciones que se formaron, para que una inesperada se note', async () => {
+test('las imágenes numeradas del mismo nombre quedan como una sola animación en el manifiesto', async () => {
   const dependencias = crearDependencias({
     'niveles/casa': {
       'img/tele_1.svg': svgDe(40, 30),
@@ -168,5 +162,59 @@ test('el resultado lista las animaciones que se formaron, para que una inesperad
 
   const resultado = await generarManifiesto('niveles/casa', dependencias);
 
-  expect(resultado.animaciones).toEqual([{ clave: 'tele', cantidadDeCuadros: 2, cuadrosPorSegundo: 8 }]);
+  expect(Object.keys(resultado.manifiesto!).sort()).toEqual(['spr_mama', 'tele']);
+  expect(resultado.manifiesto!.tele!.tipo).toBe('animacion');
+});
+
+/** Dependencias para `generarYEscribirManifiesto`: anota lo que se escribió en vez de tocar el disco. */
+function crearDependenciasParaEscribir(
+  archivosPorCarpeta: Parameters<typeof crearDependencias>[0],
+) {
+  const escrituras: { carpeta: string; ruta: string; texto: string }[] = [];
+  return {
+    escrituras,
+    dependencias: {
+      ...crearDependencias(archivosPorCarpeta),
+      redactarManifiesto: (manifiesto: object) => `manifiesto con ${Object.keys(manifiesto).length} assets`,
+      async escribirTexto(carpeta: string, ruta: string, texto: string): Promise<void> {
+        escrituras.push({ carpeta, ruta, texto });
+      },
+    },
+  };
+}
+
+test('sin errores, el manifiesto se escribe como assets.json en la carpeta', async () => {
+  const { dependencias, escrituras } = crearDependenciasParaEscribir({
+    'niveles/casa': { 'img/spr_mama.svg': svgDe(1, 1) },
+  });
+
+  const resultado = await generarYEscribirManifiesto('niveles/casa', dependencias);
+
+  expect(resultado.errores).toEqual([]);
+  expect(resultado.manifiesto).toBeDefined();
+  expect(escrituras).toEqual([{ carpeta: 'niveles/casa', ruta: 'assets.json', texto: 'manifiesto con 1 assets' }]);
+});
+
+test('con errores no se escribe nada', async () => {
+  const { dependencias, escrituras } = crearDependenciasParaEscribir({
+    'niveles/casa': { 'img/sin_medidas.svg': '<svg xmlns="http://www.w3.org/2000/svg"></svg>' },
+  });
+
+  const resultado = await generarYEscribirManifiesto('niveles/casa', dependencias);
+
+  expect(resultado.errores).toHaveLength(1);
+  expect(resultado.manifiesto).toBeUndefined();
+  expect(escrituras).toEqual([]);
+});
+
+test('si escribir falla con un ErrorDeEscenario, es un error del resultado y no hay manifiesto', async () => {
+  const { dependencias } = crearDependenciasParaEscribir({ 'niveles/casa': { 'img/spr_mama.svg': svgDe(1, 1) } });
+  dependencias.escribirTexto = async () => {
+    throw new ErrorDeEscenario(['no se pudo escribir niveles/casa/assets.json: sin permiso']);
+  };
+
+  const resultado = await generarYEscribirManifiesto('niveles/casa', dependencias);
+
+  expect(resultado.errores).toEqual(['no se pudo escribir niveles/casa/assets.json: sin permiso']);
+  expect(resultado.manifiesto).toBeUndefined();
 });

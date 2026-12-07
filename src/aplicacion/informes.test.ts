@@ -1,5 +1,15 @@
 import { expect, test } from 'bun:test';
+import type { Asset, Manifiesto } from '../dominio/manifiesto.ts';
 import { redactarInformeDeAssets, redactarInformeDeValidacion } from './informes.ts';
+
+/** Un manifiesto con tantos audios como se pida; al informe solo le importa cuántos assets hay. */
+function crearManifiestoDeAudios(cantidad: number): Manifiesto {
+  const manifiesto: Record<string, Asset> = {};
+  for (let i = 1; i <= cantidad; i++) {
+    manifiesto[`vo_${i}`] = { tipo: 'audio', archivo: `voz/vo_${i}.mp3` };
+  }
+  return manifiesto;
+}
 
 test('un nivel sin problemas se informa en una sola línea', () => {
   const lineas = redactarInformeDeValidacion('niveles/casa/nivel.json', { errores: [], advertencias: [] });
@@ -34,7 +44,7 @@ test('un solo error se cuenta en singular', () => {
 });
 
 test('un manifiesto generado se informa con cuántos assets quedaron', () => {
-  const lineas = redactarInformeDeAssets('niveles/casa', { errores: [], advertencias: [], cantidadDeAssets: 12, animaciones: [] });
+  const lineas = redactarInformeDeAssets('niveles/casa', { errores: [], advertencias: [], manifiesto: crearManifiestoDeAudios(12) });
 
   expect(lineas).toEqual(['✓ niveles/casa/assets.json generado (12 assets, 0 advertencias)']);
 });
@@ -43,8 +53,7 @@ test('las advertencias van antes y no impiden generar', () => {
   const lineas = redactarInformeDeAssets('niveles/casa', {
     errores: [],
     advertencias: ['img/cartel.svg: enlaza archivos externos'],
-    cantidadDeAssets: 1,
-    animaciones: [],
+    manifiesto: crearManifiestoDeAudios(1),
   });
 
   expect(lineas).toEqual([
@@ -57,8 +66,6 @@ test('con errores se dice que el archivo no se generó', () => {
   const lineas = redactarInformeDeAssets('niveles/casa', {
     errores: ['img/a.svg: el SVG no tiene viewBox'],
     advertencias: [],
-    cantidadDeAssets: 0,
-    animaciones: [],
   });
 
   expect(lineas).toEqual([
@@ -71,8 +78,16 @@ test('cada animación que se formó se lista con sus cuadros y su velocidad', ()
   const lineas = redactarInformeDeAssets('niveles/casa', {
     errores: [],
     advertencias: [],
-    cantidadDeAssets: 3,
-    animaciones: [{ clave: 'tele', cantidadDeCuadros: 2, cuadrosPorSegundo: 2 }],
+    manifiesto: {
+      ...crearManifiestoDeAudios(2),
+      tele: {
+        tipo: 'animacion',
+        cuadros: ['img/tele_1.svg', 'img/tele_2.svg'],
+        cuadrosPorSegundo: 2,
+        anchoEnPixeles: 40,
+        altoEnPixeles: 30,
+      },
+    },
   });
 
   expect(lineas).toEqual([

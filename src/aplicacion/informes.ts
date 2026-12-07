@@ -2,6 +2,7 @@
 // un manifiesto de assets. Cada uno devuelve las líneas de texto; quien llama decide dónde imprimirlas.
 
 import { NOMBRE_DEL_MANIFIESTO } from '../dominio/manifiesto.ts';
+import type { Manifiesto } from '../dominio/manifiesto.ts';
 import type { ResultadoDeGenerar } from './generar-manifiesto.ts';
 import type { ResultadoDeValidacion } from './validar-nivel.ts';
 
@@ -60,9 +61,9 @@ export function redactarInformeDeAssets(carpeta: string, resultado: ResultadoDeG
     lineas.push(`✗ ${error}`);
   }
 
-  for (const animacion of resultado.animaciones) {
-    const cuantosCuadros = contarConPlural(animacion.cantidadDeCuadros, 'cuadro', 'cuadros');
-    lineas.push(`• animación "${animacion.clave}": ${cuantosCuadros} a ${animacion.cuadrosPorSegundo} por segundo`);
+  // Sin manifiesto (hubo errores) no hay animaciones que listar.
+  if (resultado.manifiesto !== undefined) {
+    lineas.push(...describirAnimaciones(resultado.manifiesto));
   }
 
   const archivo = `${carpeta}/${NOMBRE_DEL_MANIFIESTO}`;
@@ -72,8 +73,21 @@ export function redactarInformeDeAssets(carpeta: string, resultado: ResultadoDeG
     const cuantosErrores = contarConPlural(resultado.errores.length, 'error', 'errores');
     lineas.push(`✗ ${archivo} no se generó (${cuantosErrores}, ${cuantasAdvertencias})`);
   } else {
-    const cuantosAssets = contarConPlural(resultado.cantidadDeAssets, 'asset', 'assets');
+    const cantidadDeAssets = resultado.manifiesto === undefined ? 0 : Object.keys(resultado.manifiesto).length;
+    const cuantosAssets = contarConPlural(cantidadDeAssets, 'asset', 'assets');
     lineas.push(`✓ ${archivo} generado (${cuantosAssets}, ${cuantasAdvertencias})`);
+  }
+  return lineas;
+}
+
+/** Una línea por animación del manifiesto, en orden alfabético. */
+function describirAnimaciones(manifiesto: Manifiesto): string[] {
+  const lineas: string[] = [];
+  for (const clave of Object.keys(manifiesto).sort()) {
+    const asset = manifiesto[clave]!; // `clave` viene de `Object.keys`, así que existe
+    if (asset.tipo !== 'animacion') continue;
+    const cuantosCuadros = contarConPlural(asset.cuadros.length, 'cuadro', 'cuadros');
+    lineas.push(`• animación "${clave}": ${cuantosCuadros} a ${asset.cuadrosPorSegundo} por segundo`);
   }
   return lineas;
 }

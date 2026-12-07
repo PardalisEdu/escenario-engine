@@ -1,6 +1,6 @@
 // Caso de uso: armar el manifiesto `assets.json` de una carpeta de assets (docs/DISENO-3.0.md §8.1).
-// Es lo que hace `escenario-engine assets <carpeta>`. No escribe nada: devuelve el manifiesto y la línea de
-// comandos (`cli.ts`) lo guarda en el disco.
+// Es lo que hace `escenario-engine assets <carpeta>`. `generarManifiesto` no escribe nada: devuelve el
+// manifiesto. `generarYEscribirManifiesto` además lo guarda como `assets.json` en la carpeta.
 //
 // Pasos:
 //   1. lista los archivos de la carpeta y sus subcarpetas
@@ -19,6 +19,7 @@ import type { Lectura } from '../dominio/lectura.ts';
 import {
   CONFIGURACION_DE_ASSETS_VACIA,
   NOMBRE_DE_LA_CONFIGURACION_DE_ASSETS,
+  NOMBRE_DEL_MANIFIESTO,
 } from '../dominio/manifiesto.ts';
 import type { ConfiguracionDeAssets, Manifiesto } from '../dominio/manifiesto.ts';
 import { medirImagen } from '../dominio/medir-imagen.ts';
@@ -38,11 +39,12 @@ export interface DependenciasParaGenerar {
   readonly leerConfiguracion: (json: unknown) => Lectura<ConfiguracionDeAssets>;
 }
 
-/** Una animación que el generador formó al agrupar imágenes numeradas. */
-export interface AnimacionGenerada {
-  readonly clave: string;
-  readonly cantidadDeCuadros: number;
-  readonly cuadrosPorSegundo: number;
+/** Además de lo anterior, `generarYEscribirManifiesto` necesita redactar el manifiesto y guardarlo. */
+export interface DependenciasParaGenerarYEscribir extends DependenciasParaGenerar {
+  /** El texto completo del archivo `assets.json` para ese manifiesto. */
+  readonly redactarManifiesto: (manifiesto: Manifiesto) => string;
+  /** Crea o reemplaza un archivo de texto dentro de la carpeta. Rechaza con `ErrorDeEscenario` si no puede. */
+  readonly escribirTexto: (carpeta: string, ruta: string, texto: string) => Promise<void>;
 }
 
 export interface ResultadoDeGenerar {
@@ -50,16 +52,29 @@ export interface ResultadoDeGenerar {
   readonly advertencias: readonly string[];
   /** El manifiesto armado. Solo existe si no hubo errores. */
   readonly manifiesto?: Manifiesto;
-  /** Cuántos assets quedaron en el manifiesto. Es 0 si hubo errores, porque entonces no hay manifiesto. */
-  readonly cantidadDeAssets: number;
-  /**
-   * Las animaciones que quedaron en el manifiesto, en orden alfabético. Se informan una por una para que
-   * una animación que nadie quiso (imágenes distintas con nombre numerado) se note al momento.
-   * Vacía si hubo errores.
-   */
-  readonly animaciones: readonly AnimacionGenerada[];
 }
 
+/**
+ * Genera el manifiesto y lo escribe como `assets.json` en la carpeta. Si hubo errores no escribe nada.
+ * Si escribir falla, el problema se suma a los errores y el resultado queda sin manifiesto.
+ */
+export async function generarYEscribirManifiesto(
+  carpeta: string,
+  dependencias: DependenciasParaGenerarYEscribir,
+): Promise<ResultadoDeGenerar> {
+  const resultado = await generarManifiesto(carpeta, dependencias);
+  if (resultado.manifiesto === undefined) return resultado;
+
+  try {
+    const texto = dependencias.redactarManifiesto(resultado.manifiesto);
+    await dependencias.escribirTexto(carpeta, NOMBRE_DEL_MANIFIESTO, texto);
+  } catch (error) {
+    // Un archivo que no se pudo escribir se informa como los demás problemas; otro error es una falla del motor.
+    if (!(error instanceof ErrorDeEscenario)) throw error;
+    return { errores: [...resultado.errores, ...error.problemas], advertencias: resultado.advertencias };
+  }
+  return resultado;
+}
 
 export async function generarManifiesto(
   carpeta: string,
@@ -78,15 +93,9 @@ export async function generarManifiesto(
   }
 
   if (diagnostico.errores.length > 0 || manifiesto === undefined) {
-    return { errores: diagnostico.errores, advertencias: diagnostico.advertencias, cantidadDeAssets: 0, animaciones: [] };
+    return { errores: diagnostico.errores, advertencias: diagnostico.advertencias };
   }
-  return {
-    errores: [],
-    advertencias: diagnostico.advertencias,
-    manifiesto,
-    cantidadDeAssets: Object.keys(manifiesto).length,
-    animaciones: listarAnimaciones(manifiesto),
-  };
+  return { errores: [], advertencias: diagnostico.advertencias, manifiesto };
 }
 
 /** Arma el manifiesto de la carpeta. Si se anotaron errores, devuelve `undefined`. */
@@ -105,16 +114,6 @@ async function armar(
   diagnostico.advertencias.push(...armado.advertencias);
   if (diagnostico.errores.length > 0) return undefined;
   return armado.manifiesto;
-}
-
-function listarAnimaciones(manifiesto: Manifiesto): AnimacionGenerada[] {
-  const animaciones: AnimacionGenerada[] = [];
-  for (const clave of Object.keys(manifiesto).sort()) {
-    const asset = manifiesto[clave]!; // `clave` viene de `Object.keys`, así que existe
-    if (asset.tipo !== 'animacion') continue;
-    animaciones.push({ clave, cantidadDeCuadros: asset.cuadros.length, cuadrosPorSegundo: asset.cuadrosPorSegundo });
-  }
-  return animaciones;
 }
 
 /** Lee `assets.config.json`. Si no existe, o si está mal (y entonces anota el error), no hay ajustes. */
