@@ -22,7 +22,7 @@ import { jugarNivel } from './jugar-nivel.ts';
 import { leerNivelPorJugar } from './leer-nivel-por-jugar.ts';
 import type { NivelPorJugar } from './leer-nivel-por-jugar.ts';
 import type { AvisosDelNivel, NivelEnJuego } from './nivel-en-juego.ts';
-import { PartidaEnCurso } from './partida-en-curso.ts';
+import { PartidaEnCurso } from '../dominio/partida-en-curso.ts';
 import type { PiezasDelJuegoEnCurso } from './piezas-del-juego-en-curso.ts';
 import type { VocesDelNivel } from './voces-del-nivel.ts';
 

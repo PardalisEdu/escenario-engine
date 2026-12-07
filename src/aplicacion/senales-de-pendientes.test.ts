@@ -6,7 +6,7 @@ import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/contenido.ts';
 import { crearEstadoDeNivel } from '../dominio/estado.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { ImagenDeEscena } from '../puertos/escenario.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import { Reparto } from './reparto.ts';
 import { SenalesDePendientes } from './senales-de-pendientes.ts';
 

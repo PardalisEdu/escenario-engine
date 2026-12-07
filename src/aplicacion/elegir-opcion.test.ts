@@ -8,7 +8,7 @@ import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/contenido.ts';
 import { crearEstadoDeNivel } from '../dominio/estado.ts';
 import type { Opcion } from '../dominio/paso.ts';
 import { elegirOpcion } from './elegir-opcion.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 import { Reparto } from './reparto.ts';
 import { VocesDelNivel } from './voces-del-nivel.ts';

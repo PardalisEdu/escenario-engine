@@ -9,7 +9,7 @@
 
 import type { AlVolver, Contenido } from '../dominio/contenido.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 export interface EjecucionDePasos {
   readonly contenido: Contenido;

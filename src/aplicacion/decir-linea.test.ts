@@ -10,7 +10,7 @@ import { crearEstadoDeNivel } from '../dominio/estado.ts';
 import type { PalabraDeVocabulario, PasoDeLinea } from '../dominio/paso.ts';
 import type { ImagenDeEscena } from '../puertos/escenario.ts';
 import { decirLinea } from './decir-linea.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 import { Reparto } from './reparto.ts';
 import { VocesDelNivel } from './voces-del-nivel.ts';

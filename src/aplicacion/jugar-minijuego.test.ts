@@ -7,7 +7,7 @@ import { RelojDeMemoria } from '../adaptadores/memoria/reloj-de-memoria.ts';
 import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/contenido.ts';
 import { crearEstadoDeNivel, valorDe } from '../dominio/estado.ts';
 import type { AnimacionDeImagen, ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '../dominio/minijuego.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import { jugarMinijuego } from './jugar-minijuego.ts';
 import type { CierreDeMinijuego } from './jugar-minijuego.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';

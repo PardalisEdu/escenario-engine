@@ -1,8 +1,8 @@
 // Hasta dónde llega, sobre el piso, el dibujo de un objeto del decorado. Sirve para poner encima de él
 // las señales de la interfaz (el aviso de «a la mano», la estrellita de lo pendiente).
 
-import type { Decorado } from '../dominio/mundo.ts';
-import type { Nivel } from '../dominio/nivel.ts';
+import type { Decorado } from './mundo.ts';
+import type { Nivel } from './nivel.ts';
 
 /** A qué altura va una señal sobre un objeto pintado en el piso, que no tiene altura propia. */
 const ALTURA_SOBRE_LO_PINTADO_EN_EL_PISO_EN_METROS = 0.5;

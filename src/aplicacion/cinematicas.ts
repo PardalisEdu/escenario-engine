@@ -26,7 +26,7 @@ import type { EjecucionDePasos } from './ejecucion-de-pasos.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
 import { EscenaEnCodigo } from './escena-en-codigo.ts';
 import type { LugaresParaCodigo } from './escena-en-codigo.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import { IniciosDeCinematicas } from './inicios-de-cinematicas.ts';
 
 export interface PiezasDeCinematicas {

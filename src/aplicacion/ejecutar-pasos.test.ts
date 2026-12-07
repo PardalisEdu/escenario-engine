@@ -7,7 +7,7 @@ import type { Paso } from '../dominio/paso.ts';
 import type { ResultadoDeMinijuego } from '../dominio/minijuego.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 const CONTENIDO: Contenido = {
   meta: {

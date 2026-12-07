@@ -13,8 +13,8 @@ import type { Interactuable } from '../dominio/interactuable-cercano.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { Escenario, LugarEnPantalla } from '../puertos/escenario.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
-import { calcularAlturaDelDecorado } from './altura-del-decorado.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import { calcularAlturaDelDecorado } from '../dominio/altura-del-decorado.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { Reparto } from './reparto.ts';
 
 /**

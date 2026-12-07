@@ -5,9 +5,9 @@
 // aunque ese nivel todavía esté cargando: si el juego se cierra en ese momento, continúa allá
 // y no en un nivel intermedio que ya no tiene nada que hacer.
 
-import type { DeclaracionDeEstado, VariablesDeEstado, VariablesSeparadas } from '../dominio/estado.ts';
-import { actualizarPartida, conCompartidas, conElJugadorEn, variablesParaJugar } from '../dominio/partida.ts';
-import type { Partida } from '../dominio/partida.ts';
+import type { DeclaracionDeEstado, VariablesDeEstado, VariablesSeparadas } from './estado.ts';
+import { actualizarPartida, conCompartidas, conElJugadorEn, variablesParaJugar } from './partida.ts';
+import type { Partida } from './partida.ts';
 
 export class PartidaEnCurso {
   /** La partida tal como quedó la última vez que se dejó un nivel. `undefined` = todavía no se deja ninguno. */

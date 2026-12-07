@@ -10,7 +10,7 @@ import { puntoDentroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { Conversacion } from './conversacion.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 export interface PiezasDeLaSalida {
   readonly nivel: Nivel;

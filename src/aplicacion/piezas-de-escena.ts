@@ -12,7 +12,7 @@ import type { Escenario, ImagenDeEscena } from '../puertos/escenario.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
 import type { CuadrosDeAsset, Minijuego } from '../dominio/minijuego.ts';
 import type { Reloj } from '../puertos/reloj.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { CierreDeMinijuego } from './jugar-minijuego.ts';
 import type { Reparto } from './reparto.ts';
 import type { VocesDelNivel } from './voces-del-nivel.ts';

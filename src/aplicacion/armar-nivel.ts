@@ -18,7 +18,7 @@ import { ComentariosDeZona } from './comentarios-de-zona.ts';
 import { decirLinea } from './decir-linea.ts';
 import { buscarCuadrosDeAsset, buscarDireccionDeAsset } from './direccion-de-asset.ts';
 import { EscenasDelNivel } from './escenas-del-nivel.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import { Exploracion } from './exploracion.ts';
 import { FlechaDeSalida } from './flecha-de-salida.ts';
 import { FundidoDePantalla } from './fundido-de-pantalla.ts';

@@ -3,8 +3,8 @@
 // El estado del dominio (`EstadoDeNivel`) nunca cambia: cada cambio produce uno nuevo.
 // Esta clase es quien recuerda cuál es el actual.
 
-import { calcularCambios, conCambios, objetivosRecienCumplidos, valorDe } from '../dominio/estado.ts';
-import type { CambiosDeEstado, EstadoDeNivel, ValorDeEstado, VariablesDeEstado } from '../dominio/estado.ts';
+import { calcularCambios, conCambios, objetivosRecienCumplidos, valorDe } from './estado.ts';
+import type { CambiosDeEstado, EstadoDeNivel, ValorDeEstado, VariablesDeEstado } from './estado.ts';
 
 export class EstadoEnJuego {
   private estadoActual: EstadoDeNivel;

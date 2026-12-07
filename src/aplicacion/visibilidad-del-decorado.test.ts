@@ -3,7 +3,7 @@ import { EscenarioDeMemoria } from '../adaptadores/memoria/escenario-de-memoria.
 import { leerCondicionDeTexto } from '../dominio/condicion.ts';
 import { crearEstadoDeNivel } from '../dominio/estado.ts';
 import type { Decorado } from '../dominio/mundo.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import { VisibilidadDelDecorado } from './visibilidad-del-decorado.ts';
 
 /** Una banca que siempre se ve, el letrero de las verduras (se quita al comprarlas) y una flecha del final. */

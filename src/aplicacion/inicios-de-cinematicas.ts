@@ -7,7 +7,7 @@ import { tieneValor } from '../dominio/estado.ts';
 import { puntoDentroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Zona } from '../dominio/mundo.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 export interface PiezasDeLosInicios {
   readonly contenido: Contenido;

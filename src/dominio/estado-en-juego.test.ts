@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { crearEstadoDeNivel, valorDe } from '../dominio/estado.ts';
+import { crearEstadoDeNivel, valorDe } from './estado.ts';
 import { EstadoEnJuego } from './estado-en-juego.ts';
 
 const ESTADO_INICIAL = crearEstadoDeNivel({ objetivos: ['tortillas', 'aguacates'], variables: ['globo'], lista: {} });

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import type { DeclaracionDeEstado } from '../dominio/estado.ts';
-import type { Partida } from '../dominio/partida.ts';
+import type { DeclaracionDeEstado } from './estado.ts';
+import type { Partida } from './partida.ts';
 import { PartidaEnCurso } from './partida-en-curso.ts';
 
 const SIN_COMPARTIDAS: DeclaracionDeEstado = { objetivos: [], variables: [], lista: {} };
