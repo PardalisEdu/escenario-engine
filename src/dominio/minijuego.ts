@@ -6,7 +6,7 @@ import type { CambiosDeEstado, LectorDeEstado } from './estado.ts';
 import type { Idioma } from './idioma.ts';
 
 /** Cómo tocar un sonido desde un minijuego. */
-interface OpcionesDeSonidoParaMinijuego {
+export interface OpcionesDeSonidoParaMinijuego {
   /** De 0 a 1, antes de aplicar el volumen de los efectos que eligió el host. `undefined` = 1. */
   readonly volumen?: number;
   /** De 0.25 a 4: qué tan rápido (y agudo) suena. `undefined` = 1, como está grabado. */

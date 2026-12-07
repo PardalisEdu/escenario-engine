@@ -13,15 +13,18 @@ export type {
   AvisoDeMinijuego,
   CambioDeEstado,
   CambioDeNivel,
+  CambiosDeVolumen,
   EventosDeJuego,
   FinDeMinijuego,
   InicioDeMinijuego,
   Juego,
   NombreDeEvento,
+  OpcionesDeVoz,
   PalabraMostrada,
 } from './juego.ts';
 
 export type {
+  CambioDeVariable,
   CambiosDeEstado,
   LectorDeEstado,
   ValorDeEstado,
@@ -30,13 +33,17 @@ export type {
 export type { Idioma } from './dominio/idioma.ts';
 export type { OrigenDeDialogo } from './aplicacion/conversacion.ts';
 export type { Partida } from './dominio/partida.ts';
+export type { VolumenesPorCanal } from './dominio/volumenes.ts';
 
 export type {
   AnimacionDeImagen,
+  AssetsParaMinijuego,
+  AudioParaMinijuego,
   ContextoDeMinijuego,
   CuadrosDeAsset,
   ImagenAnimable,
   Minijuego,
+  OpcionesDeSonidoParaMinijuego,
   ResultadoDeMinijuego,
 } from './dominio/minijuego.ts';
 export type {
