@@ -19,7 +19,7 @@ export const DISTANCIA_DEL_ACOMPANANTE_POR_DEFECTO_EN_METROS = 0.9;
  * Cuánto más que su distancia debe alejarse el otro para que quien sigue empiece a caminar.
  * Con la distancia por defecto, empieza a caminar cuando el otro está a más de metro y medio.
  */
-export const MARGEN_PARA_EMPEZAR_A_SEGUIR_EN_METROS = 0.6;
+const MARGEN_PARA_EMPEZAR_A_SEGUIR_EN_METROS = 0.6;
 
 /**
  * Qué tan atrás del otro se para quien sigue: el ángulo entre «justo a su lado» y su lugar.
@@ -39,7 +39,7 @@ const GRADOS_POR_MEDIA_VUELTA = 180;
 export type Lado = -1 | 1;
 
 /** Cómo sigue quien sigue. */
-export interface ManeraDeSeguir {
+interface ManeraDeSeguir {
   /** A qué distancia del otro se queda, en metros. */
   readonly distanciaEnMetros: number;
   /** De qué lado del otro va. */
@@ -57,7 +57,7 @@ export function debeEmpezarASeguir(posicion: Punto, posicionDelOtro: Punto, dist
 }
 
 /** `true` si quien sigue está delante del otro, tan pegado de lado que su dibujo lo tapa. */
-export function tapaAlOtro(posicion: Punto, posicionDelOtro: Punto): boolean {
+function tapaAlOtro(posicion: Punto, posicionDelOtro: Punto): boolean {
   const estaMasCercaDeLaCamara = posicion.y > posicionDelOtro.y;
   const separacionDeLado = Math.abs(posicion.x - posicionDelOtro.x);
   return estaMasCercaDeLaCamara && separacionDeLado < SEPARACION_DE_LADO_QUE_TAPA_EN_METROS;

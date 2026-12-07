@@ -17,10 +17,10 @@ import { estanCompletosLosObjetivos, numeroDe, tieneValor, valorDe } from './est
 import type { EstadoDeNivel } from './estado.ts';
 
 /** Cómo se compara el número de una variable con otro número. Se escribe igual que en el nivel. */
-export type OperadorDeComparacion = '>=' | '<=' | '>' | '<' | '=';
+type OperadorDeComparacion = '>=' | '<=' | '>' | '<' | '=';
 
 /** Compara el número de una variable con un número fijo. Ejemplo: `dinero >= 10`. */
-export interface CondicionDeComparacion {
+interface CondicionDeComparacion {
   readonly tipo: 'comparacion';
   readonly nombre: string;
   readonly operador: OperadorDeComparacion;

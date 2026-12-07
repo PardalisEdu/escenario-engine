@@ -19,7 +19,7 @@ const GRADOS_DE_MEDIA_VUELTA = 180;
 const GRADOS_DE_UNA_VUELTA = 360;
 
 /** Lo que se arrastró el ratón, en puntos de CSS. Hacia la derecha y hacia abajo son positivos. */
-export interface Arrastre {
+interface Arrastre {
   readonly haciaLaDerechaEnPuntos: number;
   readonly haciaAbajoEnPuntos: number;
 }

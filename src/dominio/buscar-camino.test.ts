@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { buscarCamino, elTramoEstaLibre } from './buscar-camino.ts';
+import { buscarCamino } from './buscar-camino.ts';
 import type { Punto } from './geometria.ts';
 import { crearMapaDeCaminos } from './rejilla-de-caminos.ts';
 import { esCaminable } from './terreno.ts';
@@ -12,11 +12,19 @@ const CALLE_CON_PUESTO: Terreno = {
 };
 const MAPA = crearMapaDeCaminos(CALLE_CON_PUESTO);
 
-/** Recorre el camino tramo por tramo y dice si todos están libres. */
+const PASO_AL_REVISAR_UN_TRAMO_EN_METROS = 0.05;
+
+/** Recorre el camino tramo por tramo, pisando cada 5 cm, y dice si todo el recorrido es caminable. */
 function todosLosTramosEstanLibres(desde: Punto, puntos: readonly Punto[], terreno: Terreno): boolean {
   let anterior = desde;
   for (const punto of puntos) {
-    if (!elTramoEstaLibre(anterior, punto, terreno)) return false;
+    const largo = Math.hypot(punto.x - anterior.x, punto.y - anterior.y);
+    const cantidadDePasos = Math.ceil(largo / PASO_AL_REVISAR_UN_TRAMO_EN_METROS);
+    for (let paso = 1; paso <= cantidadDePasos; paso++) {
+      const avance = paso / cantidadDePasos;
+      const sobreElTramo = { x: anterior.x + (punto.x - anterior.x) * avance, y: anterior.y + (punto.y - anterior.y) * avance };
+      if (!esCaminable(sobreElTramo, terreno)) return false;
+    }
     anterior = punto;
   }
   return true;
@@ -75,8 +83,12 @@ test('quien está fuera del piso no tiene camino que buscar', () => {
   expect(buscarCamino({ x: -5, y: 1 }, { x: 9, y: 1 }, MAPA)).toBeUndefined();
 });
 
-test('un tramo está libre solo si no cruza un obstáculo ni sale del piso', () => {
-  expect(elTramoEstaLibre({ x: 1, y: 3.5 }, { x: 9, y: 3.5 }, CALLE_CON_PUESTO)).toBe(true);
-  expect(elTramoEstaLibre({ x: 1, y: 1 }, { x: 9, y: 1 }, CALLE_CON_PUESTO)).toBe(false);
-  expect(elTramoEstaLibre({ x: 1, y: 1 }, { x: 1, y: 6 }, CALLE_CON_PUESTO)).toBe(false);
+test('un tramo en línea recta solo se usa si no cruza un obstáculo ni sale del piso', () => {
+  const libre = buscarCamino({ x: 1, y: 3.5 }, { x: 9, y: 3.5 }, MAPA);
+  const detrasDelPuesto = buscarCamino({ x: 1, y: 1 }, { x: 9, y: 1 }, MAPA);
+  const haciaFueraDelPiso = buscarCamino({ x: 1, y: 1 }, { x: 1, y: 6 }, MAPA);
+
+  expect(libre?.puntos).toEqual([{ x: 9, y: 3.5 }]);
+  expect(detrasDelPuesto?.puntos.length).toBeGreaterThan(1);
+  expect(haciaFueraDelPiso?.puntos).not.toEqual([{ x: 1, y: 6 }]);
 });

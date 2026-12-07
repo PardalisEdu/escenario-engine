@@ -5,12 +5,12 @@
 //   "secuencia": { "spr_pardi": [1, 1, 1, 1, 1, 2] }     cinco cuadros con los ojos abiertos y uno cerrados
 
 /** Un archivo numerado de una animación: `spr_pardi_2.svg` es el número 2. */
-export interface CuadroNumerado {
+interface CuadroNumerado {
   readonly numero: number;
   readonly ruta: string;
 }
 
-export interface CuadrosEnSecuencia {
+interface CuadrosEnSecuencia {
   /** Las rutas de los cuadros, en el orden en que pasan. */
   readonly rutas: readonly string[];
   /** Un mensaje por cada número de la secuencia que no es el de ningún archivo. */

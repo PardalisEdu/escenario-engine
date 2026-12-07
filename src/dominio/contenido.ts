@@ -21,7 +21,7 @@ export interface Personaje {
 }
 
 /** Los datos generales del nivel. */
-export interface MetaDeNivel {
+interface MetaDeNivel {
   readonly id: string;
   readonly titulo: string;
   /** Personajes por id. */
@@ -91,7 +91,7 @@ export interface Plano extends AjustesDeCamara {
 }
 
 /** Los sonidos generales del nivel. */
-export interface SonidosDelMundo {
+interface SonidosDelMundo {
   /** Clave de la música de fondo, que se repite mientras se juega. `undefined` = el nivel no lleva música. */
   readonly musica?: string;
 }
@@ -99,7 +99,7 @@ export interface SonidosDelMundo {
 export const VELOCIDAD_DEL_JUGADOR_POR_DEFECTO = 2.4; // metros por segundo: el paso de alguien que camina sin prisa
 
 /** El fondo de un nivel que no dice otro: un cielo claro. */
-export const COLOR_DE_FONDO_POR_DEFECTO = '#bfe6f5';
+const COLOR_DE_FONDO_POR_DEFECTO = '#bfe6f5';
 
 export const AJUSTES_DEL_MUNDO_POR_DEFECTO: AjustesDelMundo = {
   pixelesPorMetro: 100,

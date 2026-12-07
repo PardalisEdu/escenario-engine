@@ -11,26 +11,26 @@ export interface Medidas {
 }
 
 /** Una imagen fija. */
-export interface AssetDeImagen extends Medidas {
+interface AssetDeImagen extends Medidas {
   readonly tipo: 'imagen';
   /** Ruta del archivo dentro de la carpeta de assets. Ejemplo: `img/spr_mama.svg`. */
   readonly archivo: string;
 }
 
 /** Una animación: varias imágenes del mismo tamaño que se muestran una tras otra. */
-export interface AssetDeAnimacion extends Medidas {
+interface AssetDeAnimacion extends Medidas {
   readonly tipo: 'animacion';
   /** Rutas de los cuadros, en el orden en que se muestran. */
   readonly cuadros: readonly string[];
   readonly cuadrosPorSegundo: number;
 }
 
-export interface AssetDeAudio {
+interface AssetDeAudio {
   readonly tipo: 'audio';
   readonly archivo: string;
 }
 
-export interface AssetDeVideo {
+interface AssetDeVideo {
   readonly tipo: 'video';
   readonly archivo: string;
 }

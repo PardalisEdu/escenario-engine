@@ -16,7 +16,7 @@ export interface Interactuable {
 }
 
 /** Hasta qué distancia el jugador tiene algo «a la mano». */
-export const DISTANCIA_PARA_INTERACTUAR_EN_METROS = 1.8;
+const DISTANCIA_PARA_INTERACTUAR_EN_METROS = 1.8;
 
 /**
  * El interactuable más cercano al jugador entre los que tiene a la mano, o `undefined` si no hay ninguno.

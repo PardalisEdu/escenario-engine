@@ -11,7 +11,7 @@ import { esObjetoPlano } from './es-objeto-plano.ts';
 import type { DeclaracionDeEstado, ValorDeEstado, VariablesDeEstado } from './estado.ts';
 
 /** Versión del formato de partida. Una partida con otra versión se ignora con advertencia. */
-export const VERSION_DE_PARTIDA = 1;
+const VERSION_DE_PARTIDA = 1;
 
 /** Lo que se guarda de un nivel ya visitado. */
 export interface PartidaDeNivel {
@@ -34,7 +34,7 @@ export interface Partida {
 }
 
 /** Resultado de leer una partida que viene de afuera. */
-export interface LecturaDePartida {
+interface LecturaDePartida {
   /** La partida ya revisada. `undefined` = no había partida o no se pudo usar. */
   readonly partida?: Partida;
   /** Por qué se ignoró la partida. `undefined` = no hay nada que avisar. */
@@ -115,7 +115,7 @@ export function conElJugadorEn(partida: Partida, idDelNivel: string): Partida {
 }
 
 /** Las variables guardadas de un nivel, o `undefined` si la partida no tiene ese nivel. */
-export function variablesGuardadasDe(partida: Partida | undefined, idDelNivel: string): VariablesDeEstado | undefined {
+function variablesGuardadasDe(partida: Partida | undefined, idDelNivel: string): VariablesDeEstado | undefined {
   if (partida === undefined || !Object.hasOwn(partida.niveles, idDelNivel)) return undefined;
   return partida.niveles[idDelNivel]!.estado; // `hasOwn` acaba de comprobar que existe
 }

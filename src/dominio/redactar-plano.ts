@@ -4,7 +4,7 @@
 import type { Plano } from './contenido.ts';
 
 /** Nombre con el que sale el plano copiado; quien lo pega le pone el suyo. */
-export const NOMBRE_DE_UN_PLANO_NUEVO = 'plano_nuevo';
+const NOMBRE_DE_UN_PLANO_NUEVO = 'plano_nuevo';
 
 const DECIMALES_DE_LOS_METROS = 1;
 

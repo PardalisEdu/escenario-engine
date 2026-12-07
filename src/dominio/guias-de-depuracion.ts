@@ -10,7 +10,7 @@ import type { Mundo } from './mundo.ts';
 export type GuiaDeDepuracion = ContornoDeDepuracion | MarcaDeDepuracion;
 
 /** El contorno de un área del piso. Su etiqueta, si tiene, va en el centro. */
-export interface ContornoDeDepuracion {
+interface ContornoDeDepuracion {
   readonly tipo: 'contorno';
   readonly vertices: readonly Punto[];
   readonly color: string;
@@ -18,7 +18,7 @@ export interface ContornoDeDepuracion {
 }
 
 /** Una cruz en un lugar con nombre. */
-export interface MarcaDeDepuracion {
+interface MarcaDeDepuracion {
   readonly tipo: 'marca';
   readonly punto: Punto;
   readonly color: string;
