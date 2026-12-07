@@ -2,7 +2,7 @@
 // y se lo señala con un aviso encima. Es lo que usa la tecla de hablar para saber con quién.
 
 import { estaVisibleElDecorado } from '../dominio/decorado-visible.ts';
-import { centroDeRectangulo } from '../dominio/forma.ts';
+import { centroDeRectangulo } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import { buscarInteractuableCercano } from '../dominio/interactuable-cercano.ts';
 import type { Interactuable } from '../dominio/interactuable-cercano.ts';

@@ -11,7 +11,7 @@
 //     del comentario antes que el inicio del diálogo, y nunca se le enciman.
 
 import type { Contenido } from '../dominio/contenido.ts';
-import { puntoDentroDeForma } from '../dominio/forma.ts';
+import { puntoDentroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Zona } from '../dominio/mundo.ts';
 import type { PasoDeLinea } from '../dominio/paso.ts';

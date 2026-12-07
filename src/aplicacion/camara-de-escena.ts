@@ -9,9 +9,9 @@
 // Con «movimiento reducido» activo en el sistema, los viajes se vuelven cortes (docs/DISENO-3.0.md §7.5).
 
 import type { AjustesDeCamara, Contenido } from '../dominio/contenido.ts';
-import { mezclarEncuadres, perseguirEncuadre, suavizarAvance } from '../dominio/encuadre.ts';
-import type { Encuadre } from '../dominio/encuadre.ts';
-import { centroDeRectangulo } from '../dominio/forma.ts';
+import { mezclarEncuadres, perseguirEncuadre, suavizarAvance } from '../dominio/plano-de-camara.ts';
+import type { Encuadre } from '../dominio/plano-de-camara.ts';
+import { centroDeRectangulo } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Decorado } from '../dominio/mundo.ts';
 import { CAMARA_AL_JUGADOR } from '../dominio/paso.ts';

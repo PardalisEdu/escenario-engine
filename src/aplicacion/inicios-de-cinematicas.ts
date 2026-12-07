@@ -4,7 +4,7 @@
 
 import type { Contenido } from '../dominio/contenido.ts';
 import { tieneValor } from '../dominio/estado.ts';
-import { puntoDentroDeForma } from '../dominio/forma.ts';
+import { puntoDentroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Zona } from '../dominio/mundo.ts';
 import type { EstadoEnJuego } from './estado-en-juego.ts';

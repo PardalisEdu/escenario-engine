@@ -2,8 +2,7 @@
 // dónde anotar los problemas, y cómo leer las propiedades de un objeto de Tiled.
 
 import type { Diagnostico } from '../../dominio/diagnostico.ts';
-import type { Forma } from '../../dominio/forma.ts';
-import type { Punto, Rectangulo } from '../../dominio/geometria.ts';
+import type { Forma, Punto, Rectangulo } from '../../dominio/geometria.ts';
 import type { Mira } from '../../dominio/mundo.ts';
 import type { CapaDeTiled, ObjetoDeTiled } from './mapa-de-tiled.ts';
 

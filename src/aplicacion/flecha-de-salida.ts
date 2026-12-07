@@ -2,7 +2,7 @@
 // (o siempre, si la salida no lo dice) y sigue a la salida en la pantalla aunque la cámara se mueva.
 
 import { cumpleCondicion } from '../dominio/condicion.ts';
-import { centroDeForma } from '../dominio/forma.ts';
+import { centroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { Escenario } from '../puertos/escenario.ts';

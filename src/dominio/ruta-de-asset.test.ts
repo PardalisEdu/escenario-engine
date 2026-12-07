@@ -1,5 +1,11 @@
 import { expect, test } from 'bun:test';
-import { esRutaSeguraDeAsset, extensionDe, nombreSinExtensionDe, tipoDeArchivoDeAsset } from './ruta-de-asset.ts';
+import {
+  esRutaSeguraDeAsset,
+  extensionDe,
+  nombreSinExtensionDe,
+  rutaDesdeLaRaizDeAssets,
+  tipoDeArchivoDeAsset,
+} from './ruta-de-asset.ts';
 
 test('una ruta relativa dentro de la carpeta es segura', () => {
   expect(esRutaSeguraDeAsset('spr_mama.svg')).toBe(true);
@@ -60,4 +66,24 @@ test('un archivo que no es un asset no tiene tipo', () => {
   expect(tipoDeArchivoDeAsset('nivel.json')).toBeUndefined();
   expect(tipoDeArchivoDeAsset('mapa.tmj')).toBeUndefined();
   expect(tipoDeArchivoDeAsset('constructor')).toBeUndefined();
+});
+
+test('la carpeta "." es la del propio nivel', () => {
+  const ruta = rutaDesdeLaRaizDeAssets('/niveles/barrio/nivel.json', '.', 'img/spr_tortu.svg');
+
+  expect(ruta).toBe('barrio/img/spr_tortu.svg');
+});
+
+test('"../comun" es una carpeta hermana de la del nivel', () => {
+  const ruta = rutaDesdeLaRaizDeAssets('https://sitio.mx/niveles/barrio/nivel.json', '../comun', 'img/spr_tommy.svg');
+
+  expect(ruta).toBe('comun/img/spr_tommy.svg');
+});
+
+test('una subcarpeta del nivel queda dentro de la carpeta del nivel', () => {
+  expect(rutaDesdeLaRaizDeAssets('/niveles/barrio/nivel.json', 'extras', 'assets.json')).toBe('barrio/extras/assets.json');
+});
+
+test('una carpeta que se sale de la raíz no tiene ruta', () => {
+  expect(rutaDesdeLaRaizDeAssets('/niveles/barrio/nivel.json', '../../secreto', 'a.svg')).toBeUndefined();
 });

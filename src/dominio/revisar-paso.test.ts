@@ -2,7 +2,8 @@ import { expect, test } from 'bun:test';
 import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from './contenido.ts';
 import type { Contenido } from './contenido.ts';
 import { crearDiagnostico } from './diagnostico.ts';
-import { revisarConcordanciaDeFaltan } from './revisar-concordancia.ts';
+import { revisarPaso } from './revisar-paso.ts';
+import type { Paso } from './paso.ts';
 import type { Revision } from './revision.ts';
 
 /** Un contenido con un objetivo singular, uno plural, uno sin artículo y uno que no está en la lista. */
@@ -25,8 +26,10 @@ const CONTENIDO: Contenido = {
 test('avisa de cada objetivo cuyo nombre no dice si es singular o plural, una sola vez aunque se llame dos', () => {
   const revision: Revision = { contenido: CONTENIDO, variablesDeclaradas: new Set(), diagnostico: crearDiagnostico() };
 
-  revisarConcordanciaDeFaltan(revision);
-  revisarConcordanciaDeFaltan(revision);
+  const paso: Paso = { tipo: 'linea', hablante: 'pardi', texto: 'Aún {falta_o_faltan} {faltan}.' };
+
+  revisarPaso(paso, 'secuencias.compras[0]', revision);
+  revisarPaso(paso, 'secuencias.compras[1]', revision);
 
   expect(revision.diagnostico.errores).toEqual([]);
   expect(revision.diagnostico.advertencias).toEqual([

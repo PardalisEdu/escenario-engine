@@ -3,7 +3,7 @@
 
 import type { AssetsDeNivel } from '../dominio/assets-de-nivel.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
-import { rutaDesdeLaRaizDeAssets } from '../dominio/ruta-desde-la-raiz-de-assets.ts';
+import { rutaDesdeLaRaizDeAssets } from '../dominio/ruta-de-asset.ts';
 import type { Cargador } from '../puertos/cargador.ts';
 import type { CuadrosDeAsset } from '../puertos/minijuego.ts';
 
