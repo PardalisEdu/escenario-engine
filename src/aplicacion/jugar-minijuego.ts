@@ -13,7 +13,7 @@
 
 import { esObjetoPlano } from '../dominio/es-objeto-plano.ts';
 import type { CambioDeVariable, VariablesDeEstado } from '../dominio/estado.ts';
-import type { ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '../puertos/minijuego.ts';
+import type { ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '../dominio/minijuego.ts';
 import { crearContextoDeMinijuego } from './crear-contexto-de-minijuego.ts';
 import { esperarOCancelar } from './esperar-o-cancelar.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';

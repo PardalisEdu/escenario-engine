@@ -2,8 +2,8 @@
 
 import type { Idioma } from './dominio/idioma.ts';
 import type { ProgresoDeCarga } from './dominio/progreso-de-carga.ts';
-import type { CinematicaEnCodigo } from './puertos/cinematica-en-codigo.ts';
-import type { Minijuego } from './puertos/minijuego.ts';
+import type { CinematicaEnCodigo } from './dominio/cinematica-en-codigo.ts';
+import type { Minijuego } from './dominio/minijuego.ts';
 
 /** Opciones de `crearEscenario()`. Solo `nivel` es obligatoria. */
 export interface OpcionesDeEscenario {

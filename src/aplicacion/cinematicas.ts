@@ -18,7 +18,7 @@ import type { Cinematica, Contenido } from '../dominio/contenido.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Zona } from '../dominio/mundo.ts';
-import type { CinematicaEnCodigo } from '../puertos/cinematica-en-codigo.ts';
+import type { CinematicaEnCodigo } from '../dominio/cinematica-en-codigo.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import type { Conversacion } from './conversacion.ts';

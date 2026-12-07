@@ -20,7 +20,7 @@ import type {
   PasoDeLinea,
   PasoDeMirada,
 } from '../dominio/paso.ts';
-import type { ResultadoDeMinijuego } from '../puertos/minijuego.ts';
+import type { ResultadoDeMinijuego } from '../dominio/minijuego.ts';
 
 /** Las acciones de un diálogo: lo que pasa entre el jugador y quien le habla. */
 export interface AccionesDeDialogo {

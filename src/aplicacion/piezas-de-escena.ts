@@ -10,7 +10,7 @@ import type { MapaDeCaminos } from '../dominio/rejilla-de-caminos.ts';
 import type { Audio } from '../puertos/audio.ts';
 import type { Escenario, ImagenDeEscena } from '../puertos/escenario.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
-import type { CuadrosDeAsset, Minijuego } from '../puertos/minijuego.ts';
+import type { CuadrosDeAsset, Minijuego } from '../dominio/minijuego.ts';
 import type { Reloj } from '../puertos/reloj.ts';
 import type { EstadoEnJuego } from './estado-en-juego.ts';
 import type { CierreDeMinijuego } from './jugar-minijuego.ts';

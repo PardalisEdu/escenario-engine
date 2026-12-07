@@ -12,7 +12,7 @@ import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import type { Asset } from '../dominio/manifiesto.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { Partida } from '../dominio/partida.ts';
-import type { Minijuego } from '../puertos/minijuego.ts';
+import type { Minijuego } from '../dominio/minijuego.ts';
 import { JuegoEnCurso } from './juego-en-curso.ts';
 import { leerNivelPorJugar } from './leer-nivel-por-jugar.ts';
 import type { FuenteDeNiveles } from './leer-nivel-por-jugar.ts';

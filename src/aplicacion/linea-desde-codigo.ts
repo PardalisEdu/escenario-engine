@@ -6,7 +6,7 @@ import type { Contenido } from '../dominio/contenido.ts';
 import { esObjetoPlano } from '../dominio/es-objeto-plano.ts';
 import type { PalabraDeVocabulario, PasoDeLinea } from '../dominio/paso.ts';
 import { problemaDeImagen } from '../dominio/revisar-assets.ts';
-import type { OpcionesDeLinea } from '../puertos/cinematica-en-codigo.ts';
+import type { OpcionesDeLinea } from '../dominio/cinematica-en-codigo.ts';
 
 /** Lo que pidió la llamada a `escena.dice`. */
 export interface LineaPedidaDesdeCodigo {

@@ -5,7 +5,7 @@ import type { AssetsDeNivel } from '../dominio/assets-de-nivel.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import { rutaDesdeLaRaizDeAssets } from '../dominio/ruta-de-asset.ts';
 import type { Cargador } from '../puertos/cargador.ts';
-import type { CuadrosDeAsset } from '../puertos/minijuego.ts';
+import type { CuadrosDeAsset } from '../dominio/minijuego.ts';
 
 /** De dónde salen los assets de un nivel. */
 export interface UbicacionDeAssets {

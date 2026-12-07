@@ -21,7 +21,7 @@ import type {
   OpcionesDeDuracion,
   OpcionesDeLinea,
   VideoPorIdioma,
-} from '../puertos/cinematica-en-codigo.ts';
+} from '../dominio/cinematica-en-codigo.ts';
 import type { EjecucionDePasos } from './ejecucion-de-pasos.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
 import { armarLineaDesdeCodigo } from './linea-desde-codigo.ts';

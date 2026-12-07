@@ -73,7 +73,7 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 
 | Carpeta | Qué contiene | Puede importar de |
 | --- | --- | --- |
-| `src/dominio/` | Las reglas puras: qué es un nivel, un paso, una condición; cómo cambia el estado; qué es válido. Solo datos y funciones. | **Nada** fuera de `dominio/` |
+| `src/dominio/` | Las reglas puras: qué es un nivel, un paso, una condición; cómo cambia el estado; qué es válido. Solo datos y funciones. También los contratos que **implementa el host** (`Minijuego` en `minijuego.ts`, `CinematicaEnCodigo` en `cinematica-en-codigo.ts`): son tipos del juego, no algo que la aplicación pida al exterior, así que no son puertos. | **Nada** fuera de `dominio/` |
 | `src/puertos/` | Interfaces de TypeScript que describen lo que la aplicación **necesita** del exterior. No tienen código que se ejecute. | `dominio/` |
 | `src/aplicacion/` | Los casos de uso: lo que el motor **hace**. Coordina dominio y puertos. | `dominio/`, `puertos/` |
 | `src/adaptadores/` | Una carpeta por tecnología. Cada una implementa uno o más puertos. | `dominio/`, `puertos/` y **su** librería |

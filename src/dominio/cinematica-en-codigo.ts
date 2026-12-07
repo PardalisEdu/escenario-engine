@@ -7,8 +7,8 @@
 // Si un método nombra algo que no existe (un personaje, un punto del mapa, un plano), lanza un error
 // que dice qué llamada fue; la cinemática termina ahí y el juego sigue.
 
-import type { CambioDeVariable, LectorDeEstado } from '../dominio/estado.ts';
-import type { Idioma } from '../dominio/idioma.ts';
+import type { CambioDeVariable, LectorDeEstado } from './estado.ts';
+import type { Idioma } from './idioma.ts';
 
 /** Opción común de los pasos que pueden durar. */
 export interface OpcionesDeDuracion {

@@ -212,17 +212,17 @@ test('un ejemplo de uso dentro de un comentario no cuenta como usar el navegador
     'export const SEGUNDOS = 2;',
   ].join('\n');
 
-  expect(revisarArchivo('puertos/minijuego.ts', contenido)).toEqual([]);
+  expect(revisarArchivo('dominio/minijuego.ts', contenido)).toEqual([]);
 });
 
 test('el código que comparte línea con un comentario, o que empieza con `*`, sí cuenta como usar el navegador', () => {
   const problema = [
-    'puertos/minijuego.ts: usa window o document; ' +
+    'dominio/minijuego.ts: usa window o document; ' +
       'eso solo se permite en adaptadores/dom, adaptadores/audio, adaptadores/red',
   ];
 
-  expect(revisarArchivo('puertos/minijuego.ts', '/* nota */ const ancho = window.innerWidth;')).toEqual(problema);
-  expect(revisarArchivo('puertos/minijuego.ts', 'const area = alto\n  * window.innerWidth;')).toEqual(problema);
+  expect(revisarArchivo('dominio/minijuego.ts', '/* nota */ const ancho = window.innerWidth;')).toEqual(problema);
+  expect(revisarArchivo('dominio/minijuego.ts', 'const area = alto\n  * window.innerWidth;')).toEqual(problema);
 });
 
 test('no se permiten archivos index.ts fuera de la entrada del paquete', () => {

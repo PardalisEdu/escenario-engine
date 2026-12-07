@@ -18,7 +18,7 @@ import type {
   ContextoDeMinijuego,
   CuadrosDeAsset,
   ImagenAnimable,
-} from '../puertos/minijuego.ts';
+} from '../dominio/minijuego.ts';
 import { animarImagenDeMinijuego } from './animar-imagen-de-minijuego.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 

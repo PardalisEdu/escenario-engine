@@ -46,7 +46,7 @@ export type {
   Minijuego,
   OpcionesDeSonidoParaMinijuego,
   ResultadoDeMinijuego,
-} from './puertos/minijuego.ts';
+} from './dominio/minijuego.ts';
 export type {
   CinematicaEnCodigo,
   EscenaDeCinematica,
@@ -55,4 +55,4 @@ export type {
   OpcionesDeDuracion,
   OpcionesDeLinea,
   VideoPorIdioma,
-} from './puertos/cinematica-en-codigo.ts';
+} from './dominio/cinematica-en-codigo.ts';
