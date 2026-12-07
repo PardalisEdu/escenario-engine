@@ -12,7 +12,7 @@
 // - Si se pausa mientras el juego dice una frase, esa frase se corta y, al reanudar, se dice otra vez
 //   desde el principio. Así queda libre la voz para el host, y la niña o el niño oye la frase completa.
 //   La promesa de esa frase sigue esperando hasta que se haya dicho completa.
-// - El tope de tiempo de la voz sintetizada (decir-sin-esperar-de-mas.ts) se pone aquí y empieza a contar
+// - El tope de tiempo de la voz sintetizada (`decirSinEsperarDeMas`, al final de este archivo) se pone aquí y empieza a contar
 //   cuando a la frase le toca hablar, no cuando pidió su turno: así esperar detrás de una frase larga no le
 //   gasta el tiempo a la que sigue, que si no se callaría antes de terminar.
 // - Lo demás (sonidos, música, volumen) pasa directo al audio.
@@ -20,7 +20,14 @@
 import type { VolumenesDeAudio } from '../dominio/volumenes.ts';
 import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '../puertos/audio.ts';
 import type { Reloj } from '../puertos/reloj.ts';
-import { decirSinEsperarDeMas } from './decir-sin-esperar-de-mas.ts';
+
+/**
+ * Lo más que se espera a que la voz sintetizada termine una frase. Hay dispositivos cuya voz nunca avisa
+ * que terminó; sin este tope, el globo de un comentario se quedaría en pantalla para siempre.
+ * Es holgado: ninguna voz tarda tanto en decir la frase.
+ */
+const SEGUNDOS_MAXIMOS_DE_VOZ_POR_LETRA = 0.25;
+const SEGUNDOS_MINIMOS_DEL_TOPE_DE_VOZ = 6;
 
 /** Quién pidió una frase: decide si puede decirse con el juego en pausa. */
 type OrigenDeLaFrase = 'juego' | 'host';
@@ -194,5 +201,40 @@ export class VozEnOrden implements Audio {
       pedido.empezar();
       return;
     }
+  }
+}
+
+/**
+ * Dice una frase y espera a que termine, pero no más de un tiempo razonable si la dice la voz sintetizada.
+ * Una voz grabada se espera completa: su archivo sí avisa cuando termina.
+ */
+async function decirSinEsperarDeMas(
+  frase: FrasePorDecir,
+  senal: AbortSignal,
+  piezas: { readonly audio: Pick<Audio, 'decir'>; readonly reloj: Reloj },
+): Promise<ResultadoDeDecir> {
+  if (frase.direccionDeLaVoz !== undefined) {
+    return piezas.audio.decir(frase, senal);
+  }
+
+  // `tope` se dispara con lo primero que pase: que la voz termine, que se acabe el tiempo o que se cierre la línea.
+  const tope = new AbortController();
+  const alCerrarLaLinea = (): void => {
+    tope.abort();
+  };
+  senal.addEventListener('abort', alCerrarLaLinea, { once: true });
+  if (senal.aborted) {
+    tope.abort();
+  }
+
+  const segundosDeTope = Math.max(SEGUNDOS_MINIMOS_DEL_TOPE_DE_VOZ, frase.texto.length * SEGUNDOS_MAXIMOS_DE_VOZ_POR_LETRA);
+  try {
+    const voz = piezas.audio.decir(frase, tope.signal);
+    const tiempoAgotado = piezas.reloj.esperar(segundosDeTope, tope.signal).then((): ResultadoDeDecir => 'dicho');
+    return await Promise.race([voz, tiempoAgotado]);
+  } finally {
+    senal.removeEventListener('abort', alCerrarLaLinea);
+    // Calla la voz si se acabó el tiempo, o cancela la espera si la voz terminó antes.
+    tope.abort();
   }
 }
