@@ -12,7 +12,7 @@
 // - Si se pausa mientras el juego dice una frase, esa frase se corta y, al reanudar, se dice otra vez
 //   desde el principio. Así queda libre la voz para el host, y la niña o el niño oye la frase completa.
 //   La promesa de esa frase sigue esperando hasta que se haya dicho completa.
-// - El tope de tiempo de la voz sintetizada (`decirSinEsperarDeMas`, al final de este archivo) se pone aquí y empieza a contar
+// - El tope de tiempo de la voz sintetizada (`decirSinEsperarDeMas`) se pone aquí y empieza a contar
 //   cuando a la frase le toca hablar, no cuando pidió su turno: así esperar detrás de una frase larga no le
 //   gasta el tiempo a la que sigue, que si no se callaría antes de terminar.
 // - Lo demás (sonidos, música, volumen) pasa directo al audio.
@@ -145,7 +145,7 @@ export class VozEnOrden implements Audio {
       corte.abort();
     }
     try {
-      return await decirSinEsperarDeMas(frase, corte.signal, { audio: this.audio, reloj: this.reloj });
+      return await this.decirSinEsperarDeMas(frase, corte.signal);
     } finally {
       senal.removeEventListener('abort', cortar);
       this.destruccion.signal.removeEventListener('abort', cortar);
@@ -202,39 +202,36 @@ export class VozEnOrden implements Audio {
       return;
     }
   }
-}
 
-/**
- * Dice una frase y espera a que termine, pero no más de un tiempo razonable si la dice la voz sintetizada.
- * Una voz grabada se espera completa: su archivo sí avisa cuando termina.
- */
-async function decirSinEsperarDeMas(
-  frase: FrasePorDecir,
-  senal: AbortSignal,
-  piezas: { readonly audio: Pick<Audio, 'decir'>; readonly reloj: Reloj },
-): Promise<ResultadoDeDecir> {
-  if (frase.direccionDeLaVoz !== undefined) {
-    return piezas.audio.decir(frase, senal);
-  }
+  /**
+   * Dice una frase y espera a que termine, pero no más de un tiempo razonable si la dice la voz sintetizada.
+   * Una voz grabada se espera completa: su archivo sí avisa cuando termina.
+   */
+  private async decirSinEsperarDeMas(frase: FrasePorDecir, senal: AbortSignal): Promise<ResultadoDeDecir> {
+    if (frase.direccionDeLaVoz !== undefined) {
+      return this.audio.decir(frase, senal);
+    }
 
-  // `tope` se dispara con lo primero que pase: que la voz termine, que se acabe el tiempo o que se cierre la línea.
-  const tope = new AbortController();
-  const alCerrarLaLinea = (): void => {
-    tope.abort();
-  };
-  senal.addEventListener('abort', alCerrarLaLinea, { once: true });
-  if (senal.aborted) {
-    tope.abort();
-  }
+    // `tope` se dispara con lo primero que pase: que la voz termine, que se acabe el tiempo o que se cierre la línea.
+    const tope = new AbortController();
+    const alCerrarLaLinea = (): void => {
+      tope.abort();
+    };
+    senal.addEventListener('abort', alCerrarLaLinea, { once: true });
+    if (senal.aborted) {
+      tope.abort();
+    }
 
-  const segundosDeTope = Math.max(SEGUNDOS_MINIMOS_DEL_TOPE_DE_VOZ, frase.texto.length * SEGUNDOS_MAXIMOS_DE_VOZ_POR_LETRA);
-  try {
-    const voz = piezas.audio.decir(frase, tope.signal);
-    const tiempoAgotado = piezas.reloj.esperar(segundosDeTope, tope.signal).then((): ResultadoDeDecir => 'dicho');
-    return await Promise.race([voz, tiempoAgotado]);
-  } finally {
-    senal.removeEventListener('abort', alCerrarLaLinea);
-    // Calla la voz si se acabó el tiempo, o cancela la espera si la voz terminó antes.
-    tope.abort();
+    const segundosSegunElTexto = frase.texto.length * SEGUNDOS_MAXIMOS_DE_VOZ_POR_LETRA;
+    const segundosDeTope = Math.max(SEGUNDOS_MINIMOS_DEL_TOPE_DE_VOZ, segundosSegunElTexto);
+    try {
+      const voz = this.audio.decir(frase, tope.signal);
+      const tiempoAgotado = this.reloj.esperar(segundosDeTope, tope.signal).then((): ResultadoDeDecir => 'dicho');
+      return await Promise.race([voz, tiempoAgotado]);
+    } finally {
+      senal.removeEventListener('abort', alCerrarLaLinea);
+      // Calla la voz si se acabó el tiempo, o cancela la espera si la voz terminó antes.
+      tope.abort();
+    }
   }
 }

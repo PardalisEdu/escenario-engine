@@ -1,5 +1,5 @@
-// Lo que el motor le pregunta al navegador al arrancar y lo que vigila mientras juega: el lienzo de la
-// página, la densidad de la pantalla, si la persona pidió menos movimiento y si la página se ve.
+// Lo que crear.ts necesita del navegador: un lienzo y la densidad de pantalla para Three, la preferencia de
+// movimiento y la visibilidad de la página.
 // Solo lo usa `crear.ts`, que se lo entrega a la aplicación.
 
 /**

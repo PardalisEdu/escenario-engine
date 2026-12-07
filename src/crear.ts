@@ -69,28 +69,15 @@ export async function crearEscenario(elemento: HTMLElement, opcionesDelHost: Opc
   // Todo lo que se dice pasa por una sola fila, también lo que dice el host con `juego.decir()`.
   const voz = new VozEnOrden(adaptadores.audio, adaptadores.reloj);
   const pausa = new PausaDelJuego(adaptadores.reloj, [voz, adaptadores.video]);
-  const juegoEnCurso = new JuegoEnCurso({
-    fuente,
-    raizDeAssets: opciones.raizDeAssets,
+  const juegoEnCurso = crearJuegoEnCurso({
+    opciones,
     cargador,
-    idiomaBase: opciones.idioma ?? 'es',
-    minijuegos: opciones.minijuegos ?? {},
-    cinematicasEnCodigo: opciones.cinematicas ?? {},
-    conMenosMovimiento: leerSiSePrefiereMenosMovimiento(),
-    alCargar: opciones.alCargar,
-    depuracion: crearHerramientasDeDepuracion(adaptadores.panelDeDepuracion, pausa),
-    // Los niveles usan la voz en fila en vez del audio del navegador.
-    puertos: {
-      escenario: adaptadores.escenario,
-      interfaz: adaptadores.interfaz,
-      audio: voz,
-      video: adaptadores.video,
-      controles: adaptadores.controles,
-      reloj: adaptadores.reloj,
-      azar: Math.random,
-    },
-    avisos: crearAvisosParaElHost(emisor),
+    fuente,
     partidaInicial,
+    adaptadores,
+    voz,
+    pausa,
+    emisor,
   });
   const dejarDeVigilarLaPagina = pausarAlOcultarLaPagina(opciones, pausa);
   const vozDelHost = new VozDelHost({
@@ -98,7 +85,16 @@ export async function crearEscenario(elemento: HTMLElement, opcionesDelHost: Opc
     vocesDelNivel: () => juegoEnCurso.vocesDelNivel(),
   });
   const volumen = new VolumenDelJuego(voz);
-  const juego = new JuegoCreado({ juegoEnCurso, emisor, pausa, adaptadores, voz, vozDelHost, volumen, dejarDeVigilarLaPagina });
+  const juego = new JuegoCreado({
+    juegoEnCurso,
+    emisor,
+    pausa,
+    adaptadores,
+    voz,
+    vozDelHost,
+    volumen,
+    dejarDeVigilarLaPagina,
+  });
 
   try {
     await empezarElPrimerNivel(primerNivel, opciones, { juego, juegoEnCurso, pausa, adaptadores });
@@ -108,6 +104,43 @@ export async function crearEscenario(elemento: HTMLElement, opcionesDelHost: Opc
     throw error;
   }
   return juego;
+}
+
+/** Arma el `JuegoEnCurso` con las opciones del host y los adaptadores ya creados. */
+function crearJuegoEnCurso(piezas: {
+  readonly opciones: OpcionesDeEscenario;
+  readonly cargador: CargadorDeRed;
+  readonly fuente: FuenteDeNiveles;
+  readonly partidaInicial: Partida | undefined;
+  readonly adaptadores: AdaptadoresDelJuego;
+  readonly voz: VozEnOrden;
+  readonly pausa: PausaDelJuego;
+  readonly emisor: EmisorDeEventos;
+}): JuegoEnCurso {
+  const { opciones, adaptadores } = piezas;
+  return new JuegoEnCurso({
+    fuente: piezas.fuente,
+    raizDeAssets: opciones.raizDeAssets,
+    cargador: piezas.cargador,
+    idiomaBase: opciones.idioma ?? 'es',
+    minijuegos: opciones.minijuegos ?? {},
+    cinematicasEnCodigo: opciones.cinematicas ?? {},
+    conMenosMovimiento: leerSiSePrefiereMenosMovimiento(),
+    alCargar: opciones.alCargar,
+    depuracion: crearHerramientasDeDepuracion(adaptadores.panelDeDepuracion, piezas.pausa),
+    // Los niveles usan la voz en fila en vez del audio del navegador.
+    puertos: {
+      escenario: adaptadores.escenario,
+      interfaz: adaptadores.interfaz,
+      audio: piezas.voz,
+      video: adaptadores.video,
+      controles: adaptadores.controles,
+      reloj: adaptadores.reloj,
+      azar: Math.random,
+    },
+    avisos: crearAvisosParaElHost(piezas.emisor),
+    partidaInicial: piezas.partidaInicial,
+  });
 }
 
 /**
