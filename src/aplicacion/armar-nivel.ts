@@ -207,6 +207,19 @@ function crearComentarios(base: BaseDelNivel, escena: PiezasDeEscena): Comentari
   });
 }
 
+function crearCamara(base: BaseDelNivel): CamaraDeEscena {
+  const nivel = base.pedido.nivel;
+  return new CamaraDeEscena({
+    escenario: base.puertos.escenario,
+    reparto: base.reparto,
+    contenido: nivel.contenido,
+    puntos: nivel.mundo.puntos,
+    decorado: nivel.mundo.decorado,
+    centroDelLugar: base.centroDelLugar,
+    conMenosMovimiento: base.pedido.conMenosMovimiento ?? false,
+  });
+}
+
 /** Las piezas del nivel que las escenas necesitan además de la base. */
 interface PiezasParaLasEscenas {
   readonly escena: PiezasDeEscena;
@@ -246,19 +259,6 @@ function crearEscenas(base: BaseDelNivel, piezas: PiezasParaLasEscenas): Escenas
         piezas.acompanante.detener();
       }
     },
-  });
-}
-
-function crearCamara(base: BaseDelNivel): CamaraDeEscena {
-  const nivel = base.pedido.nivel;
-  return new CamaraDeEscena({
-    escenario: base.puertos.escenario,
-    reparto: base.reparto,
-    contenido: nivel.contenido,
-    puntos: nivel.mundo.puntos,
-    decorado: nivel.mundo.decorado,
-    centroDelLugar: base.centroDelLugar,
-    conMenosMovimiento: base.pedido.conMenosMovimiento ?? false,
   });
 }
 

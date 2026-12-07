@@ -2,8 +2,8 @@ import { expect, test } from 'bun:test';
 import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from './contenido.ts';
 import type { Contenido } from './contenido.ts';
 import { crearDiagnostico } from './diagnostico.ts';
-import { revisarPaso } from './revisar-paso.ts';
 import type { Paso } from './paso.ts';
+import { revisarPaso } from './revisar-paso.ts';
 import type { Revision } from './revision.ts';
 
 /** Un contenido con un objetivo singular, uno plural, uno sin artículo y uno que no está en la lista. */

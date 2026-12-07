@@ -12,7 +12,12 @@ import { EFECTOS_DISPONIBLES } from './paso.ts';
 import { revisarPasoDeEscena } from './revisar-paso-de-escena.ts';
 import { revisarCondicion, revisarVariableDePon } from './revisar-variables.ts';
 import type { Revision } from './revision.ts';
-import { nombreConArticulo, nombresEntreLlaves, VARIABLE_DEL_VERBO_FALTAR, variablesDesconocidasEn } from './texto-con-variables.ts';
+import {
+  nombreConArticulo,
+  nombresEntreLlaves,
+  VARIABLE_DEL_VERBO_FALTAR,
+  variablesDesconocidasEn,
+} from './texto-con-variables.ts';
 
 export function revisarPaso(paso: Paso, ruta: string, revision: Revision): void {
   const errores = revision.diagnostico.errores;

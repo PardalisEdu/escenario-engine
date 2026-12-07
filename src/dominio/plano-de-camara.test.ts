@@ -1,6 +1,13 @@
 import { expect, test } from 'bun:test';
 import type { Plano } from './contenido.ts';
-import { alejarPlano, girarPlano, mezclarEncuadres, perseguirEncuadre, redactarPlano, suavizarAvance } from './plano-de-camara.ts';
+import {
+  alejarPlano,
+  girarPlano,
+  mezclarEncuadres,
+  perseguirEncuadre,
+  redactarPlano,
+  suavizarAvance,
+} from './plano-de-camara.ts';
 import type { Encuadre } from './plano-de-camara.ts';
 
 const DE_LEJOS: Encuadre = {

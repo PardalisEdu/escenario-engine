@@ -3,16 +3,8 @@
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { describirError, ErrorDeEscenario } from '../../dominio/error-de-escenario.ts';
-import { esObjetoPlano } from '../../dominio/es-objeto-plano.ts';
 import type { Cargador } from '../../puertos/cargador.ts';
-
-/** Código con el que el sistema avisa que un archivo o carpeta no existe. */
-const CODIGO_DE_INEXISTENTE = 'ENOENT';
-
-/** Dice si el error es el que da el sistema cuando el archivo o la carpeta no existe. */
-export function esErrorDeInexistente(error: unknown): boolean {
-  return esObjetoPlano(error) && error.code === CODIGO_DE_INEXISTENTE;
-}
+import { esErrorDeInexistente } from './error-de-inexistente.ts';
 
 export class CargadorDeArchivos implements Cargador {
   async cargarJson(direccion: string): Promise<unknown> {

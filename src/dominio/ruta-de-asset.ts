@@ -1,5 +1,7 @@
-// Reglas para las rutas de archivos de assets (AGENTS.md §2, principio 5: solo se piden archivos permitidos).
-// Una ruta segura es relativa a su carpeta de assets: no sube de carpeta, no empieza en la raíz y no es una URL.
+// Reglas para las rutas de archivos de assets (AGENTS.md §2, principio 5: solo se piden archivos permitidos):
+// qué rutas son seguras (relativas a su carpeta de assets: sin subir de carpeta, sin raíz, sin URL), cómo sacar
+// la extensión y el nombre de una ruta, qué tipo de asset es cada extensión y cómo se arma la ruta bajo la
+// `raizDeAssets` que da el host.
 
 /** Los tipos de archivo que el motor reconoce como assets, por extensión (en minúsculas, con punto). */
 const TIPO_POR_EXTENSION: Readonly<Record<string, 'imagen' | 'audio' | 'video'>> = {
@@ -34,7 +36,7 @@ export function esRutaSeguraDeAsset(ruta: string): boolean {
   return !subeDeCarpeta && !empiezaEnLaRaiz && !esUnaUrl;
 }
 
-/** La extensión de un archivo, en minúsculas y con punto. Ejemplo: `'img/Foto.PNG'` → `'.png'`. Sin extensión, `''`. */
+/** La extensión en minúsculas y con punto. Ejemplo: `'img/Foto.PNG'` → `'.png'`. Sin extensión, `''`. */
 export function extensionDe(ruta: string): string {
   const nombre = nombreDeArchivoDe(ruta);
   const posicionDelPunto = nombre.lastIndexOf('.');
@@ -71,10 +73,9 @@ function decodificar(ruta: string): string {
   }
 }
 
-// Cuando el host da `raizDeAssets` (una carpeta o un CDN), los assets ya no se buscan junto a cada
-// `nivel.json`, sino bajo esa raíz, con la misma estructura de carpetas (docs/DISENO-3.0.md §8.3).
-//
-// La raíz ocupa el lugar de la carpeta que contiene a las carpetas de los niveles:
+// --- Assets bajo `raizDeAssets` ---
+// Con `raizDeAssets` (una carpeta o un CDN) los assets se buscan bajo esa raíz, con la misma estructura de
+// carpetas (docs/DISENO-3.0.md §8.3). La raíz ocupa el lugar de la carpeta que contiene a las de los niveles:
 //
 //   nivel:    /niveles/barrio/nivel.json      raíz: https://assets.pardalis.mx/aventura/
 //   carpeta "."         archivo img/spr_tortu.svg  →  barrio/img/spr_tortu.svg
@@ -84,7 +85,11 @@ function decodificar(ruta: string): string {
  * La ruta de un archivo de assets a partir de la raíz.
  * Devuelve `undefined` si la carpeta sube tanto con `..` que se sale de la raíz.
  */
-export function rutaDesdeLaRaizDeAssets(direccionDelNivel: string, carpeta: string, archivo: string): string | undefined {
+export function rutaDesdeLaRaizDeAssets(
+  direccionDelNivel: string,
+  carpeta: string,
+  archivo: string,
+): string | undefined {
   const partesDelNivel = direccionDelNivel.split('/');
   // La última parte es "nivel.json"; la anterior es la carpeta del nivel. Si no hay, el nivel está en la raíz.
   const carpetaDelNivel = partesDelNivel[partesDelNivel.length - 2] ?? '';

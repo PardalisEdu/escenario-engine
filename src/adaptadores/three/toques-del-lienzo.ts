@@ -17,8 +17,19 @@ import type { Toque, ToqueAAlgo } from '../../puertos/escenario.ts';
  */
 const MOVIMIENTO_MAXIMO_DE_UN_TOQUE_EN_PUNTOS = 24;
 
+/** El piso como plano infinito: todo lo que tiene altura 0. */
+const PLANO_DEL_PISO = new Plane(new Vector3(0, 1, 0), 0);
+
+/** Un lugar de la pantalla dentro del lienzo, en puntos de CSS desde su esquina superior izquierda. */
+interface LugarEnElLienzo {
+  readonly x: number;
+  readonly y: number;
+  readonly anchoDelLienzo: number;
+  readonly altoDelLienzo: number;
+}
+
 /** Lo que hace falta para saber qué se tocó. */
-export interface PiezasDeLosToques {
+interface PiezasDeLosToques {
   readonly lienzo: HTMLCanvasElement;
   readonly camara: Camera;
   /** Los objetos que responden al toque, con el toque que les corresponde. */
@@ -81,21 +92,12 @@ export class ToquesDelLienzo {
   };
 }
 
-/** Un lugar de la pantalla dentro del lienzo, en puntos de CSS desde su esquina superior izquierda. */
-export interface LugarEnElLienzo {
-  readonly x: number;
-  readonly y: number;
-  readonly anchoDelLienzo: number;
-  readonly altoDelLienzo: number;
-}
-
-/** El piso como plano infinito: todo lo que tiene altura 0. */
-const PLANO_DEL_PISO = new Plane(new Vector3(0, 1, 0), 0);
-
 /**
- * Averigua qué se tocó en `lugar`. `tocables` son los objetos que responden al toque, cada uno con el toque que le corresponde.
+ * Averigua qué se tocó en `lugar`. `tocables` son los objetos que responden al toque,
+ * cada uno con el toque que le corresponde.
  * Devuelve `undefined` si se tocó el cielo: ni un objeto ni el piso.
  */
+// Se exporta solo para la prueba: se prueba sin DOM porque la clase necesita eventos de puntero.
 export function buscarToque(
   lugar: LugarEnElLienzo,
   camara: Camera,
@@ -115,7 +117,8 @@ export function buscarToque(
   if (primerChoque !== undefined) {
     const loPrimero = tocables.get(primerChoque.object);
     if (loPrimero?.tipo !== 'personaje') return loPrimero;
-    const detras = loQueEstabaDetras(loPrimero.id, choques.slice(1).map((choque) => tocables.get(choque.object)));
+    const toquesDeAtras = choques.slice(1).map((choque) => tocables.get(choque.object));
+    const detras = loQueEstabaDetras(loPrimero.id, toquesDeAtras);
     return detras === undefined ? loPrimero : { ...loPrimero, detras };
   }
 
@@ -129,7 +132,10 @@ export function buscarToque(
  * Lo primero que se tocó detrás de un personaje y no es él mismo (un personaje puede tener varias piezas).
  * El piso no está en la lista: solo personajes y objetos del decorado.
  */
-function loQueEstabaDetras(idDelDeEnfrente: string, toquesDeAtras: readonly (Toque | undefined)[]): ToqueAAlgo | undefined {
+function loQueEstabaDetras(
+  idDelDeEnfrente: string,
+  toquesDeAtras: readonly (Toque | undefined)[],
+): ToqueAAlgo | undefined {
   for (const toque of toquesDeAtras) {
     if (toque === undefined || toque.tipo === 'piso') continue;
     if (toque.tipo === 'personaje' && toque.id === idDelDeEnfrente) continue;

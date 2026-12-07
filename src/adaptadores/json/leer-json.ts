@@ -14,26 +14,7 @@ const MENSAJES_EN_ESPANOL = z.locales.es().localeError;
 /** Lo que se muestra cuando el problema está en el objeto principal del archivo y no en un campo. */
 const NOMBRE_DE_LA_RAIZ = '(raíz)';
 
-/**
- * Convierte la ruta de un problema de Zod en el texto que se muestra a quien escribe niveles.
- * Ejemplo: ['npcs', 'tortu', 'dialogo', 0] → 'npcs.tortu.dialogo[0]'.
- */
-function rutaLegible(ruta: readonly PropertyKey[]): string {
-  let texto = '';
-  for (const parte of ruta) {
-    if (typeof parte === 'number') {
-      texto += `[${parte}]`;
-    } else if (texto === '') {
-      texto = String(parte);
-    } else {
-      texto += `.${String(parte)}`;
-    }
-  }
-
-  if (texto === '') return NOMBRE_DE_LA_RAIZ;
-  return texto;
-}
-
+/** Lee un archivo completo con `esquema`: el valor ya convertido, o los problemas con su ruta. */
 export function leerJsonConEsquema<Valor>(esquema: z.ZodType<Valor>, json: unknown): Lectura<Valor> {
   const resultado = esquema.safeParse(json, { error: MENSAJES_EN_ESPANOL });
   if (resultado.success) {
@@ -67,4 +48,24 @@ export function leerConEsquema<Valor>(
     contexto.addIssue({ code: 'custom', message: problema.message, path: problema.path });
   }
   return z.NEVER;
+}
+
+/**
+ * Convierte la ruta de un problema de Zod en el texto que se muestra a quien escribe niveles.
+ * Ejemplo: ['npcs', 'tortu', 'dialogo', 0] → 'npcs.tortu.dialogo[0]'.
+ */
+function rutaLegible(ruta: readonly PropertyKey[]): string {
+  let texto = '';
+  for (const parte of ruta) {
+    if (typeof parte === 'number') {
+      texto += `[${parte}]`;
+    } else if (texto === '') {
+      texto = String(parte);
+    } else {
+      texto += `.${String(parte)}`;
+    }
+  }
+
+  if (texto === '') return NOMBRE_DE_LA_RAIZ;
+  return texto;
 }

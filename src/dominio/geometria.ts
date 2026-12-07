@@ -66,6 +66,7 @@ export type Forma =
   | { readonly tipo: 'rectangulo'; readonly rectangulo: Rectangulo }
   | { readonly tipo: 'poligono'; readonly vertices: readonly Punto[] };
 
+/** Dice si el punto cae dentro de la forma (rectángulo o polígono). */
 export function puntoDentroDeForma(punto: Punto, forma: Forma): boolean {
   switch (forma.tipo) {
     case 'rectangulo':
