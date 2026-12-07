@@ -86,7 +86,7 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 | Carpeta | Tecnología | Implementa |
 | --- | --- | --- |
 | `adaptadores/three/` | Three.js | `Escenario`: piso, telones, personajes de papel, cámara, efectos |
-| `adaptadores/dom/` | DOM y CSS | `Interfaz`: globos, opciones, tarjetas, botones, franjas de cine; `Video`; `Controles` del teclado; `Reloj` del navegador; `PanelDeDepuracion` |
+| `adaptadores/dom/` | DOM y CSS | `Interfaz`: globos, opciones, tarjetas, botones, franjas de cine; `Video`; `Controles` del teclado; `Reloj` del navegador; `PanelDeDepuracion`. Además las funciones de `entorno-del-navegador.ts` (lienzo, densidad de pantalla, movimiento reducido, visibilidad de la página), que solo usa `crear.ts` (no son un puerto) |
 | `adaptadores/audio/` | Web Audio y voz del navegador | `Audio`: voces, sonidos, música |
 | `adaptadores/red/` | `fetch` | `Cargador`: descarga niveles, manifiestos y assets |
 | `adaptadores/archivos/` | Archivos del disco (`node:fs`) | `Cargador` para la línea de comandos, y las funciones `listarArchivos`, `leerArchivo` y `escribirTexto` con las que `cli.ts` recorre y escribe una carpeta de assets (no son un puerto) |
