@@ -6,8 +6,7 @@ import { CarpetasDeDisco } from './adaptadores/archivos/carpetas-de-disco.ts';
 import { EscritorDeManifiestosDeJson } from './adaptadores/json/escritor-de-manifiestos-de-json.ts';
 import { generarManifiesto } from './aplicacion/generar-manifiesto.ts';
 import { interpretarComando, TEXTO_DE_AYUDA } from './aplicacion/interpretar-comando.ts';
-import { redactarInformeDeAssets } from './aplicacion/redactar-informe-de-assets.ts';
-import { redactarInformeDeValidacion } from './aplicacion/redactar-informe-de-validacion.ts';
+import { redactarInformeDeAssets, redactarInformeDeValidacion } from './aplicacion/informes.ts';
 import { validarNivel } from './validar.ts';
 import type { OpcionesDeValidacion } from './validar.ts';
 
