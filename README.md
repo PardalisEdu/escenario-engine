@@ -153,7 +153,8 @@ El minijuego recibe además `audio` y `azar`. Como nada requiere leer, un miniju
 dice: `audio.decir('lettuce!', 'en', 'vo_bobby_lettuce', 'bobby')` usa la voz de Bobby de `meta.personajes`
 (sin voz grabada, la clave va en `undefined`). `audio.tocarTono(880, 0.2)`
 da un «ding» sin grabar nada. `audio.tocar('sfx_atrapa', { tono: 1.2, volumen: 0.5 })` toca un sonido
-más agudo o más bajito: así un mismo sonido sube de nota en cada acierto seguido. Para sortear algo conviene `azar()` en lugar de `Math.random()`.
+más agudo o más bajito: así un mismo sonido sube de nota en cada acierto seguido.
+Para sortear algo usa `azar()` y no `Math.random()`: así el motor tiene un solo lugar donde cambiar el azar.
 Los personajes se animan como en el escenario, con el ritmo y la secuencia de `assets.config.json`:
 `const tepo = assets.animar(img, 'spr_tepo')` lo hace parpadear y `tepo.cambiar('tepo_habla')` le mueve la boca
 (detalles en [`docs/DISENO-3.0.md`](docs/DISENO-3.0.md) §6).

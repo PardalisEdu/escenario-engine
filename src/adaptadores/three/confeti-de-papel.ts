@@ -4,7 +4,8 @@
 // Se reparten a lo ancho de lo que ve la cámara y su tamaño crece con la distancia a ella: así se ven
 // como papelitos sueltos tanto en un plano cercano como en uno lejano (el comedor se ve desde 13 metros).
 //
-// El azar de aquí es solo de apariencia, por eso usa `Math.random` y no el azar del juego.
+// El azar de aquí es solo de apariencia, por eso usa `Math.random`
+// directo, sin pasar por el `azar` que el motor entrega a los minijuegos.
 
 import { Color, DoubleSide, InstancedMesh, MathUtils, MeshBasicMaterial, Object3D, PlaneGeometry, Vector3 } from 'three';
 import type { PerspectiveCamera } from 'three';

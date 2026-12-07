@@ -73,7 +73,7 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 
 | Carpeta | Qué contiene | Puede importar de |
 | --- | --- | --- |
-| `src/dominio/` | Las reglas puras: qué es un nivel, un paso, una condición; cómo cambia el estado; qué es válido. Solo datos y funciones. También los contratos que **implementa el host** (`Minijuego` en `minijuego.ts`, `CinematicaEnCodigo` en `cinematica-en-codigo.ts`): son tipos del juego, no algo que la aplicación pida al exterior, así que no son puertos. | **Nada** fuera de `dominio/` |
+| `src/dominio/` | Las reglas puras: qué es un nivel, un paso, una condición; cómo cambia el estado; qué es válido. Datos y funciones, y algunas clases con estado puro, sin nada de afuera (`EstadoEnJuego`, `PartidaEnCurso`). También los contratos que **implementa el host** (`Minijuego` en `minijuego.ts`, `CinematicaEnCodigo` en `cinematica-en-codigo.ts`): son tipos del juego, no algo que la aplicación pida al exterior, así que no son puertos. | **Nada** fuera de `dominio/` |
 | `src/puertos/` | Interfaces de TypeScript que describen lo que la aplicación **necesita** del exterior. No tienen código que se ejecute. | `dominio/` |
 | `src/aplicacion/` | Los casos de uso: lo que el motor **hace**. Coordina dominio y puertos. | `dominio/`, `puertos/` |
 | `src/adaptadores/` | Una carpeta por tecnología. Cada una implementa uno o más puertos. | `dominio/`, `puertos/` y **su** librería |
@@ -115,6 +115,11 @@ Si la rompes, `bun test` falla y te dice qué archivo importó qué.
 | dice «primero esto, luego aquello» usando varias piezas | `aplicacion/` |
 | describe algo que la aplicación necesita pedir afuera | `puertos/` |
 | nombra una librería, el DOM, un formato de archivo o la red | `adaptadores/` |
+
+**¿Puerto o función?** Es un **puerto** (una interfaz en `puertos/`) si tiene estado o ciclo de vida (algo que se
+crea, se usa y se libera, como `Escenario` o `Audio`), o si tiene más de una implementación real (como `Cargador`:
+red y disco). Si es una conversión o una lectura sin estado (leer un JSON, leer un mapa), la aplicación la recibe
+como una **función** dentro de un objeto `Dependencias…`, como en `validar-nivel.ts` y `generar-manifiesto.ts`.
 
 ### Por qué hexagonal aquí
 

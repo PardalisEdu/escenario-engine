@@ -1,6 +1,6 @@
 // Guarda el estado del nivel mientras se juega, y avisa cuando una variable cambia y cuando se cumple un objetivo.
 //
-// El estado del dominio (`EstadoDeNivel`) nunca cambia: cada cambio produce uno nuevo.
+// Un `EstadoDeNivel` (`estado.ts`) nunca cambia: cada cambio produce uno nuevo.
 // Esta clase es quien recuerda cuál es el actual.
 
 import { calcularCambios, conCambios, objetivosRecienCumplidos, valorDe } from './estado.ts';
