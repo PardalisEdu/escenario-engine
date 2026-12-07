@@ -22,7 +22,10 @@ function todosLosTramosEstanLibres(desde: Punto, puntos: readonly Punto[], terre
     const cantidadDePasos = Math.ceil(largo / PASO_AL_REVISAR_UN_TRAMO_EN_METROS);
     for (let paso = 1; paso <= cantidadDePasos; paso++) {
       const avance = paso / cantidadDePasos;
-      const sobreElTramo = { x: anterior.x + (punto.x - anterior.x) * avance, y: anterior.y + (punto.y - anterior.y) * avance };
+      const sobreElTramo = {
+        x: anterior.x + (punto.x - anterior.x) * avance,
+        y: anterior.y + (punto.y - anterior.y) * avance,
+      };
       if (!esCaminable(sobreElTramo, terreno)) return false;
     }
     anterior = punto;
@@ -83,12 +86,18 @@ test('quien está fuera del piso no tiene camino que buscar', () => {
   expect(buscarCamino({ x: -5, y: 1 }, { x: 9, y: 1 }, MAPA)).toBeUndefined();
 });
 
-test('un tramo en línea recta solo se usa si no cruza un obstáculo ni sale del piso', () => {
-  const libre = buscarCamino({ x: 1, y: 3.5 }, { x: 9, y: 3.5 }, MAPA);
-  const detrasDelPuesto = buscarCamino({ x: 1, y: 1 }, { x: 9, y: 1 }, MAPA);
-  const haciaFueraDelPiso = buscarCamino({ x: 1, y: 1 }, { x: 1, y: 6 }, MAPA);
+test('con un piso en L, el camino rodea la esquina en vez de cortar por fuera del piso', () => {
+  const pisoEnL: Terreno = {
+    pisos: [[{ x: 0, y: 0 }, { x: 4, y: 0 }, { x: 4, y: 1 }, { x: 1, y: 1 }, { x: 1, y: 4 }, { x: 0, y: 4 }]],
+    obstaculos: [],
+  };
+  const desde = { x: 3.5, y: 0.5 };
+  const hasta = { x: 0.5, y: 3.5 };
 
-  expect(libre?.puntos).toEqual([{ x: 9, y: 3.5 }]);
-  expect(detrasDelPuesto?.puntos.length).toBeGreaterThan(1);
-  expect(haciaFueraDelPiso?.puntos).not.toEqual([{ x: 1, y: 6 }]);
+  const camino = buscarCamino(desde, hasta, crearMapaDeCaminos(pisoEnL));
+
+  expect(camino?.llegaAlDestino).toBe(true);
+  expect(camino?.puntos.at(-1)).toEqual(hasta);
+  expect(camino?.puntos.length).toBeGreaterThan(1);
+  expect(todosLosTramosEstanLibres(desde, camino?.puntos ?? [], pisoEnL)).toBe(true);
 });
