@@ -55,6 +55,19 @@ test('un manifiesto con una ruta que sale de la carpeta no se acepta', () => {
   });
 });
 
+test('un manifiesto con una imagen PNG o WebP no se acepta', () => {
+  const lectura = leerManifiesto({
+    fondo: { tipo: 'imagen', archivo: 'img/fondo.png', ancho: 10, alto: 10 },
+    tele: { tipo: 'animacion', cuadros: ['img/tele_1.svg', 'img/tele_2.webp'], fps: 4, ancho: 10, alto: 10 },
+  });
+
+  const mensaje = 'el motor solo acepta imágenes SVG; conviértela a .svg';
+  expect(lectura).toEqual({
+    tipo: 'invalido',
+    errores: [`fondo.archivo: ${mensaje}`, `tele.cuadros[1]: ${mensaje}`],
+  });
+});
+
 test('un asset de un tipo desconocido no se acepta', () => {
   const lectura = leerManifiesto({ modelo: { tipo: 'modelo3d', archivo: 'casa.glb' } });
 

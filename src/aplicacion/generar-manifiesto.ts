@@ -22,9 +22,10 @@ import {
   NOMBRE_DEL_MANIFIESTO,
 } from '../dominio/manifiesto.ts';
 import type { ConfiguracionDeAssets, Manifiesto } from '../dominio/manifiesto.ts';
-import { medirImagen } from '../dominio/medir-imagen.ts';
-import { enlacesExternosDeSvg } from '../dominio/medir-svg.ts';
-import { extensionDe, tipoDeArchivoDeAsset } from '../dominio/ruta-de-asset.ts';
+import { enlacesExternosDeSvg, medirSvg } from '../dominio/medir-svg.ts';
+import { esImagenDePixeles, tipoDeArchivoDeAsset } from '../dominio/ruta-de-asset.ts';
+
+const MENSAJE_SOLO_SVG = 'el motor solo acepta imágenes SVG; conviértela a .svg';
 
 /**
  * Lo que `generarManifiesto` necesita de afuera: cómo recorrer la carpeta y cómo leer la configuración.
@@ -156,6 +157,10 @@ async function reconocerAssets(
   const archivos: ArchivoDeAsset[] = [];
 
   for (const ruta of rutas) {
+    if (esImagenDePixeles(ruta)) {
+      diagnostico.errores.push(`${ruta}: ${MENSAJE_SOLO_SVG}`);
+      continue;
+    }
     const tipo = tipoDeArchivoDeAsset(ruta);
     if (tipo === undefined) continue;
 
@@ -165,28 +170,22 @@ async function reconocerAssets(
     }
 
     const bytes = await leerArchivo(carpeta, ruta);
-    const medidas = medirImagen(ruta, bytes);
+    const texto = new TextDecoder().decode(bytes);
+    const medidas = medirSvg(texto);
     if (medidas === undefined) {
-      diagnostico.errores.push(explicarImagenSinMedidas(ruta));
+      diagnostico.errores.push(
+        `${ruta}: el SVG no tiene viewBox (ni width y height); agrégale un viewBox para saber su tamaño`,
+      );
       continue;
     }
-    avisarEnlacesExternos(ruta, bytes, diagnostico);
+    avisarEnlacesExternos(ruta, texto, diagnostico);
     archivos.push({ tipo: 'imagen', ruta, medidas });
   }
   return archivos;
 }
 
-function explicarImagenSinMedidas(ruta: string): string {
-  if (extensionDe(ruta) === '.svg') {
-    return `${ruta}: el SVG no tiene viewBox (ni width y height); agrégale un viewBox para saber su tamaño`;
-  }
-  return `${ruta}: no se pudo leer el tamaño de la imagen; revisa que el archivo no esté dañado`;
-}
-
-function avisarEnlacesExternos(ruta: string, bytes: Uint8Array, diagnostico: Diagnostico): void {
-  if (extensionDe(ruta) !== '.svg') return;
-
-  const enlaces = enlacesExternosDeSvg(new TextDecoder().decode(bytes));
+function avisarEnlacesExternos(ruta: string, textoDelSvg: string, diagnostico: Diagnostico): void {
+  const enlaces = enlacesExternosDeSvg(textoDelSvg);
   if (enlaces.length > 0) {
     diagnostico.advertencias.push(
       `${ruta}: el SVG enlaza archivos externos (${enlaces.join(', ')}); al usarse como textura no se cargan`,

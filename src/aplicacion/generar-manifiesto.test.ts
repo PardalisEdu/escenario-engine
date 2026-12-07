@@ -3,7 +3,7 @@ import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import type { ConfiguracionDeAssets } from '../dominio/manifiesto.ts';
 import { generarManifiesto, generarYEscribirManifiesto } from './generar-manifiesto.ts';
 
-/** El contenido de un archivo falso: texto, o bytes para imágenes como PNG. */
+/** El contenido de un archivo falso: texto, o bytes. */
 type ContenidoDeArchivo = string | Uint8Array;
 
 /**
@@ -99,14 +99,18 @@ test('un SVG sin viewBox es un error y entonces no se entrega manifiesto', async
   expect(resultado.manifiesto).toBeUndefined();
 });
 
-test('una imagen PNG dañada es un error', async () => {
-  const dependencias = crearDependencias({ 'niveles/casa': { 'img/fondo.png': new Uint8Array([1, 2, 3]) } });
+test('una imagen PNG o WebP es un error que pide convertirla a SVG', async () => {
+  const dependencias = crearDependencias({
+    'niveles/casa': { 'img/fondo.png': new Uint8Array([1, 2, 3]), 'img/Cielo.WEBP': new Uint8Array([4]) },
+  });
 
   const resultado = await generarManifiesto('niveles/casa', dependencias);
 
   expect(resultado.errores).toEqual([
-    'img/fondo.png: no se pudo leer el tamaño de la imagen; revisa que el archivo no esté dañado',
+    'img/Cielo.WEBP: el motor solo acepta imágenes SVG; conviértela a .svg',
+    'img/fondo.png: el motor solo acepta imágenes SVG; conviértela a .svg',
   ]);
+  expect(resultado.manifiesto).toBeUndefined();
 });
 
 test('un SVG que enlaza archivos externos da advertencia, pero el manifiesto se entrega igual', async () => {

@@ -6,14 +6,15 @@
 /** Los tipos de archivo que el motor reconoce como assets, por extensión (en minúsculas, con punto). */
 const TIPO_POR_EXTENSION: Readonly<Record<string, 'imagen' | 'audio' | 'video'>> = {
   '.svg': 'imagen',
-  '.png': 'imagen',
-  '.webp': 'imagen',
   '.mp3': 'audio',
   '.ogg': 'audio',
   '.wav': 'audio',
   '.m4a': 'audio',
   '.mp4': 'video',
 };
+
+// Imágenes que no son SVG. No son assets válidos: se rechazan con un error en vez de ignorarse sin avisar.
+const EXTENSIONES_DE_IMAGEN_DE_PIXELES = ['.png', '.webp', '.jpg', '.jpeg', '.gif', '.avif', '.bmp'];
 
 // Una barra normal o invertida. Sirve para separar las carpetas de una ruta escrita en cualquier sistema.
 const SEPARADOR_DE_CARPETAS = /[\\/]/;
@@ -49,6 +50,11 @@ export function nombreSinExtensionDe(ruta: string): string {
   const nombre = nombreDeArchivoDe(ruta);
   const extension = extensionDe(ruta);
   return nombre.slice(0, nombre.length - extension.length);
+}
+
+/** Dice si el archivo es una imagen de píxeles (`.png`, `.webp`…), formato que el motor no acepta: solo SVG. */
+export function esImagenDePixeles(ruta: string): boolean {
+  return EXTENSIONES_DE_IMAGEN_DE_PIXELES.includes(extensionDe(ruta));
 }
 
 /** Qué clase de asset es un archivo, por su extensión. `undefined` = no es un asset (se ignora). */

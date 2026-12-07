@@ -612,7 +612,8 @@ bunx escenario-engine assets niveles/casa
 - El motor convierte cada SVG en textura al tamaño que se verá en pantalla, así que se ve nítido en tablet y en proyector.
 - El generador exige que cada SVG tenga `viewBox` (o `width` y `height`); de ahí salen `ancho` y `alto`.
 - Advertencia si un SVG depende de archivos externos (fuentes o imágenes enlazadas): al usarse como textura no se cargan.
-- También se aceptan `.webp` y `.png` para fondos pintados.
+- Solo se aceptan imágenes SVG. Un `.png`, `.webp` u otra imagen de píxeles en la carpeta de assets, o en un
+  `assets.json`, es un **error** (`assets/fondo.png: el motor solo acepta imágenes SVG; conviértela a .svg`).
 
 ### 8.3 Carpeta o CDN
 

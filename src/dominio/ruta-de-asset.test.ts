@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import {
+  esImagenDePixeles,
   esRutaSeguraDeAsset,
   extensionDe,
   nombreSinExtensionDe,
@@ -56,10 +57,16 @@ test('el nombre sin extensión no lleva carpetas', () => {
 
 test('el tipo de un archivo sale de su extensión', () => {
   expect(tipoDeArchivoDeAsset('img/spr_mama.svg')).toBe('imagen');
-  expect(tipoDeArchivoDeAsset('fondo.webp')).toBe('imagen');
-  expect(tipoDeArchivoDeAsset('fondo.PNG')).toBe('imagen');
+  expect(tipoDeArchivoDeAsset('FONDO.SVG')).toBe('imagen');
   expect(tipoDeArchivoDeAsset('voz/vo_hola.mp3')).toBe('audio');
   expect(tipoDeArchivoDeAsset('video/intro.mp4')).toBe('video');
+});
+
+test('las imágenes de píxeles se reconocen para rechazarlas, aunque no tengan tipo de asset', () => {
+  expect(esImagenDePixeles('fondo.webp')).toBe(true);
+  expect(esImagenDePixeles('img/Fondo.PNG')).toBe(true);
+  expect(esImagenDePixeles('img/fondo.svg')).toBe(false);
+  expect(tipoDeArchivoDeAsset('fondo.png')).toBeUndefined();
 });
 
 test('un archivo que no es un asset no tiene tipo', () => {

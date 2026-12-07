@@ -1,4 +1,4 @@
-// Convierte un archivo de imagen (SVG, PNG o WebP) en una textura de Three.js.
+// Convierte un archivo de imagen SVG en una textura de Three.js.
 //
 // La imagen se dibuja primero en un lienzo, al tamaño en píxeles que conviene, y ese lienzo es la textura.
 // Así un SVG, que es un dibujo sin píxeles propios, queda nítido en tablet y en proyector

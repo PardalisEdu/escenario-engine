@@ -8,19 +8,23 @@
 
 import { z } from 'zod';
 import type { Asset, ConfiguracionDeAssets, Manifiesto } from '../../dominio/manifiesto.ts';
-import { esRutaSeguraDeAsset } from '../../dominio/ruta-de-asset.ts';
+import { esImagenDePixeles, esRutaSeguraDeAsset } from '../../dominio/ruta-de-asset.ts';
 
 const esquemaDeRuta = z.string().refine(esRutaSeguraDeAsset, {
   error: 'ruta no permitida: debe ser relativa a la carpeta de assets, sin ".." y sin ser una URL',
 });
 
+const esquemaDeRutaDeImagen = esquemaDeRuta.refine((ruta) => !esImagenDePixeles(ruta), {
+  error: 'el motor solo acepta imágenes SVG; conviértela a .svg',
+});
+
 const esquemaDeTamano = z.number().positive();
 
 const formaDeAsset = z.discriminatedUnion('tipo', [
-  z.strictObject({ tipo: z.literal('imagen'), archivo: esquemaDeRuta, ancho: esquemaDeTamano, alto: esquemaDeTamano }),
+  z.strictObject({ tipo: z.literal('imagen'), archivo: esquemaDeRutaDeImagen, ancho: esquemaDeTamano, alto: esquemaDeTamano }),
   z.strictObject({
     tipo: z.literal('animacion'),
-    cuadros: z.array(esquemaDeRuta).min(1),
+    cuadros: z.array(esquemaDeRutaDeImagen).min(1),
     fps: z.number().positive(),
     ancho: esquemaDeTamano,
     alto: esquemaDeTamano,

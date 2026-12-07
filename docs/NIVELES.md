@@ -674,7 +674,7 @@ niveles/
 
 | Tipo | Archivos | Notas |
 | --- | --- | --- |
-| Imagen | `.svg` (preferido), `.png`, `.webp` | Un SVG debe traer `viewBox` (o `width` y `height`): de ahí sale su tamaño. |
+| Imagen | `.svg` (único formato de imagen: un `.png` o `.webp` es error) | Un SVG debe traer `viewBox` (o `width` y `height`): de ahí sale su tamaño. |
 | Animación | `clave_1.svg`, `clave_2.svg`… | Dos o más imágenes numeradas se agrupan solas en la animación `clave`, en orden numérico. Todos los cuadros deben medir lo mismo. |
 | Audio | `.mp3`, `.ogg`, `.wav`, `.m4a` | Voces, sonidos y música. |
 | Video | `.mp4` | H.264 + AAC, que funciona en iPad y en Chrome. Suena junto con la música que esté puesta: si el video trae su propio sonido, conviene que el nivel no tenga música en ese momento. |
