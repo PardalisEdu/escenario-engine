@@ -169,9 +169,15 @@ const tocado = this.interactuables.find((interactuable) => puntoDentroDeForma(pu
 ### 4.3 Archivos
 
 - **Una responsabilidad por archivo.** Si para describirlo necesitas un «y además», son dos archivos.
+  Pero una *responsabilidad* es un tema, no una función: las funciones, tipos y constantes del mismo tema
+  viven juntos.
+- **No crees un archivo para algo pequeño con un solo uso.** Una función o un tipo de menos de ~40 líneas que
+  se usa en un solo archivo vive en ese archivo. Saltar entre archivos cuesta más que leer unas líneas de más.
+- **No exportes lo que nadie importa.** Si algo solo se usa dentro de su archivo, no lleva `export`
+  (tampoco para probarlo: se prueba a través de lo que sí se exporta).
 - **Cada archivo empieza con un comentario** que dice qué hace y, si no es obvio, cómo se usa.
   Es lo primero que lee quien llega.
-- **Archivos de hasta ~250 líneas.** Uno más largo casi siempre esconde dos ideas.
+- **Archivos de hasta ~300 líneas.** Uno más largo casi siempre esconde dos ideas.
 - **Sin archivos «cajón»:** nada de `utils.ts`, `helpers.ts` ni `comun.ts`. Cada función vive en un archivo
   con el nombre de lo que hace (`geometria.ts`, `texto-con-variables.ts`).
 - **Sin archivos `index.ts` que solo reexportan** dentro de `src/`. Se importa del archivo real, para que
