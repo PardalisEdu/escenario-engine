@@ -1,7 +1,6 @@
 import { expect, test } from 'bun:test';
 import type { Manifiesto } from '../../dominio/manifiesto.ts';
-import { leerManifiesto } from './lector-de-niveles-de-json.ts';
-import { leerConfiguracionDeAssets, redactarManifiesto } from './manifiesto-en-json.ts';
+import { leerConfiguracionDeAssets, leerManifiesto, redactarManifiesto } from './manifiesto-en-json.ts';
 
 const MANIFIESTO: Manifiesto = {
   vo_hola: { tipo: 'audio', archivo: 'voz/vo_hola.mp3' },

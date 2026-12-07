@@ -1,11 +1,16 @@
-// Los dos archivos del generador de manifiestos: lee `assets.config.json` y redacta el texto de `assets.json`.
+// Los archivos del manifiesto de assets: lee `assets.json` y `assets.config.json`, y redacta el texto de `assets.json`.
 
 import type { ConfiguracionDeAssets, Manifiesto } from '../../dominio/manifiesto.ts';
 import type { Lectura } from '../../dominio/lectura.ts';
-import { convertirAssetAJson, esquemaDeConfiguracionDeAssets } from './esquema-de-manifiesto.ts';
+import { convertirAssetAJson, esquemaDeConfiguracionDeAssets, esquemaDeManifiesto } from './esquema-de-manifiesto.ts';
 import { leerJsonConEsquema } from './leer-json.ts';
 
 const ESPACIOS_DE_SANGRIA = 2;
+
+/** Lee el JSON de un manifiesto de assets (`assets.json`). */
+export function leerManifiesto(json: unknown): Lectura<Manifiesto> {
+  return leerJsonConEsquema(esquemaDeManifiesto, json);
+}
 
 /** Lee el JSON de un `assets.config.json`. */
 export function leerConfiguracionDeAssets(json: unknown): Lectura<ConfiguracionDeAssets> {

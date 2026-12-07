@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import { crearDiagnostico } from '../../dominio/diagnostico.ts';
 import type { Diagnostico } from '../../dominio/diagnostico.ts';
 import type { Mundo } from '../../dominio/mundo.ts';
-import { leerMundo } from './lector-de-mapas-de-tiled.ts';
+import { leerMundo } from './mundo-de-tiled.ts';
 
 /** Un mapa de Tiled de 1000 × 600 píxeles con esas capas. Las pruebas usan 100 píxeles por metro. */
 function mapaCon(capas: unknown[]): unknown {

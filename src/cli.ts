@@ -2,7 +2,7 @@
 // Línea de comandos del motor: valida niveles y genera manifiestos de assets, sin navegador.
 // Corre en Bun y en Node. Uso: `escenario-engine ayuda`.
 
-import { escribirTexto, leerArchivo, listarArchivos } from './adaptadores/archivos/carpetas-de-disco.ts';
+import { escribirTexto, leerArchivo, listarArchivos } from './adaptadores/archivos/archivos-de-una-carpeta.ts';
 import { leerConfiguracionDeAssets, redactarManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
 import { generarYEscribirManifiesto } from './aplicacion/generar-manifiesto.ts';
 import { redactarInformeDeAssets, redactarInformeDeValidacion } from './aplicacion/informes.ts';

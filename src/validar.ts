@@ -7,8 +7,9 @@
 //   if (resultado.errores.length > 0) { ... }
 
 import { CargadorDeArchivos } from './adaptadores/archivos/cargador-de-archivos.ts';
-import { leerContenido, leerDescripcionDeNivel, leerManifiesto } from './adaptadores/json/lector-de-niveles-de-json.ts';
-import { leerMundo } from './adaptadores/tiled/lector-de-mapas-de-tiled.ts';
+import { leerManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
+import { leerContenido, leerDescripcionDeNivel } from './adaptadores/json/nivel-en-json.ts';
+import { leerMundo } from './adaptadores/tiled/mundo-de-tiled.ts';
 // Se importa con otro nombre porque la función pública de este archivo también se llama `validarNivel`.
 import { validarNivel as validarNivelConDependencias } from './aplicacion/validar-nivel.ts';
 import type { ResultadoDeValidacion } from './aplicacion/validar-nivel.ts';
