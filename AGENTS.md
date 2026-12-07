@@ -58,7 +58,7 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
         │   adaptadores/   three/   dom/   audio/   red/   archivos/   tiled/   json/   memoria/
         │        │ implementan
         │        ▼
-        │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · LectorDeNiveles · LectorDeMapas · Reloj · Azar
+        │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · LectorDeNiveles · LectorDeMapas · Reloj
         │                  (el de depuración: PanelDeDepuracion; los de la línea de comandos: Carpetas · EscritorDeManifiestos)
         │        ▲ usan
         │        │

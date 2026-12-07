@@ -4,7 +4,6 @@
 
 import type { CambiosDeEstado, LectorDeEstado } from '../dominio/estado.ts';
 import type { Idioma } from '../dominio/idioma.ts';
-import type { Azar } from './azar.ts';
 
 /** Cómo tocar un sonido desde un minijuego. */
 export interface OpcionesDeSonidoParaMinijuego {
@@ -136,10 +135,10 @@ export interface ContextoDeMinijuego {
   readonly assets: AssetsParaMinijuego;
   /**
    * El azar del motor: cada llamada entrega un número mayor o igual a 0 y menor que 1, como `Math.random`.
-   * Conviene usarlo en vez de `Math.random`: con la opción `semilla` de `crearEscenario`, el minijuego
-   * también se vuelve repetible.
+   * Un host puede entregar otro azar (por ejemplo, uno repetible para pruebas); por eso conviene usarlo
+   * en vez de `Math.random`.
    */
-  readonly azar: Azar;
+  readonly azar: () => number;
   /** Se dispara si el host destruye el juego. El minijuego debe limpiar lo suyo. */
   readonly senal: AbortSignal;
   /**

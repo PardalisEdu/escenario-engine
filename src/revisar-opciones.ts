@@ -38,7 +38,6 @@ const OPCIONES_QUE_EXISTEN: Readonly<Record<keyof OpcionesDeEscenario, true>> = 
   alCargar: true,
   senal: true,
   depurar: true,
-  semilla: true,
 };
 
 export function revisarOpciones(opciones: unknown): RevisionDeOpciones {
@@ -150,7 +149,7 @@ function revisarAjustes(opciones: Record<string, unknown>, errores: string[]): v
   const anotar = (opcion: string, loQueAcepta: string): void => {
     errores.push(`opciones.${opcion}: debe ser ${loQueAcepta}; llegó ${describirValor(opciones[opcion])}`);
   };
-  const { idioma, iniciarCon, origenesPermitidos, raizDeAssets, alCargar, senal, semilla } = opciones;
+  const { idioma, iniciarCon, origenesPermitidos, raizDeAssets, alCargar, senal } = opciones;
 
   if (idioma !== undefined && idioma !== 'es' && idioma !== 'en') {
     anotar('idioma', '"es" o "en"');
@@ -170,9 +169,6 @@ function revisarAjustes(opciones: Record<string, unknown>, errores: string[]): v
   }
   if (senal !== undefined && !esUnaSenal(senal)) {
     anotar('senal', 'la señal de un AbortController (controlador.signal)');
-  }
-  if (semilla !== undefined && (typeof semilla !== 'number' || !Number.isFinite(semilla))) {
-    anotar('semilla', 'un número');
   }
   for (const opcion of ['proyeccion', 'pausarAlOcultar', 'depurar']) {
     if (opciones[opcion] !== undefined && typeof opciones[opcion] !== 'boolean') {

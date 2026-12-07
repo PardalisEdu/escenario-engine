@@ -22,7 +22,6 @@ import { VolumenDelJuego } from './aplicacion/volumen-del-juego.ts';
 import { VozDelHost } from './aplicacion/voz-del-host.ts';
 import { VozEnOrden } from './aplicacion/voz-en-orden.ts';
 import { crearAvisosParaElHost } from './avisos-para-el-host.ts';
-import { crearAzarConSemilla } from './dominio/azar-con-semilla.ts';
 import { describirError, ErrorDeEscenario } from './dominio/error-de-escenario.ts';
 import { leerPartida } from './dominio/partida.ts';
 import type { Partida } from './dominio/partida.ts';
@@ -153,8 +152,7 @@ interface BaseDelJuego {
 function crearJuegoEnCurso(opciones: OpcionesDeEscenario, base: BaseDelJuego): JuegoEnCurso {
   const { escenario, interfaz, video, controles, reloj, panelDeDepuracion } = base.adaptadores;
   const audio = base.voz;
-  // Con `semilla`, el azar del juego es siempre el mismo: sirve para pruebas.
-  const azar = opciones.semilla === undefined ? Math.random : crearAzarConSemilla(opciones.semilla);
+  const azar = Math.random;
 
   let depuracion: HerramientasDeDepuracion | undefined;
   if (panelDeDepuracion !== undefined) {

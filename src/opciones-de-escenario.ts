@@ -48,6 +48,4 @@ export interface OpcionesDeEscenario {
   readonly senal?: AbortSignal;
   /** Dibuja piso, huellas y zonas, y activa la cámara libre. Por defecto `false`. */
   readonly depurar?: boolean;
-  /** Hace reproducible el azar. Sirve para pruebas. */
-  readonly semilla?: number;
 }

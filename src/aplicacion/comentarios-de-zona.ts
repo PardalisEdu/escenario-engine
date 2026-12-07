@@ -15,14 +15,13 @@ import { puntoDentroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Zona } from '../dominio/mundo.ts';
 import type { PasoDeLinea } from '../dominio/paso.ts';
-import type { Azar } from '../puertos/azar.ts';
 
 /** Lo que los comentarios necesitan para funcionar. */
 export interface PiezasDeComentarios {
   readonly contenido: Contenido;
   /** Las zonas del mapa, por nombre. */
   readonly zonas: Readonly<Record<string, Zona>>;
-  readonly azar: Azar;
+  readonly azar: () => number;
   /**
    * Dice una frase como comentario. La promesa termina cuando el globo se cierra,
    * o antes si `senal` se dispara.
