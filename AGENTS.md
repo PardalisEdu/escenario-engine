@@ -1,6 +1,6 @@
 # AGENTS.md — contexto y reglas del proyecto
 
-Este archivo es para **personas y agentes de IA** que van a leer o cambiar el código.
+Este archivo reúne las instrucciones del proyecto para **personas y agentes de IA**.
 Léelo completo antes de tocar algo. El diseño acordado de la API está en [`docs/DISENO-3.0.md`](docs/DISENO-3.0.md).
 
 > **La regla que manda sobre todas las demás:**
@@ -372,7 +372,9 @@ bun ejemplo/servidor.ts     # la demo, en http://localhost:3000
 En la dirección de la demo, `?nivel=barrio` entra directo a ese nivel y `&depurar` muestra las guías del mapa
 y activa la cámara libre (tecla `C`).
 
-Usa Bun para todo; no Node, npm ni vitest. Ver `CLAUDE.md`.
+Usa Bun para instalar dependencias, revisar tipos, ejecutar pruebas y construir el paquete.
+Las pruebas importan de `bun:test`. Usa `bunx <paquete>` para ejecutar herramientas de paquetes.
+Reserva Node para comprobar que el paquete construido en `dist/` también funciona en ese entorno.
 
 **Antes de dar un cambio por terminado:**
 
