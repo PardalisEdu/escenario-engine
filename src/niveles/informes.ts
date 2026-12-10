@@ -4,7 +4,7 @@
 import { NOMBRE_DEL_MANIFIESTO } from '../dominio/manifiesto.ts';
 import type { Manifiesto } from '../dominio/manifiesto.ts';
 import type { ResultadoDeGenerar } from './generar-manifiesto.ts';
-import type { ResultadoDeValidacion } from './validar-nivel.ts';
+import type { ResultadoDeValidacion } from '../dominio/nivel.ts';
 
 /**
  * Escribe una cantidad con su sustantivo en singular o plural, como se dice en español.

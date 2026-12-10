@@ -4,8 +4,8 @@
 
 import { escribirTexto, leerArchivo, listarArchivos } from './adaptadores/archivos/archivos-de-una-carpeta.ts';
 import { leerConfiguracionDeAssets, redactarManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
-import { generarYEscribirManifiesto } from './aplicacion/generar-manifiesto.ts';
-import { redactarInformeDeAssets, redactarInformeDeValidacion } from './aplicacion/informes.ts';
+import { generarYEscribirManifiesto } from './niveles/generar-manifiesto.ts';
+import { redactarInformeDeAssets, redactarInformeDeValidacion } from './niveles/informes.ts';
 import { interpretarComando, TEXTO_DE_AYUDA } from './aplicacion/interpretar-comando.ts';
 import { validarNivel } from './validar.ts';
 import type { OpcionesDeValidacion } from './validar.ts';

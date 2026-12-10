@@ -17,6 +17,7 @@ const CAPAS_DEL_CENTRO = ['dominio', 'puertos', 'aplicacion'];
 const PAQUETES_POR_ADAPTADOR: Record<string, readonly string[]> = {
   three: ['three'],
   json: ['zod'],
+  svg: ['@xmldom/xmldom'],
   archivos: ['node:fs', 'node:path'],
 };
 
@@ -48,7 +49,9 @@ function capaDe(rutaEnSrc: string): string {
 
 function capasQuePuedeImportar(capa: string, esPrueba: boolean): string[] {
   let permitidas: string[];
-  if (capa.startsWith('adaptadores/')) {
+  if (capa === 'niveles') {
+    permitidas = [...CAPAS_DEL_CENTRO, 'niveles', 'adaptadores/json', 'adaptadores/tiled', 'adaptadores/svg'];
+  } else if (capa.startsWith('adaptadores/')) {
     permitidas = ['dominio', 'puertos', capa];
   } else {
     const posicion = CAPAS_DEL_CENTRO.indexOf(capa);

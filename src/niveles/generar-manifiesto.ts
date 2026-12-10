@@ -22,7 +22,7 @@ import {
   NOMBRE_DEL_MANIFIESTO,
 } from '../dominio/manifiesto.ts';
 import type { ConfiguracionDeAssets, Manifiesto } from '../dominio/manifiesto.ts';
-import { enlacesExternosDeSvg, medirSvg } from '../dominio/medir-svg.ts';
+import { leerSvg } from '../adaptadores/svg/leer-svg.ts';
 import { MENSAJE_SOLO_SVG, esImagenDePixeles, tipoDeArchivoDeAsset } from '../dominio/ruta-de-asset.ts';
 
 /**
@@ -169,24 +169,24 @@ async function reconocerAssets(
 
     const bytes = await leerArchivo(carpeta, ruta);
     const texto = new TextDecoder().decode(bytes);
-    const medidas = medirSvg(texto);
+    const dibujo = leerSvg(texto);
+    if (dibujo === undefined) {
+      diagnostico.errores.push(`${ruta}: no se pudo leer el dibujo SVG; revisa el XML del archivo`);
+      continue;
+    }
+    const { medidas, enlaces } = dibujo;
     if (medidas === undefined) {
       diagnostico.errores.push(
         `${ruta}: el SVG no tiene viewBox (ni width y height); agrégale un viewBox para saber su tamaño`,
       );
       continue;
     }
-    avisarEnlacesExternos(ruta, texto, diagnostico);
+    if (enlaces.length > 0) {
+      diagnostico.advertencias.push(
+        `${ruta}: el SVG enlaza archivos externos (${enlaces.join(', ')}); al usarse como textura no se cargan`,
+      );
+    }
     archivos.push({ tipo: 'imagen', ruta, medidas });
   }
   return archivos;
-}
-
-function avisarEnlacesExternos(ruta: string, textoDelSvg: string, diagnostico: Diagnostico): void {
-  const enlaces = enlacesExternosDeSvg(textoDelSvg);
-  if (enlaces.length > 0) {
-    diagnostico.advertencias.push(
-      `${ruta}: el SVG enlaza archivos externos (${enlaces.join(', ')}); al usarse como textura no se cargan`,
-    );
-  }
 }

@@ -12,16 +12,13 @@ import {
 import { InterfazDelNavegador } from './adaptadores/dom/interfaz-del-navegador.ts';
 import { RelojDelNavegador } from './adaptadores/dom/reloj-del-navegador.ts';
 import { VideoDelNavegador } from './adaptadores/dom/video-del-navegador.ts';
-import { leerManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
-import { leerContenido, leerDescripcionDeNivel } from './adaptadores/json/nivel-en-json.ts';
 import { CargadorDeRed } from './adaptadores/red/cargador-de-red.ts';
 import { EscenarioDeThree } from './adaptadores/three/escenario-de-three.ts';
-import { leerMundo } from './adaptadores/tiled/mundo-de-tiled.ts';
 import { JuegoEnCurso } from './aplicacion/juego-en-curso.ts';
 import { leerNivelPorJugar } from './aplicacion/leer-nivel-por-jugar.ts';
 import type { FuenteDeNiveles, NivelPorJugar } from './aplicacion/leer-nivel-por-jugar.ts';
 import type { HerramientasDeDepuracion } from './aplicacion/nivel-en-juego.ts';
-import { validarNivel } from './aplicacion/validar-nivel.ts';
+import { validarNivel } from './niveles/validar-nivel.ts';
 import { VolumenDelJuego } from './aplicacion/volumen-del-juego.ts';
 import { VozDelHost } from './aplicacion/voz-del-host.ts';
 import { VozEnOrden } from './aplicacion/voz-en-orden.ts';
@@ -241,7 +238,6 @@ async function empezarElPrimerNivel(
 
 /** Los niveles se leen de la red y se validan con los minijuegos y las cinemáticas que registró el host. */
 function crearFuenteDeNiveles(opciones: OpcionesDeEscenario, cargador: CargadorDeRed): FuenteDeNiveles {
-  const dependencias = { cargador, leerDescripcionDeNivel, leerContenido, leerManifiesto, leerMundo };
   return {
     niveles: opciones.niveles ?? {},
     leerNivel: (direccionDelNivel) => {
@@ -251,7 +247,7 @@ function crearFuenteDeNiveles(opciones: OpcionesDeEscenario, cargador: CargadorD
         cinematicas: Object.keys(opciones.cinematicas ?? {}),
         raizDeAssets: opciones.raizDeAssets,
       };
-      return validarNivel(pedido, dependencias);
+      return validarNivel(pedido, cargador);
     },
   };
 }
