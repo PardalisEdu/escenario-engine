@@ -51,8 +51,8 @@ export interface PiezasDeLaVozDelHost {
 export class VozDelHost {
   private readonly piezas: PiezasDeLaVozDelHost;
   /** Corta la frase del host que se esté diciendo. */
-  private cortarLaFraseAnterior: () => void = () => {};
-  private readonly destruccion = new AbortController();
+  private fraseActual: AbortController | undefined;
+  private destruida = false;
 
   constructor(piezas: PiezasDeLaVozDelHost) {
     this.piezas = piezas;
@@ -64,21 +64,11 @@ export class VozDelHost {
    */
   async decir(texto: unknown, opciones: unknown): Promise<void> {
     const frase = this.leerFrase(texto, opciones);
-    this.cortarLaFraseAnterior();
-    if (this.destruccion.signal.aborted) return;
+    this.callar();
+    if (this.destruida) return;
 
-    // `corte` se dispara con lo primero que pase: otra frase del host empieza, o el juego se destruye.
-    const corte = new AbortController();
-    const cortar = (): void => {
-      corte.abort();
-    };
-    this.cortarLaFraseAnterior = cortar;
-    this.destruccion.signal.addEventListener('abort', cortar, { once: true });
-    try {
-      await this.piezas.voz.decirDelHost(frase, corte.signal);
-    } finally {
-      this.destruccion.signal.removeEventListener('abort', cortar);
-    }
+    this.fraseActual = new AbortController();
+    await this.piezas.voz.decirDelHost(frase, this.fraseActual.signal);
   }
 
   /**
@@ -86,13 +76,14 @@ export class VozDelHost {
    * Las líneas del juego siguen como iban. Sin una frase del host, no hace nada.
    */
   callar(): void {
-    this.cortarLaFraseAnterior();
-    this.cortarLaFraseAnterior = () => {};
+    this.fraseActual?.abort();
+    this.fraseActual = undefined;
   }
 
   /** Corta lo que el host esté diciendo y ya no dice nada más. */
   destruir(): void {
-    this.destruccion.abort();
+    this.destruida = true;
+    this.callar();
   }
 
   /** Revisa lo que mandó el host y lo convierte en una frase. Lanza `ErrorDeEscenario` si algo no sirve. */

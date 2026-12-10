@@ -51,16 +51,9 @@ export class EmisorDeEventos {
 
   /** Olvida todas las funciones registradas. */
   vaciar(): void {
-    this.oyentes.guardar.clear();
-    this.oyentes.objetivo.clear();
-    this.oyentes.palabra.clear();
-    this.oyentes.nivel.clear();
-    this.oyentes.cinematica.clear();
-    this.oyentes.dialogo.clear();
-    this.oyentes.minijuego.clear();
-    this.oyentes.estado.clear();
-    this.oyentes.salida.clear();
-    this.oyentes.error.clear();
+    for (const oyentes of Object.values(this.oyentes)) {
+      oyentes.clear();
+    }
   }
 }
 

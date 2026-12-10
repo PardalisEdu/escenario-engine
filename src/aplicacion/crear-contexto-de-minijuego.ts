@@ -4,6 +4,7 @@
 //
 // El minijuego es código del host: todo lo que pide se revisa, y nada de lo que pide puede fallar con un error.
 
+import { senalDeAccion } from './senal-de-accion.ts';
 import type { AjustesDeVoz } from '../dominio/ajustes-de-voz.ts';
 import { cumpleCondicion, leerCondicionDeTexto } from '../dominio/condicion.ts';
 import { valorDe } from '../dominio/estado.ts';
@@ -163,27 +164,20 @@ function crearAssets(senalDelMinijuego: AbortSignal, piezas: PiezasDeEscena): As
 
 function crearAudio(senalDelMinijuego: AbortSignal, piezas: PiezasDeEscena): AudioParaMinijuego {
   // Solo se dice una frase a la vez: una frase nueva corta la que estuviera sonando.
-  let cortarLaFraseAnterior = (): void => {};
+  let fraseActual: AbortController | undefined;
 
   async function decir(texto: string, idioma: Idioma, clave?: string, quien?: string): Promise<void> {
-    cortarLaFraseAnterior();
+    fraseActual?.abort();
     if (senalDelMinijuego.aborted) return;
 
-    // `corte` se dispara con lo primero que pase: otra frase empieza, o el minijuego se cierra.
     const corte = new AbortController();
-    const cortar = (): void => {
-      corte.abort();
-    };
-    cortarLaFraseAnterior = cortar;
-    senalDelMinijuego.addEventListener('abort', cortar, { once: true });
-
+    fraseActual = corte;
     const direccionDeLaVoz = buscarVozGrabada(clave, piezas);
     const voz = buscarVozDelPersonaje(quien, piezas);
     try {
-      // En el juego, `piezas.audio` es la fila de voces (voz-en-orden.ts): espera su turno y pone el tope de tiempo.
-      await piezas.audio.decir({ texto, idioma, direccionDeLaVoz, voz }, corte.signal);
+      await piezas.audio.decir({ texto, idioma, direccionDeLaVoz, voz }, senalDeAccion(corte, senalDelMinijuego));
     } finally {
-      senalDelMinijuego.removeEventListener('abort', cortar);
+      corte.abort();
     }
   }
 
