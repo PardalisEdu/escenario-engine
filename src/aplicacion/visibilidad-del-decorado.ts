@@ -5,7 +5,7 @@
 import { estaVisibleElDecorado } from '../dominio/decorado-visible.ts';
 import type { Decorado } from '../dominio/mundo.ts';
 import type { Escenario } from '../puertos/escenario.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 /** Lo que necesita la visibilidad del decorado para saber qué esconder y a quién avisarle. */
 export interface PiezasDeLaVisibilidad {

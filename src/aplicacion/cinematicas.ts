@@ -18,15 +18,15 @@ import type { Cinematica, Contenido } from '../dominio/contenido.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Zona } from '../dominio/mundo.ts';
-import type { CinematicaEnCodigo } from '../puertos/cinematica-en-codigo.ts';
+import type { CinematicaEnCodigo } from '../dominio/cinematica-en-codigo.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import type { Conversacion } from './conversacion.ts';
-import type { EjecucionDePasos } from './ejecucion-de-pasos.ts';
+import type { EjecucionDePasos } from './ejecutar-pasos.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
 import { EscenaEnCodigo } from './escena-en-codigo.ts';
 import type { LugaresParaCodigo } from './escena-en-codigo.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import { IniciosDeCinematicas } from './inicios-de-cinematicas.ts';
 
 export interface PiezasDeCinematicas {

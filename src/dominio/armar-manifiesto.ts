@@ -22,7 +22,7 @@ export type ArchivoDeAsset =
   | { readonly tipo: 'audio'; readonly ruta: string }
   | { readonly tipo: 'video'; readonly ruta: string };
 
-export interface ManifiestoArmado {
+interface ManifiestoArmado {
   readonly manifiesto: Manifiesto;
   readonly errores: readonly string[];
   readonly advertencias: readonly string[];

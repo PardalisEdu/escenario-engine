@@ -1,16 +1,56 @@
 // El ejecutor de pasos: recorre una lista de pasos y hace que ocurran, uno tras otro.
-// Aquí está lo que decide el ORDEN (condiciones, secuencias, pasos a la vez, qué sigue a un minijuego)
-// y lo que cambia el estado. Los pasos que se ven y se oyen están en ejecutar-paso-de-escena.ts.
+// Todo lo que pasa con cada tipo de paso está en el `switch` de `ejecutarPaso`: el orden (condiciones,
+// secuencias, pasos a la vez, qué sigue a un minijuego), el estado, y las acciones que se ven y se oyen
+// (las que define acciones-de-paso.ts).
 //
-// A qué ritmo va una ejecución (normal, rápido o terminada) se explica en ejecucion-de-pasos.ts.
+// Una ejecución va a uno de tres ritmos:
+//   - normal: cada paso dura lo que dura;
+//   - rápido: la escena se saltó (solo pasa en las cinemáticas, docs/DISENO-3.0.md §7.5). El paso en curso
+//     se corta y cada paso que falta se resuelve al instante dejando su resultado final: los personajes
+//     en su destino y el estado cambiado; las líneas, los sonidos y los videos se omiten;
+//   - terminada: la escena se interrumpió. No se ejecuta ningún paso más.
+//
+// Según lo que les pasa en modo rápido, los pasos de la escena son de tres clases:
+//   - los que solo se ven o se oyen (línea, efecto, espera, sonido, video) se omiten;
+//   - los que tardan y dejan algo cambiado (camina, camara, fundido, anima) dejan su resultado final;
+//   - los que ocurren de una vez (mira, aparece, desaparece, musica, sale, acompana) ocurren igual.
 
 import { cumpleCondicion } from '../dominio/condicion.ts';
+import type { AlVolver, Contenido } from '../dominio/contenido.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { Paso, PasoDeEleccion, PasoDeJuntos, PasoDeMinijuego, PasosOSecuencia } from '../dominio/paso.ts';
 import { completarTexto } from '../dominio/texto-con-variables.ts';
-import { estaEnModoRapido, yaTermino } from './ejecucion-de-pasos.ts';
-import type { EjecucionDePasos } from './ejecucion-de-pasos.ts';
-import { ejecutarPasoDeEscena } from './ejecutar-paso-de-escena.ts';
+import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { esperarOCancelar } from './esperar-o-cancelar.ts';
+
+/** Lo que acompaña a una ejecución de pasos de principio a fin. */
+export interface EjecucionDePasos {
+  readonly contenido: Contenido;
+  readonly estado: EstadoEnJuego;
+  readonly acciones: AccionesDePaso;
+  /**
+   * Al dispararse, corta el paso que esté en curso. Lo que pasa después depende de `seEstaSaltando`:
+   * si dice que sí, la ejecución sigue en modo rápido; si no, la ejecución termina.
+   */
+  readonly senal: AbortSignal;
+  /**
+   * Solo lo dan las cinemáticas: dice si `senal` se disparó porque el jugador saltó la escena.
+   * `undefined` = la escena no se puede saltar (un diálogo): al dispararse `senal`, termina.
+   */
+  readonly seEstaSaltando?: () => boolean;
+  /** Qué hacer al volver de un minijuego. `undefined` = nada: se sigue con el paso siguiente. */
+  readonly alVolver?: AlVolver;
+}
+
+/** `true` si la escena se saltó: los pasos que faltan se resuelven al instante. */
+function estaEnModoRapido(ejecucion: EjecucionDePasos): boolean {
+  return ejecucion.seEstaSaltando !== undefined && ejecucion.seEstaSaltando();
+}
+
+/** `true` si la escena se interrumpió: ya no debe ejecutarse ningún paso. */
+function yaTermino(ejecucion: EjecucionDePasos): boolean {
+  return ejecucion.senal.aborted && !estaEnModoRapido(ejecucion);
+}
 
 export async function ejecutarPasos(pasos: readonly Paso[], ejecucion: EjecucionDePasos): Promise<void> {
   for (const paso of pasos) {
@@ -32,9 +72,11 @@ export async function ejecutarPasosOSecuencia(valor: PasosOSecuencia, ejecucion:
 }
 
 async function ejecutarPaso(paso: Paso, ejecucion: EjecucionDePasos): Promise<void> {
+  const { acciones, estado, senal } = ejecucion;
+
   switch (paso.tipo) {
     case 'pon':
-      ejecucion.estado.aplicar(paso.valores);
+      estado.aplicar(paso.valores);
       break;
 
     case 'secuencia':
@@ -42,7 +84,7 @@ async function ejecutarPaso(paso: Paso, ejecucion: EjecucionDePasos): Promise<vo
       break;
 
     case 'condicional':
-      if (cumpleCondicion(paso.condicion, ejecucion.estado.actual)) {
+      if (cumpleCondicion(paso.condicion, estado.actual)) {
         await ejecutarPasos(paso.pasos, ejecucion);
       }
       break;
@@ -59,23 +101,99 @@ async function ejecutarPaso(paso: Paso, ejecucion: EjecucionDePasos): Promise<vo
       await ejecutarMinijuego(paso, ejecucion);
       break;
 
-    case 'linea':
-    case 'efecto':
-    case 'camina':
-    case 'espera':
-    case 'camara':
-    case 'mira':
-    case 'anima':
-    case 'aparece':
-    case 'desaparece':
-    case 'musica':
-    case 'sonido':
-    case 'fundido':
-    case 'video':
-    case 'sale':
-    case 'acompana':
-      await ejecutarPasoDeEscena(paso, ejecucion);
+    // Solo se ven o se oyen: al saltar la escena, se omiten.
+    case 'linea': {
+      if (estaEnModoRapido(ejecucion)) return;
+      const textoCompleto = completarTexto(paso.texto, estado.actual);
+      await esperarOCancelar(acciones.decirLinea(paso, textoCompleto, senal), senal);
       break;
+    }
+    case 'efecto':
+      if (estaEnModoRapido(ejecucion)) return;
+      await esperarOCancelar(acciones.reproducirEfecto(paso, senal), senal);
+      break;
+    case 'espera':
+      if (estaEnModoRapido(ejecucion)) return;
+      await esperarOCancelar(acciones.esperar(paso.esperaEnSegundos, senal), senal);
+      break;
+    case 'sonido':
+      if (estaEnModoRapido(ejecucion)) return;
+      acciones.tocarSonido(paso.clave);
+      break;
+    case 'video':
+      if (estaEnModoRapido(ejecucion)) return;
+      await esperarOCancelar(acciones.reproducirVideo(paso.clavePorIdioma, senal), senal);
+      break;
+
+    // Tardan y dejan algo cambiado: al saltar la escena, dejan su resultado final de una vez.
+    case 'camina': {
+      // Sin `quien`, camina el jugador; la validación garantiza que entonces el nivel tiene jugador.
+      const personaje = paso.personaje ?? ejecucion.contenido.jugador!.personaje;
+      await tardarODejarElResultado(ejecucion, {
+        tardar: () => acciones.caminar(personaje, paso.punto, senal),
+        dejarElResultado: () => acciones.colocar(personaje, paso.punto),
+      });
+      break;
+    }
+    case 'camara':
+      await tardarODejarElResultado(ejecucion, {
+        tardar: () => acciones.moverCamara(paso, senal),
+        dejarElResultado: () => acciones.cortarCamara(paso.destino),
+      });
+      break;
+    case 'fundido':
+      await tardarODejarElResultado(ejecucion, {
+        tardar: () => acciones.fundir(paso, senal),
+        dejarElResultado: () => acciones.dejarFundido(paso.sentido),
+      });
+      break;
+    case 'anima':
+      // Una animación que pasa una sola vez solo se ve: al saltar, se omite.
+      // Una que se repite deja al personaje con otro dibujo: ocurre igual, y termina en cuanto el dibujo se ve.
+      if (estaEnModoRapido(ejecucion) && !paso.repite) return;
+      await acciones.animar(paso, senal);
+      break;
+
+    // Ocurren de una vez: igual a ritmo normal y al saltar la escena.
+    case 'mira':
+      acciones.mirar(paso);
+      break;
+    case 'aparece':
+      await acciones.aparecer(paso);
+      break;
+    case 'desaparece':
+      acciones.desaparecer(paso.personaje);
+      break;
+    case 'musica':
+      acciones.ponerMusica(paso.clave);
+      break;
+    case 'sale':
+      acciones.pedirSalida(paso.destino);
+      break;
+    case 'acompana':
+      acciones.cambiarAcompanante(paso.personaje);
+      break;
+  }
+}
+
+/** Las dos formas de ejecutar un paso que tarda. */
+interface FormasDeUnPasoQueTarda {
+  /** A ritmo normal: la acción completa, que debe terminar en cuanto la señal de la ejecución se dispara. */
+  readonly tardar: () => Promise<void>;
+  /** Cómo queda todo cuando la acción ya terminó, sin esperar nada. */
+  readonly dejarElResultado: () => void;
+}
+
+/**
+ * A ritmo normal ejecuta la acción completa. Si la escena se salta, antes de empezar o a la mitad,
+ * deja el resultado final: así el nivel queda igual que si la escena se hubiera visto entera.
+ */
+async function tardarODejarElResultado(ejecucion: EjecucionDePasos, formas: FormasDeUnPasoQueTarda): Promise<void> {
+  if (!estaEnModoRapido(ejecucion)) {
+    await esperarOCancelar(formas.tardar(), ejecucion.senal);
+  }
+  if (estaEnModoRapido(ejecucion)) {
+    formas.dejarElResultado();
   }
 }
 

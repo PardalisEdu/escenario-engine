@@ -2,8 +2,8 @@
 
 import type { Idioma } from './dominio/idioma.ts';
 import type { ProgresoDeCarga } from './dominio/progreso-de-carga.ts';
-import type { CinematicaEnCodigo } from './puertos/cinematica-en-codigo.ts';
-import type { Minijuego } from './puertos/minijuego.ts';
+import type { CinematicaEnCodigo } from './dominio/cinematica-en-codigo.ts';
+import type { Minijuego } from './dominio/minijuego.ts';
 
 /** Opciones de `crearEscenario()`. Solo `nivel` es obligatoria. */
 export interface OpcionesDeEscenario {
@@ -48,6 +48,4 @@ export interface OpcionesDeEscenario {
   readonly senal?: AbortSignal;
   /** Dibuja piso, huellas y zonas, y activa la cámara libre. Por defecto `false`. */
   readonly depurar?: boolean;
-  /** Hace reproducible el azar. Sirve para pruebas. */
-  readonly semilla?: number;
 }

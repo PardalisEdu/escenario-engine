@@ -7,12 +7,11 @@ import type { Nivel } from '../dominio/nivel.ts';
 import type { PalabraDeVocabulario } from '../dominio/paso.ts';
 import type { ProgresoDeCarga } from '../dominio/progreso-de-carga.ts';
 import type { Audio } from '../puertos/audio.ts';
-import type { Azar } from '../puertos/azar.ts';
-import type { CinematicaEnCodigo } from '../puertos/cinematica-en-codigo.ts';
+import type { CinematicaEnCodigo } from '../dominio/cinematica-en-codigo.ts';
 import type { Controles } from '../puertos/controles.ts';
 import type { Escenario } from '../puertos/escenario.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
-import type { Minijuego } from '../puertos/minijuego.ts';
+import type { Minijuego } from '../dominio/minijuego.ts';
 import type { PanelDeDepuracion } from '../puertos/panel-de-depuracion.ts';
 import type { Reloj } from '../puertos/reloj.ts';
 import type { Video } from '../puertos/video.ts';
@@ -62,7 +61,7 @@ export interface PuertosParaJugar {
   readonly video: Video;
   readonly controles: Controles;
   readonly reloj: Reloj;
-  readonly azar: Azar;
+  readonly azar: () => number;
 }
 
 /** Cómo el nivel le avisa de lo que pasa a quien lo puso a jugar. */

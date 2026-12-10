@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { actualizarPartida, conElJugadorEn, leerPartida, variablesGuardadasDe } from './partida.ts';
+import { actualizarPartida, conElJugadorEn, leerPartida, variablesParaJugar } from './partida.ts';
 import type { Partida } from './partida.ts';
 
 test('una partida bien formada se lee completa', () => {
@@ -103,10 +103,12 @@ test('sin partida anterior, la partida solo tiene el nivel actual', () => {
 test('las variables guardadas de un nivel se buscan por su id', () => {
   const partida: Partida = { v: 1, nivel: 'barrio', niveles: { barrio: { estado: { tortillas: true } } } };
 
-  expect(variablesGuardadasDe(partida, 'barrio')).toEqual({ tortillas: true });
-  expect(variablesGuardadasDe(partida, 'casa')).toBeUndefined();
-  expect(variablesGuardadasDe(partida, 'constructor')).toBeUndefined();
-  expect(variablesGuardadasDe(undefined, 'barrio')).toBeUndefined();
+  const sinCompartidas = { objetivos: [], variables: [], lista: {} };
+
+  expect(variablesParaJugar(partida, 'barrio', sinCompartidas)).toEqual({ tortillas: true });
+  expect(variablesParaJugar(partida, 'casa', sinCompartidas)).toEqual({});
+  expect(variablesParaJugar(partida, 'constructor', sinCompartidas)).toEqual({});
+  expect(variablesParaJugar(undefined, 'barrio', sinCompartidas)).toBeUndefined();
 });
 
 test('decir que el jugador está en otro nivel cambia solo el nivel: lo guardado de cada nivel se conserva', () => {

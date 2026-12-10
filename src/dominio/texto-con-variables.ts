@@ -12,7 +12,7 @@ import type { DeclaracionDeEstado, EstadoDeNivel } from './estado.ts';
 import { numeroGramaticalDe } from './numero-gramatical.ts';
 
 /** Las variables que el motor calcula y que se pueden escribir entre llaves en cualquier texto. */
-export const VARIABLES_DE_TEXTO: readonly string[] = ['faltan', 'falta_o_faltan', 'cuantos_faltan', 'dinero'];
+const VARIABLES_DE_TEXTO: readonly string[] = ['faltan', 'falta_o_faltan', 'cuantos_faltan', 'dinero'];
 
 /** La variable de texto que da el verbo «falta» o «faltan». */
 export const VARIABLE_DEL_VERBO_FALTAR = 'falta_o_faltan';
@@ -37,7 +37,7 @@ export function completarTexto(texto: string, estado: EstadoDeNivel): string {
  * Las variables del nivel que un texto puede mostrar con su número: las de `estado.variables` y `estado.compartidas`.
  * Los objetivos no, porque guardan «ya lo tengo» y no un número.
  */
-export function variablesQueSePuedenMostrar(declaracion: DeclaracionDeEstado): string[] {
+function variablesQueSePuedenMostrar(declaracion: DeclaracionDeEstado): string[] {
   return [...declaracion.variables, ...(declaracion.compartidas ?? [])];
 }
 

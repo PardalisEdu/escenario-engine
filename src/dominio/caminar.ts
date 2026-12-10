@@ -62,7 +62,7 @@ export function avanzarHacia(posicion: Punto, destino: Punto, distanciaEnMetros:
  * `direccion` lleva -1, 0 o 1 en cada eje. En diagonal se avanza lo mismo que en línea recta, no más.
  * Sin dirección (los dos ejes en 0), devuelve la misma posición.
  */
-export function avanzarEnDireccion(posicion: Punto, direccion: Punto, distanciaEnMetros: number): Punto {
+function avanzarEnDireccion(posicion: Punto, direccion: Punto, distanciaEnMetros: number): Punto {
   const largoDeLaDireccion = Math.hypot(direccion.x, direccion.y);
   if (largoDeLaDireccion === 0) return posicion;
 
@@ -73,7 +73,7 @@ export function avanzarEnDireccion(posicion: Punto, direccion: Punto, distanciaE
 }
 
 /** Hasta qué tan lejos, de lado, se busca por dónde librar lo que estorba al caminar con el teclado. */
-export const ALCANCE_PARA_RODEAR_CON_EL_TECLADO_EN_METROS = 0.5;
+const ALCANCE_PARA_RODEAR_CON_EL_TECLADO_EN_METROS = 0.5;
 
 /** Cada cuánto se revisa el piso al buscar por dónde librar lo que estorba. */
 const PASO_AL_BUSCAR_POR_DONDE_RODEAR_EN_METROS = 0.05;

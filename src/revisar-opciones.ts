@@ -3,10 +3,34 @@
 // Las opciones vienen de afuera, muchas veces de JavaScript sin tipos. Un descuido (un nombre mal escrito,
 // una función que no se importó, un id de nivel que no existe) se explica aquí con un mensaje claro,
 // en vez de aparecer más tarde como un error difícil de rastrear. Todos los problemas se dicen juntos.
+// `revisarLoRecibido` es la puerta: revisa el elemento y las opciones, y es lo que llama `crearEscenario()`.
 
+import { revisarDondeMontar } from './adaptadores/dom/revisar-elemento.ts';
 import { describirValor } from './dominio/describir-valor.ts';
+import { ErrorDeEscenario } from './dominio/error-de-escenario.ts';
 import { esObjetoPlano } from './dominio/es-objeto-plano.ts';
 import type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
+
+/**
+ * Revisa el elemento y las opciones. Las advertencias van a la consola; con errores, lanza un
+ * `ErrorDeEscenario` que los trae todos. Devuelve las opciones listas para usarse: sin las que llegaron en `null`.
+ */
+export function revisarLoRecibido(elemento: unknown, opciones: OpcionesDeEscenario): OpcionesDeEscenario {
+  const revision = revisarOpciones(opciones);
+  for (const advertencia of revision.advertencias) {
+    console.warn(`[escenario-engine] ${advertencia}`);
+  }
+
+  const errores = [...revision.errores];
+  const problemaDelElemento = revisarDondeMontar(elemento);
+  if (problemaDelElemento !== undefined) {
+    errores.push(problemaDelElemento);
+  }
+  if (errores.length > 0) {
+    throw new ErrorDeEscenario(errores);
+  }
+  return quitarOpcionesVacias(opciones);
+}
 
 /** Lo que encontró la revisión. */
 export interface RevisionDeOpciones {
@@ -38,7 +62,6 @@ const OPCIONES_QUE_EXISTEN: Readonly<Record<keyof OpcionesDeEscenario, true>> = 
   alCargar: true,
   senal: true,
   depurar: true,
-  semilla: true,
 };
 
 export function revisarOpciones(opciones: unknown): RevisionDeOpciones {
@@ -150,7 +173,7 @@ function revisarAjustes(opciones: Record<string, unknown>, errores: string[]): v
   const anotar = (opcion: string, loQueAcepta: string): void => {
     errores.push(`opciones.${opcion}: debe ser ${loQueAcepta}; llegó ${describirValor(opciones[opcion])}`);
   };
-  const { idioma, iniciarCon, origenesPermitidos, raizDeAssets, alCargar, senal, semilla } = opciones;
+  const { idioma, iniciarCon, origenesPermitidos, raizDeAssets, alCargar, senal } = opciones;
 
   if (idioma !== undefined && idioma !== 'es' && idioma !== 'en') {
     anotar('idioma', '"es" o "en"');
@@ -170,9 +193,6 @@ function revisarAjustes(opciones: Record<string, unknown>, errores: string[]): v
   }
   if (senal !== undefined && !esUnaSenal(senal)) {
     anotar('senal', 'la señal de un AbortController (controlador.signal)');
-  }
-  if (semilla !== undefined && (typeof semilla !== 'number' || !Number.isFinite(semilla))) {
-    anotar('semilla', 'un número');
   }
   for (const opcion of ['proyeccion', 'pausarAlOcultar', 'depurar']) {
     if (opciones[opcion] !== undefined && typeof opciones[opcion] !== 'boolean') {

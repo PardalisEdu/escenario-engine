@@ -1,14 +1,23 @@
 // Revisa un paso de diálogo: que exista todo lo que nombra (hablante, efecto, minijuego, variables).
 // Las secuencias por nombre no se revisan aquí, sino en revisar-enlaces.ts, porque también
 // se usan desde lugares que no son pasos (por ejemplo, `salida.siBloqueada`).
+//
+// También revisa la concordancia de {falta_o_faltan}: para elegir entre «falta» y «faltan» hace falta saber
+// si el nombre del objetivo en `estado.lista` es singular o plural, y eso lo dice su artículo. Si no se sabe,
+// el texto dice «faltan»; por eso es advertencia y no error.
 
+import { numeroGramaticalDe } from './numero-gramatical.ts';
 import type { Paso, PasoDeCaminata, PasoDeEleccion, PasoDeLinea } from './paso.ts';
 import { EFECTOS_DISPONIBLES } from './paso.ts';
 import { revisarPasoDeEscena } from './revisar-paso-de-escena.ts';
 import { revisarCondicion, revisarVariableDePon } from './revisar-variables.ts';
 import type { Revision } from './revision.ts';
-import { revisarConcordanciaDeFaltan } from './revisar-concordancia.ts';
-import { nombresEntreLlaves, VARIABLE_DEL_VERBO_FALTAR, variablesDesconocidasEn } from './texto-con-variables.ts';
+import {
+  nombreConArticulo,
+  nombresEntreLlaves,
+  VARIABLE_DEL_VERBO_FALTAR,
+  variablesDesconocidasEn,
+} from './texto-con-variables.ts';
 
 export function revisarPaso(paso: Paso, ruta: string, revision: Revision): void {
   const errores = revision.diagnostico.errores;
@@ -119,5 +128,23 @@ function revisarVariablesDeTexto(texto: string, ruta: string, revision: Revision
   }
   if (nombresEntreLlaves(texto).includes(VARIABLE_DEL_VERBO_FALTAR)) {
     revisarConcordanciaDeFaltan(revision);
+  }
+}
+
+/**
+ * Anota una advertencia por cada objetivo cuyo nombre no dice si es singular o plural.
+ * Se puede llamar una vez por cada texto que usa {falta_o_faltan}: cada advertencia se anota una sola vez.
+ */
+function revisarConcordanciaDeFaltan(revision: Revision): void {
+  const declaracion = revision.contenido.estado;
+  for (const objetivo of declaracion.objetivos) {
+    const nombre = nombreConArticulo(objetivo, declaracion);
+    if (numeroGramaticalDe(nombre) !== undefined) continue;
+
+    const advertencia =
+      `estado.lista.${objetivo}: "${nombre}" no empieza con el, la, los, las, un, una, unos o unas; ` +
+      '{falta_o_faltan} dirá «faltan» cuando sea lo único que falta';
+    if (revision.diagnostico.advertencias.includes(advertencia)) continue;
+    revision.diagnostico.advertencias.push(advertencia);
   }
 }

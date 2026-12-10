@@ -16,7 +16,6 @@ test('unas opciones bien escritas no tienen errores ni advertencias', () => {
     origenesPermitidos: ['https://assets.pardalis.mx'],
     alCargar: () => {},
     senal: new AbortController().signal,
-    semilla: 7,
   });
 
   expect(revision).toEqual(SIN_PROBLEMAS);
@@ -85,7 +84,6 @@ test('una opción en null cuenta igual que no ponerla', () => {
     alCargar: null,
     senal: null,
     depurar: null,
-    semilla: null,
   });
 
   expect(revision).toEqual(SIN_PROBLEMAS);
@@ -100,10 +98,10 @@ test('el nivel inicial en null sí es un error: es la única opción obligatoria
 test('quitar las opciones vacías deja solo las que traen algo, sin tocar el objeto del host', () => {
   const alCargar = (): void => {};
   // Así llegan desde JavaScript sin tipos: con opciones en null.
-  const delHost = JSON.parse('{ "nivel": "casa", "idioma": null, "proyeccion": false, "semilla": 0 }');
+  const delHost = JSON.parse('{ "nivel": "casa", "idioma": null, "proyeccion": false }');
   delHost.alCargar = alCargar;
 
-  expect(quitarOpcionesVacias(delHost)).toEqual({ nivel: 'casa', proyeccion: false, semilla: 0, alCargar });
+  expect(quitarOpcionesVacias(delHost)).toEqual({ nivel: 'casa', proyeccion: false, alCargar });
   expect(delHost.idioma).toBeNull();
 });
 
@@ -146,7 +144,6 @@ test('cada ajuste dice lo que acepta y lo que llegó', () => {
     origenesPermitidos: 'https://assets.pardalis.mx',
     proyeccion: 'si',
     pausarAlOcultar: 'no',
-    semilla: Number.NaN,
   });
 
   expect(revision.errores).toEqual([
@@ -154,7 +151,6 @@ test('cada ajuste dice lo que acepta y lo que llegó', () => {
     'opciones.iniciarCon: debe ser "boton" o "host"; llegó "clic"',
     'opciones.origenesPermitidos: debe ser una lista de orígenes, como ["https://assets.pardalis.mx"]; ' +
       'llegó "https://assets.pardalis.mx"',
-    'opciones.semilla: debe ser un número; llegó NaN',
     'opciones.proyeccion: debe ser true o false; llegó "si"',
     'opciones.pausarAlOcultar: debe ser true o false; llegó "no"',
   ]);
@@ -167,6 +163,6 @@ test('una opción que no existe solo se advierte, y el mensaje lista las que sí
   expect(revision.advertencias).toEqual([
     'opciones.minijuego: esa opción no existe y se ignora; las opciones son: niveles, nivel, minijuegos, ' +
       'cinematicas, partida, raizDeAssets, origenesPermitidos, idioma, iniciarCon, proyeccion, pausarAlOcultar, ' +
-      'alCargar, senal, depurar, semilla',
+      'alCargar, senal, depurar',
   ]);
 });

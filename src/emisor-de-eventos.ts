@@ -2,7 +2,10 @@
 //
 // Si una de esas funciones lanza un error, el error se muestra en la consola y el motor sigue:
 // un descuido del host al escuchar un evento no debe dejar una cinemática o un diálogo a medias.
+//
+// También convierte lo que el juego avisa por dentro (`AvisosDelJuego`) en esos eventos: `crearAvisosParaElHost`.
 
+import type { AvisosDelJuego } from './aplicacion/piezas-del-juego-en-curso.ts';
 import type { EventosDeJuego, NombreDeEvento } from './juego.ts';
 
 /** La función que el host registra para un evento: recibe el dato de ese evento. */
@@ -48,15 +51,29 @@ export class EmisorDeEventos {
 
   /** Olvida todas las funciones registradas. */
   vaciar(): void {
-    this.oyentes.guardar.clear();
-    this.oyentes.objetivo.clear();
-    this.oyentes.palabra.clear();
-    this.oyentes.nivel.clear();
-    this.oyentes.cinematica.clear();
-    this.oyentes.dialogo.clear();
-    this.oyentes.minijuego.clear();
-    this.oyentes.estado.clear();
-    this.oyentes.salida.clear();
-    this.oyentes.error.clear();
+    for (const oyentes of Object.values(this.oyentes)) {
+      oyentes.clear();
+    }
   }
+}
+
+/** Convierte cada aviso del juego en el evento que el host escucha con `juego.on(...)`. */
+export function crearAvisosParaElHost(emisor: EmisorDeEventos): AvisosDelJuego {
+  return {
+    alGuardar: (partida) => emisor.emitir('guardar', partida),
+    alCumplirObjetivo: (objetivo) => emisor.emitir('objetivo', objetivo),
+    alVerPalabra: (palabra) => emisor.emitir('palabra', palabra),
+    alCambiarDeNivel: (id, anterior) => emisor.emitir('nivel', { id, anterior }),
+    alEmpezarCinematica: (id) => emisor.emitir('cinematica', { id, fase: 'inicio' }),
+    alTerminarCinematica: (id) => emisor.emitir('cinematica', { id, fase: 'fin' }),
+    alEmpezarDialogo: ({ origen, id }) => emisor.emitir('dialogo', { fase: 'inicio', origen, id }),
+    alTerminarDialogo: ({ origen, id }) => emisor.emitir('dialogo', { fase: 'fin', origen, id }),
+    alCambiarElEstado: (cambio) => emisor.emitir('estado', cambio),
+    alEmpezarMinijuego: (nombre) => emisor.emitir('minijuego', { nombre, fase: 'inicio' }),
+    alTerminarMinijuego: (nombre, cierre) => {
+      emisor.emitir('minijuego', { nombre, fase: 'fin', exito: cierre.exito, cambios: cierre.cambios });
+    },
+    alSalir: (destino) => emisor.emitir('salida', destino),
+    alFallar: (error) => emisor.emitir('error', error),
+  };
 }

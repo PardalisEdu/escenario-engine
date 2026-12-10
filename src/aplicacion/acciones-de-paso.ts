@@ -5,7 +5,7 @@
 // (el jugador tocó para seguir, el personaje llegó, el minijuego acabó) y que deben terminar también
 // en cuanto `senal` se dispara. Las que no reciben `senal` ocurren de una vez.
 //
-// Están en dos grupos: las de un diálogo (hablar, elegir, caminar, jugar) y las que dirigen la escena
+// Primero van las de un diálogo (hablar, elegir, caminar, jugar) y luego las que dirigen la escena
 // (cámara, personajes, sonido, fundidos, video). Quien las crea con las piezas de un nivel es
 // crear-acciones-de-paso.ts.
 
@@ -20,10 +20,12 @@ import type {
   PasoDeLinea,
   PasoDeMirada,
 } from '../dominio/paso.ts';
-import type { ResultadoDeMinijuego } from '../puertos/minijuego.ts';
+import type { ResultadoDeMinijuego } from '../dominio/minijuego.ts';
 
-/** Las acciones de un diálogo: lo que pasa entre el jugador y quien le habla. */
-export interface AccionesDeDialogo {
+/** Todas las acciones que el ejecutor de pasos puede pedir. */
+export interface AccionesDePaso {
+  // --- Las de un diálogo: lo que pasa entre el jugador y quien le habla ---
+
   /** Muestra y dice una línea. `textoCompleto` ya trae sus variables entre llaves reemplazadas. */
   decirLinea(linea: PasoDeLinea, textoCompleto: string, senal: AbortSignal): Promise<void>;
 
@@ -48,10 +50,9 @@ export interface AccionesDeDialogo {
 
   /** Una pausa. */
   esperar(esperaEnSegundos: number, senal: AbortSignal): Promise<void>;
-}
 
-/** Las acciones que dirigen la escena: la cámara, quién está en el escenario, lo que suena y lo que se ve. */
-export interface AccionesDeDireccion {
+  // --- Las que dirigen la escena: la cámara, quién está en el escenario, lo que suena y lo que se ve ---
+
   /** Lleva la cámara a su destino en el tiempo que dice el paso. Sin duración, es un corte. */
   moverCamara(paso: PasoDeCamara, senal: AbortSignal): Promise<void>;
   /** Deja la cámara ya en su destino, sin recorrido: es como queda al terminar `moverCamara`. */
@@ -93,6 +94,3 @@ export interface AccionesDeDireccion {
   /** Cambia quién acompaña al jugador mientras explora. Con `undefined`, ya nadie lo acompaña. */
   cambiarAcompanante(personaje: string | undefined): void;
 }
-
-/** Todas las acciones que el ejecutor de pasos puede pedir. */
-export interface AccionesDePaso extends AccionesDeDialogo, AccionesDeDireccion {}

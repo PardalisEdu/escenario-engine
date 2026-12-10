@@ -4,10 +4,10 @@ import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/contenido.ts';
 import type { AlVolver, Contenido } from '../dominio/contenido.ts';
 import { crearEstadoDeNivel, valorDe } from '../dominio/estado.ts';
 import type { Paso } from '../dominio/paso.ts';
-import type { ResultadoDeMinijuego } from '../puertos/minijuego.ts';
+import type { ResultadoDeMinijuego } from '../dominio/minijuego.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 const CONTENIDO: Contenido = {
   meta: {

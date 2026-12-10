@@ -1,13 +1,12 @@
 #!/usr/bin/env node
 // Línea de comandos del motor: valida niveles y genera manifiestos de assets, sin navegador.
 // Corre en Bun y en Node. Uso: `escenario-engine ayuda`.
-//
-import { CarpetasDeDisco } from './adaptadores/archivos/carpetas-de-disco.ts';
-import { EscritorDeManifiestosDeJson } from './adaptadores/json/escritor-de-manifiestos-de-json.ts';
-import { generarManifiesto } from './aplicacion/generar-manifiesto.ts';
+
+import { escribirTexto, leerArchivo, listarArchivos } from './adaptadores/archivos/archivos-de-una-carpeta.ts';
+import { leerConfiguracionDeAssets, redactarManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
+import { generarYEscribirManifiesto } from './niveles/generar-manifiesto.ts';
+import { redactarInformeDeAssets, redactarInformeDeValidacion } from './niveles/informes.ts';
 import { interpretarComando, TEXTO_DE_AYUDA } from './aplicacion/interpretar-comando.ts';
-import { redactarInformeDeAssets } from './aplicacion/redactar-informe-de-assets.ts';
-import { redactarInformeDeValidacion } from './aplicacion/redactar-informe-de-validacion.ts';
 import { validarNivel } from './validar.ts';
 import type { OpcionesDeValidacion } from './validar.ts';
 
@@ -47,8 +46,14 @@ async function validar(rutaDelNivel: string, registros: OpcionesDeValidacion): P
 }
 
 async function generarAssets(carpeta: string): Promise<number> {
-  const puertos = { carpetas: new CarpetasDeDisco(), escritor: new EscritorDeManifiestosDeJson() };
-  const resultado = await generarManifiesto(carpeta, puertos);
+  const dependencias = {
+    listarArchivos,
+    leerArchivo,
+    leerConfiguracion: leerConfiguracionDeAssets,
+    redactarManifiesto,
+    escribirTexto,
+  };
+  const resultado = await generarYEscribirManifiesto(carpeta, dependencias);
 
   for (const linea of redactarInformeDeAssets(carpeta, resultado)) {
     console.log(linea);

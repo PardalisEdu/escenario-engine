@@ -3,37 +3,36 @@
 
 import { AudioDelNavegador } from './adaptadores/audio/audio-del-navegador.ts';
 import { ControlesDelTeclado } from './adaptadores/dom/controles-del-teclado.ts';
-import { crearLienzo, leerDensidadDePantalla } from './adaptadores/dom/crear-lienzo.ts';
+import {
+  crearLienzo,
+  leerDensidadDePantalla,
+  leerSiSePrefiereMenosMovimiento,
+  vigilarLaVisibilidadDeLaPagina,
+} from './adaptadores/dom/entorno-del-navegador.ts';
 import { InterfazDelNavegador } from './adaptadores/dom/interfaz-del-navegador.ts';
-import { leerSiSePrefiereMenosMovimiento } from './adaptadores/dom/preferencia-de-movimiento.ts';
 import { RelojDelNavegador } from './adaptadores/dom/reloj-del-navegador.ts';
 import { VideoDelNavegador } from './adaptadores/dom/video-del-navegador.ts';
-import { vigilarLaVisibilidadDeLaPagina } from './adaptadores/dom/visibilidad-de-la-pagina.ts';
-import { LectorDeNivelesDeJson } from './adaptadores/json/lector-de-niveles-de-json.ts';
 import { CargadorDeRed } from './adaptadores/red/cargador-de-red.ts';
 import { EscenarioDeThree } from './adaptadores/three/escenario-de-three.ts';
-import { LectorDeMapasDeTiled } from './adaptadores/tiled/lector-de-mapas-de-tiled.ts';
 import { JuegoEnCurso } from './aplicacion/juego-en-curso.ts';
 import { leerNivelPorJugar } from './aplicacion/leer-nivel-por-jugar.ts';
 import type { FuenteDeNiveles, NivelPorJugar } from './aplicacion/leer-nivel-por-jugar.ts';
 import type { HerramientasDeDepuracion } from './aplicacion/nivel-en-juego.ts';
-import { validarNivel } from './aplicacion/validar-nivel.ts';
+import { validarNivel } from './niveles/validar-nivel.ts';
 import { VolumenDelJuego } from './aplicacion/volumen-del-juego.ts';
 import { VozDelHost } from './aplicacion/voz-del-host.ts';
 import { VozEnOrden } from './aplicacion/voz-en-orden.ts';
-import { crearAvisosParaElHost } from './avisos-para-el-host.ts';
-import { crearAzarConSemilla } from './dominio/azar-con-semilla.ts';
 import { describirError, ErrorDeEscenario } from './dominio/error-de-escenario.ts';
 import { leerPartida } from './dominio/partida.ts';
 import type { Partida } from './dominio/partida.ts';
-import { EmisorDeEventos } from './emisor-de-eventos.ts';
+import { crearAvisosParaElHost, EmisorDeEventos } from './emisor-de-eventos.ts';
 import type { Juego } from './juego.ts';
 import { JuegoCreado } from './juego-creado.ts';
 import type { AdaptadoresDelJuego } from './juego-creado.ts';
 import type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
 import { PausaDelJuego } from './pausa-del-juego.ts';
-import { revisarLoRecibido } from './revisar-lo-recibido.ts';
 import type { PanelDeDepuracion } from './puertos/panel-de-depuracion.ts';
+import { revisarLoRecibido } from './revisar-opciones.ts';
 
 /**
  * Crea el juego dentro de `elemento`, ocupando todo su tamaño.
@@ -67,15 +66,32 @@ export async function crearEscenario(elemento: HTMLElement, opcionesDelHost: Opc
   // Todo lo que se dice pasa por una sola fila, también lo que dice el host con `juego.decir()`.
   const voz = new VozEnOrden(adaptadores.audio, adaptadores.reloj);
   const pausa = new PausaDelJuego(adaptadores.reloj, [voz, adaptadores.video]);
-  const base = { adaptadores, voz, emisor, pausa, cargador, fuente, partidaInicial };
-  const juegoEnCurso = crearJuegoEnCurso(opciones, base);
+  const juegoEnCurso = crearJuegoEnCurso({
+    opciones,
+    cargador,
+    fuente,
+    partidaInicial,
+    adaptadores,
+    voz,
+    pausa,
+    emisor,
+  });
   const dejarDeVigilarLaPagina = pausarAlOcultarLaPagina(opciones, pausa);
   const vozDelHost = new VozDelHost({
     voz,
     vocesDelNivel: () => juegoEnCurso.vocesDelNivel(),
   });
   const volumen = new VolumenDelJuego(voz);
-  const juego = new JuegoCreado({ juegoEnCurso, emisor, pausa, adaptadores, voz, vozDelHost, volumen, dejarDeVigilarLaPagina });
+  const juego = new JuegoCreado({
+    juegoEnCurso,
+    emisor,
+    pausa,
+    adaptadores,
+    voz,
+    vozDelHost,
+    volumen,
+    dejarDeVigilarLaPagina,
+  });
 
   try {
     await empezarElPrimerNivel(primerNivel, opciones, { juego, juegoEnCurso, pausa, adaptadores });
@@ -85,6 +101,43 @@ export async function crearEscenario(elemento: HTMLElement, opcionesDelHost: Opc
     throw error;
   }
   return juego;
+}
+
+/** Arma el `JuegoEnCurso` con las opciones del host y los adaptadores ya creados. */
+function crearJuegoEnCurso(piezas: {
+  readonly opciones: OpcionesDeEscenario;
+  readonly cargador: CargadorDeRed;
+  readonly fuente: FuenteDeNiveles;
+  readonly partidaInicial: Partida | undefined;
+  readonly adaptadores: AdaptadoresDelJuego;
+  readonly voz: VozEnOrden;
+  readonly pausa: PausaDelJuego;
+  readonly emisor: EmisorDeEventos;
+}): JuegoEnCurso {
+  const { opciones, adaptadores } = piezas;
+  return new JuegoEnCurso({
+    fuente: piezas.fuente,
+    raizDeAssets: opciones.raizDeAssets,
+    cargador: piezas.cargador,
+    idiomaBase: opciones.idioma ?? 'es',
+    minijuegos: opciones.minijuegos ?? {},
+    cinematicasEnCodigo: opciones.cinematicas ?? {},
+    conMenosMovimiento: leerSiSePrefiereMenosMovimiento(),
+    alCargar: opciones.alCargar,
+    depuracion: crearHerramientasDeDepuracion(adaptadores.panelDeDepuracion, piezas.pausa),
+    // Los niveles usan la voz en fila en vez del audio del navegador.
+    puertos: {
+      escenario: adaptadores.escenario,
+      interfaz: adaptadores.interfaz,
+      audio: piezas.voz,
+      video: adaptadores.video,
+      controles: adaptadores.controles,
+      reloj: adaptadores.reloj,
+      azar: Math.random,
+    },
+    avisos: crearAvisosParaElHost(piezas.emisor),
+    partidaInicial: piezas.partidaInicial,
+  });
 }
 
 /**
@@ -138,49 +191,17 @@ function crearAdaptadores(
   };
 }
 
-/** Lo que `crearEscenario()` ya tiene armado cuando crea el juego en curso. */
-interface BaseDelJuego {
-  readonly adaptadores: AdaptadoresDelJuego;
-  /** El audio del juego, con sus voces en fila: es el que usan los niveles en vez de `adaptadores.audio`. */
-  readonly voz: VozEnOrden;
-  readonly emisor: EmisorDeEventos;
-  readonly pausa: PausaDelJuego;
-  readonly cargador: CargadorDeRed;
-  readonly fuente: FuenteDeNiveles;
-  readonly partidaInicial: Partida | undefined;
-}
-
-function crearJuegoEnCurso(opciones: OpcionesDeEscenario, base: BaseDelJuego): JuegoEnCurso {
-  const { escenario, interfaz, video, controles, reloj, panelDeDepuracion } = base.adaptadores;
-  const audio = base.voz;
-  // Con `semilla`, el azar del juego es siempre el mismo: sirve para pruebas.
-  const azar = opciones.semilla === undefined ? Math.random : crearAzarConSemilla(opciones.semilla);
-
-  let depuracion: HerramientasDeDepuracion | undefined;
-  if (panelDeDepuracion !== undefined) {
-    // La cámara libre pausa el juego mientras se encuadra un plano.
-    const pausa = base.pausa;
-    depuracion = {
-      panel: panelDeDepuracion,
-      pausarElJuego: () => pausa.pausar(),
-      reanudarElJuego: () => pausa.reanudar(),
-    };
-  }
-
-  return new JuegoEnCurso({
-    fuente: base.fuente,
-    raizDeAssets: opciones.raizDeAssets,
-    cargador: base.cargador,
-    idiomaBase: opciones.idioma ?? 'es',
-    minijuegos: opciones.minijuegos ?? {},
-    cinematicasEnCodigo: opciones.cinematicas ?? {},
-    conMenosMovimiento: leerSiSePrefiereMenosMovimiento(),
-    alCargar: opciones.alCargar,
-    depuracion,
-    puertos: { escenario, interfaz, audio, video, controles, reloj, azar },
-    avisos: crearAvisosParaElHost(base.emisor),
-    partidaInicial: base.partidaInicial,
-  });
+/** Con el panel de depuración, la cámara libre puede pausar el juego mientras se encuadra un plano. */
+function crearHerramientasDeDepuracion(
+  panel: PanelDeDepuracion | undefined,
+  pausa: PausaDelJuego,
+): HerramientasDeDepuracion | undefined {
+  if (panel === undefined) return undefined;
+  return {
+    panel,
+    pausarElJuego: () => pausa.pausar(),
+    reanudarElJuego: () => pausa.reanudar(),
+  };
 }
 
 /** Lo que hace falta para poner a jugar el primer nivel. */
@@ -217,7 +238,6 @@ async function empezarElPrimerNivel(
 
 /** Los niveles se leen de la red y se validan con los minijuegos y las cinemáticas que registró el host. */
 function crearFuenteDeNiveles(opciones: OpcionesDeEscenario, cargador: CargadorDeRed): FuenteDeNiveles {
-  const lectores = { cargador, lector: new LectorDeNivelesDeJson(), lectorDeMapas: new LectorDeMapasDeTiled() };
   return {
     niveles: opciones.niveles ?? {},
     leerNivel: (direccionDelNivel) => {
@@ -227,7 +247,7 @@ function crearFuenteDeNiveles(opciones: OpcionesDeEscenario, cargador: CargadorD
         cinematicas: Object.keys(opciones.cinematicas ?? {}),
         raizDeAssets: opciones.raizDeAssets,
       };
-      return validarNivel(pedido, lectores);
+      return validarNivel(pedido, cargador);
     },
   };
 }

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { RelojDeMemoria } from '../adaptadores/memoria/reloj-de-memoria.ts';
-import type { CuadrosDeAsset } from '../puertos/minijuego.ts';
+import type { CuadrosDeAsset } from '../dominio/minijuego.ts';
 import { animarImagenDeMinijuego, cuadroQueToca } from './animar-imagen-de-minijuego.ts';
 
 const PARPADEO: CuadrosDeAsset = { urls: ['/abiertos.svg', '/abiertos.svg', '/cerrados.svg'], cuadrosPorSegundo: 2 };

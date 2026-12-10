@@ -13,3 +13,11 @@ export interface Nivel {
   /** Las imágenes, sonidos y videos que el nivel puede usar, por clave. */
   readonly assets: AssetsDeNivel;
 }
+
+/** Diagnóstico y nivel que se entrega al terminar la validación. */
+export interface ResultadoDeValidacion {
+  readonly errores: readonly string[];
+  readonly advertencias: readonly string[];
+  /** El nivel listo para usarse. Solo existe si no hubo errores. */
+  readonly nivel?: Nivel;
+}

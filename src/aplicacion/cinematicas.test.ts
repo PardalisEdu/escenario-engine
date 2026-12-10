@@ -13,7 +13,7 @@ import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
 import type { VariablesDeEstado } from '../dominio/estado.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { Paso } from '../dominio/paso.ts';
-import type { CinematicaEnCodigo } from '../puertos/cinematica-en-codigo.ts';
+import type { CinematicaEnCodigo } from '../dominio/cinematica-en-codigo.ts';
 import { jugarNivel } from './jugar-nivel.ts';
 
 /**

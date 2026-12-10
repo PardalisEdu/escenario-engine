@@ -1,5 +1,12 @@
 import { expect, test } from 'bun:test';
-import { esRutaSeguraDeAsset, extensionDe, nombreSinExtensionDe, tipoDeArchivoDeAsset } from './ruta-de-asset.ts';
+import {
+  esImagenDePixeles,
+  esRutaSeguraDeAsset,
+  extensionDe,
+  nombreSinExtensionDe,
+  rutaDesdeLaRaizDeAssets,
+  tipoDeArchivoDeAsset,
+} from './ruta-de-asset.ts';
 
 test('una ruta relativa dentro de la carpeta es segura', () => {
   expect(esRutaSeguraDeAsset('spr_mama.svg')).toBe(true);
@@ -50,14 +57,41 @@ test('el nombre sin extensión no lleva carpetas', () => {
 
 test('el tipo de un archivo sale de su extensión', () => {
   expect(tipoDeArchivoDeAsset('img/spr_mama.svg')).toBe('imagen');
-  expect(tipoDeArchivoDeAsset('fondo.webp')).toBe('imagen');
-  expect(tipoDeArchivoDeAsset('fondo.PNG')).toBe('imagen');
+  expect(tipoDeArchivoDeAsset('FONDO.SVG')).toBe('imagen');
   expect(tipoDeArchivoDeAsset('voz/vo_hola.mp3')).toBe('audio');
   expect(tipoDeArchivoDeAsset('video/intro.mp4')).toBe('video');
+});
+
+test('las imágenes de píxeles se reconocen para rechazarlas, aunque no tengan tipo de asset', () => {
+  expect(esImagenDePixeles('fondo.webp')).toBe(true);
+  expect(esImagenDePixeles('img/Fondo.PNG')).toBe(true);
+  expect(esImagenDePixeles('img/foto.jpg')).toBe(true);
+  expect(esImagenDePixeles('img/fondo.svg')).toBe(false);
+  expect(tipoDeArchivoDeAsset('fondo.png')).toBeUndefined();
 });
 
 test('un archivo que no es un asset no tiene tipo', () => {
   expect(tipoDeArchivoDeAsset('nivel.json')).toBeUndefined();
   expect(tipoDeArchivoDeAsset('mapa.tmj')).toBeUndefined();
   expect(tipoDeArchivoDeAsset('constructor')).toBeUndefined();
+});
+
+test('la carpeta "." es la del propio nivel', () => {
+  const ruta = rutaDesdeLaRaizDeAssets('/niveles/barrio/nivel.json', '.', 'img/spr_tortu.svg');
+
+  expect(ruta).toBe('barrio/img/spr_tortu.svg');
+});
+
+test('"../comun" es una carpeta hermana de la del nivel', () => {
+  const ruta = rutaDesdeLaRaizDeAssets('https://sitio.mx/niveles/barrio/nivel.json', '../comun', 'img/spr_tommy.svg');
+
+  expect(ruta).toBe('comun/img/spr_tommy.svg');
+});
+
+test('una subcarpeta del nivel queda dentro de la carpeta del nivel', () => {
+  expect(rutaDesdeLaRaizDeAssets('/niveles/barrio/nivel.json', 'extras', 'assets.json')).toBe('barrio/extras/assets.json');
+});
+
+test('una carpeta que se sale de la raíz no tiene ruta', () => {
+  expect(rutaDesdeLaRaizDeAssets('/niveles/barrio/nivel.json', '../../secreto', 'a.svg')).toBeUndefined();
 });

@@ -15,7 +15,7 @@ import type { Contenido, Interlocutor, Rama } from '../dominio/contenido.ts';
 import type { PasosOSecuencia } from '../dominio/paso.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { ejecutarPasos, ejecutarPasosOSecuencia } from './ejecutar-pasos.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 /** Con quién se puede hablar: un NPC o un objeto interactivo del decorado. */
 export type TipoDeInterlocutor = 'npcs' | 'interactivos';

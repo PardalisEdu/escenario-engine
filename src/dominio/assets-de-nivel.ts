@@ -8,7 +8,7 @@ import type { Diagnostico } from './diagnostico.ts';
 import type { Asset, Manifiesto } from './manifiesto.ts';
 
 /** Un asset junto con la carpeta de donde sale. */
-export interface AssetUbicado {
+interface AssetUbicado {
   readonly asset: Asset;
   /** La carpeta de assets, tal como la nombra `nivel.json`. Ejemplo: `"../comun"`. */
   readonly carpeta: string;

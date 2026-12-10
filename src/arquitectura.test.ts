@@ -17,6 +17,7 @@ const CAPAS_DEL_CENTRO = ['dominio', 'puertos', 'aplicacion'];
 const PAQUETES_POR_ADAPTADOR: Record<string, readonly string[]> = {
   three: ['three'],
   json: ['zod'],
+  svg: ['@xmldom/xmldom'],
   archivos: ['node:fs', 'node:path'],
 };
 
@@ -48,7 +49,9 @@ function capaDe(rutaEnSrc: string): string {
 
 function capasQuePuedeImportar(capa: string, esPrueba: boolean): string[] {
   let permitidas: string[];
-  if (capa.startsWith('adaptadores/')) {
+  if (capa === 'niveles') {
+    permitidas = [...CAPAS_DEL_CENTRO, 'niveles', 'adaptadores/json', 'adaptadores/tiled', 'adaptadores/svg'];
+  } else if (capa.startsWith('adaptadores/')) {
     permitidas = ['dominio', 'puertos', capa];
   } else {
     const posicion = CAPAS_DEL_CENTRO.indexOf(capa);
@@ -212,17 +215,17 @@ test('un ejemplo de uso dentro de un comentario no cuenta como usar el navegador
     'export const SEGUNDOS = 2;',
   ].join('\n');
 
-  expect(revisarArchivo('puertos/minijuego.ts', contenido)).toEqual([]);
+  expect(revisarArchivo('dominio/minijuego.ts', contenido)).toEqual([]);
 });
 
 test('el código que comparte línea con un comentario, o que empieza con `*`, sí cuenta como usar el navegador', () => {
   const problema = [
-    'puertos/minijuego.ts: usa window o document; ' +
+    'dominio/minijuego.ts: usa window o document; ' +
       'eso solo se permite en adaptadores/dom, adaptadores/audio, adaptadores/red',
   ];
 
-  expect(revisarArchivo('puertos/minijuego.ts', '/* nota */ const ancho = window.innerWidth;')).toEqual(problema);
-  expect(revisarArchivo('puertos/minijuego.ts', 'const area = alto\n  * window.innerWidth;')).toEqual(problema);
+  expect(revisarArchivo('dominio/minijuego.ts', '/* nota */ const ancho = window.innerWidth;')).toEqual(problema);
+  expect(revisarArchivo('dominio/minijuego.ts', 'const area = alto\n  * window.innerWidth;')).toEqual(problema);
 });
 
 test('no se permiten archivos index.ts fuera de la entrada del paquete', () => {

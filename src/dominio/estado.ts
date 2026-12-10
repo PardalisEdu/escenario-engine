@@ -14,7 +14,7 @@ export type VariablesDeEstado = Readonly<Record<string, ValorDeEstado>>;
  * Sumarle o restarle a una variable numérica, en vez de darle un valor fijo.
  * Ejemplo: `{ resta: 10 }` para pagar 10 pesos, `{ suma: 1 }` para ganar una estrella.
  */
-export type OperacionConNumero = { readonly suma: number } | { readonly resta: number };
+type OperacionConNumero = { readonly suma: number } | { readonly resta: number };
 
 /** Lo que un paso `pon` o un minijuego le puede hacer a una variable: darle un valor fijo, o sumarle o restarle. */
 export type CambioDeVariable = ValorDeEstado | OperacionConNumero;

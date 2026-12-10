@@ -1,4 +1,4 @@
-// Convierte un archivo de imagen (SVG, PNG o WebP) en una textura de Three.js.
+// Convierte un archivo de imagen SVG en una textura de Three.js.
 //
 // La imagen se dibuja primero en un lienzo, al tamaño en píxeles que conviene, y ese lienzo es la textura.
 // Así un SVG, que es un dibujo sin píxeles propios, queda nítido en tablet y en proyector
@@ -6,7 +6,7 @@
 //
 // Quien guarda las texturas ya hechas, para no repetir este trabajo, es almacen-de-texturas.ts.
 
-import { CanvasTexture, SRGBColorSpace } from 'three';
+import { CanvasTexture, ImageLoader, SRGBColorSpace } from 'three';
 import type { Texture } from 'three';
 import { ErrorDeEscenario } from '../../dominio/error-de-escenario.ts';
 
@@ -65,17 +65,10 @@ function calcularEscala(medidas: MedidasDeDibujo, densidadDePantalla: number): n
   return Math.min(escalaDeseada, escalaMaxima);
 }
 
-function descargarImagen(direccion: string): Promise<HTMLImageElement> {
-  return new Promise((terminar, rechazar) => {
-    const imagen = new Image();
-    // Hace falta para usar como textura una imagen de otro origen (el CDN), que debe enviar cabeceras CORS.
-    imagen.crossOrigin = 'anonymous';
-    imagen.onload = (): void => {
-      terminar(imagen);
-    };
-    imagen.onerror = (): void => {
-      rechazar(new ErrorDeEscenario([`no se pudo cargar la imagen ${direccion}`]));
-    };
-    imagen.src = direccion;
-  });
+async function descargarImagen(direccion: string): Promise<HTMLImageElement> {
+  try {
+    return await new ImageLoader().setCrossOrigin('anonymous').loadAsync(direccion);
+  } catch {
+    throw new ErrorDeEscenario([`no se pudo cargar la imagen ${direccion}`]);
+  }
 }

@@ -8,7 +8,7 @@ import type { Contenido, Interlocutor } from './contenido.ts';
 import type { Paso, PasosOSecuencia } from './paso.ts';
 
 /** Lo que quiere saber quien recorre los pasos. */
-export interface VisitanteDePasos {
+interface VisitanteDePasos {
   /** Se llama una vez por cada paso. */
   alVerPaso(paso: Paso, ruta: string): void;
   /** Se llama cada vez que un lugar usa una secuencia por su nombre. */

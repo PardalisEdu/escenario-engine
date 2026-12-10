@@ -3,8 +3,7 @@
 // Los usa la cámara libre del modo depuración para saber dónde está lo que se mira y qué se tocó.
 
 import type { Contenido } from '../dominio/contenido.ts';
-import { centroDeRectangulo } from '../dominio/forma.ts';
-import { distanciaEntre } from '../dominio/geometria.ts';
+import { centroDeRectangulo, distanciaEntre } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Decorado } from '../dominio/mundo.ts';
 import type { Reparto } from './reparto.ts';

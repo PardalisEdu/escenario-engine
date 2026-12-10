@@ -2,12 +2,12 @@
 // (o siempre, si la salida no lo dice) y sigue a la salida en la pantalla aunque la cámara se mueva.
 
 import { cumpleCondicion } from '../dominio/condicion.ts';
-import { centroDeForma } from '../dominio/forma.ts';
+import { centroDeForma } from '../dominio/geometria.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Nivel } from '../dominio/nivel.ts';
 import type { Escenario } from '../puertos/escenario.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 /** A qué altura sobre el piso queda la punta de la flecha: un poco por encima de una persona. */
 const ALTURA_DE_LA_FLECHA_EN_METROS = 1.9;

@@ -12,15 +12,23 @@
 // - Si se pausa mientras el juego dice una frase, esa frase se corta y, al reanudar, se dice otra vez
 //   desde el principio. Así queda libre la voz para el host, y la niña o el niño oye la frase completa.
 //   La promesa de esa frase sigue esperando hasta que se haya dicho completa.
-// - El tope de tiempo de la voz sintetizada (decir-sin-esperar-de-mas.ts) se pone aquí y empieza a contar
+// - El tope de tiempo de la voz sintetizada (`decirSinEsperarDeMas`) se pone aquí y empieza a contar
 //   cuando a la frase le toca hablar, no cuando pidió su turno: así esperar detrás de una frase larga no le
 //   gasta el tiempo a la que sigue, que si no se callaría antes de terminar.
 // - Lo demás (sonidos, música, volumen) pasa directo al audio.
 
+import { senalDeAccion } from './senal-de-accion.ts';
 import type { VolumenesDeAudio } from '../dominio/volumenes.ts';
 import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '../puertos/audio.ts';
 import type { Reloj } from '../puertos/reloj.ts';
-import { decirSinEsperarDeMas } from './decir-sin-esperar-de-mas.ts';
+
+/**
+ * Lo más que se espera a que la voz sintetizada termine una frase. Hay dispositivos cuya voz nunca avisa
+ * que terminó; sin este tope, el globo de un comentario se quedaría en pantalla para siempre.
+ * Es holgado: ninguna voz tarda tanto en decir la frase.
+ */
+const SEGUNDOS_MAXIMOS_DE_VOZ_POR_LETRA = 0.25;
+const SEGUNDOS_MINIMOS_DEL_TOPE_DE_VOZ = 6;
 
 /** Quién pidió una frase: decide si puede decirse con el juego en pausa. */
 type OrigenDeLaFrase = 'juego' | 'host';
@@ -104,44 +112,41 @@ export class VozEnOrden implements Audio {
     senal: AbortSignal,
     origen: OrigenDeLaFrase,
   ): Promise<ResultadoDeDecir> {
-    const pedido: PedidoDeVoz = { origen, empezar: () => {}, cortarPorPausa: undefined, seCortoPorPausa: false };
-    let vuelveAlFrente = false;
-    // Una frase cortada por una pausa da otra vuelta: espera su turno otra vez y se dice desde el principio.
-    while (true) {
-      const esSuTurno = await this.esperarTurno(pedido, senal, { alFrente: vuelveAlFrente });
-      if (!esSuTurno) return 'dicho';
-      const resultado = await this.decirAhora(pedido, frase, senal);
-      if (!pedido.seCortoPorPausa) return resultado;
-      pedido.seCortoPorPausa = false;
-      vuelveAlFrente = true;
+    const corte = new AbortController();
+    const finDelPedido = senalDeAccion(corte, senal, this.destruccion.signal);
+    try {
+      const pedido: PedidoDeVoz = { origen, empezar: () => {}, cortarPorPausa: undefined, seCortoPorPausa: false };
+      let vuelveAlFrente = false;
+      // Una frase cortada por una pausa da otra vuelta: espera su turno otra vez y se dice desde el principio.
+      while (true) {
+        const esSuTurno = await this.esperarTurno(pedido, finDelPedido, { alFrente: vuelveAlFrente });
+        if (!esSuTurno) return 'dicho';
+        const resultado = await this.decirAhora(pedido, frase, finDelPedido);
+        if (!pedido.seCortoPorPausa) return resultado;
+        pedido.seCortoPorPausa = false;
+        vuelveAlFrente = true;
+      }
+    } finally {
+      corte.abort();
     }
   }
 
   /** Dice la frase que ya tiene el turno y, al terminar, le pasa el turno a la siguiente. */
   private async decirAhora(pedido: PedidoDeVoz, frase: FrasePorDecir, senal: AbortSignal): Promise<ResultadoDeDecir> {
-    // `corte` se dispara con lo primero que pase: la señal de quien la pidió, una pausa o la destrucción.
-    const corte = new AbortController();
-    const cortar = (): void => {
-      corte.abort();
-    };
-    senal.addEventListener('abort', cortar, { once: true });
-    this.destruccion.signal.addEventListener('abort', cortar, { once: true });
-    pedido.cortarPorPausa = cortar;
-    // La señal pudo dispararse entre que le tocó el turno y este momento.
-    if (senal.aborted || this.destruccion.signal.aborted) {
-      corte.abort();
-    }
-    // También pudieron pausar el juego en ese instante (por ejemplo, `reanudar()` y `pausar()` seguidos):
+    const pausa = new AbortController();
+    const finDeLaFrase = senalDeAccion(pausa, senal);
+    pedido.cortarPorPausa = () => pausa.abort();
+    // El juego pudo pausarse justo al conceder el turno (por ejemplo, `reanudar()` y `pausar()` seguidos):
     // entonces la frase del juego no empieza y vuelve a la fila, como si la pausa la hubiera cortado.
     if (this.estaPausado && pedido.origen === 'juego') {
       pedido.seCortoPorPausa = true;
-      corte.abort();
+      pausa.abort();
     }
     try {
-      return await decirSinEsperarDeMas(frase, corte.signal, { audio: this.audio, reloj: this.reloj });
+      return await this.decirSinEsperarDeMas(frase, finDeLaFrase);
     } finally {
-      senal.removeEventListener('abort', cortar);
-      this.destruccion.signal.removeEventListener('abort', cortar);
+      // Cancela la espera si terminó la voz, o la voz si se agotó el tiempo.
+      pausa.abort();
       pedido.cortarPorPausa = undefined;
       this.enCurso = undefined;
       this.darElTurno();
@@ -153,7 +158,7 @@ export class VozEnOrden implements Audio {
    * o con `false` si su señal se disparó o el audio se destruyó antes.
    */
   private esperarTurno(pedido: PedidoDeVoz, senal: AbortSignal, colocacion: { alFrente: boolean }): Promise<boolean> {
-    if (senal.aborted || this.destruccion.signal.aborted) return Promise.resolve(false);
+    if (senal.aborted) return Promise.resolve(false);
 
     return new Promise((terminar) => {
       const salirDeLaFila = (): void => {
@@ -161,17 +166,13 @@ export class VozEnOrden implements Audio {
         if (posicion >= 0) {
           this.enEspera.splice(posicion, 1);
         }
-        senal.removeEventListener('abort', salirDeLaFila);
-        this.destruccion.signal.removeEventListener('abort', salirDeLaFila);
         terminar(false);
       };
       pedido.empezar = () => {
         senal.removeEventListener('abort', salirDeLaFila);
-        this.destruccion.signal.removeEventListener('abort', salirDeLaFila);
         terminar(true);
       };
       senal.addEventListener('abort', salirDeLaFila, { once: true });
-      this.destruccion.signal.addEventListener('abort', salirDeLaFila, { once: true });
 
       if (colocacion.alFrente) {
         this.enEspera.unshift(pedido);
@@ -194,5 +195,21 @@ export class VozEnOrden implements Audio {
       pedido.empezar();
       return;
     }
+  }
+
+  /**
+   * Dice una frase y espera a que termine, pero no más de un tiempo razonable si la dice la voz sintetizada.
+   * Una voz grabada se espera completa: su archivo sí avisa cuando termina.
+   */
+  private async decirSinEsperarDeMas(frase: FrasePorDecir, senal: AbortSignal): Promise<ResultadoDeDecir> {
+    if (frase.direccionDeLaVoz !== undefined) {
+      return this.audio.decir(frase, senal);
+    }
+
+    const segundosSegunElTexto = frase.texto.length * SEGUNDOS_MAXIMOS_DE_VOZ_POR_LETRA;
+    const segundosDeTope = Math.max(SEGUNDOS_MINIMOS_DEL_TOPE_DE_VOZ, segundosSegunElTexto);
+    const voz = this.audio.decir(frase, senal);
+    const tiempoAgotado = this.reloj.esperar(segundosDeTope, senal).then((): ResultadoDeDecir => 'dicho');
+    return Promise.race([voz, tiempoAgotado]);
   }
 }

@@ -5,7 +5,7 @@ import type { Contenido } from '../dominio/contenido.ts';
 import { crearEstadoDeNivel, valorDe } from '../dominio/estado.ts';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { Conversacion } from './conversacion.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 
 const CONTENIDO: Contenido = {
   meta: { id: 'barrio', titulo: 'El barrio', personajes: { tortu: { idioma: 'es', sprite: 'spr_tortu' } } },

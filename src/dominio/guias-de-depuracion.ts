@@ -2,15 +2,14 @@
 // no se ve del mapa (el piso, las huellas, las zonas, la salida y los puntos con nombre), cada uno con su etiqueta.
 // Sirven a quien arma un nivel para comprobar que el mapa dice lo que quiso decir.
 
-import type { Forma } from './forma.ts';
-import type { Punto, Rectangulo } from './geometria.ts';
+import type { Forma, Punto, Rectangulo } from './geometria.ts';
 import type { Mundo } from './mundo.ts';
 
 /** Una guía: el contorno de un área del piso, o la marca de un lugar. */
 export type GuiaDeDepuracion = ContornoDeDepuracion | MarcaDeDepuracion;
 
 /** El contorno de un área del piso. Su etiqueta, si tiene, va en el centro. */
-export interface ContornoDeDepuracion {
+interface ContornoDeDepuracion {
   readonly tipo: 'contorno';
   readonly vertices: readonly Punto[];
   readonly color: string;
@@ -18,7 +17,7 @@ export interface ContornoDeDepuracion {
 }
 
 /** Una cruz en un lugar con nombre. */
-export interface MarcaDeDepuracion {
+interface MarcaDeDepuracion {
   readonly tipo: 'marca';
   readonly punto: Punto;
   readonly color: string;

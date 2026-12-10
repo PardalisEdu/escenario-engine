@@ -8,12 +8,11 @@ import type { Decorado } from '../dominio/mundo.ts';
 import type { PalabraDeVocabulario } from '../dominio/paso.ts';
 import type { MapaDeCaminos } from '../dominio/rejilla-de-caminos.ts';
 import type { Audio } from '../puertos/audio.ts';
-import type { Azar } from '../puertos/azar.ts';
 import type { Escenario, ImagenDeEscena } from '../puertos/escenario.ts';
 import type { Interfaz } from '../puertos/interfaz.ts';
-import type { CuadrosDeAsset, Minijuego } from '../puertos/minijuego.ts';
+import type { CuadrosDeAsset, Minijuego } from '../dominio/minijuego.ts';
 import type { Reloj } from '../puertos/reloj.ts';
-import type { EstadoEnJuego } from './estado-en-juego.ts';
+import type { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { CierreDeMinijuego } from './jugar-minijuego.ts';
 import type { Reparto } from './reparto.ts';
 import type { VocesDelNivel } from './voces-del-nivel.ts';
@@ -41,8 +40,8 @@ export interface PiezasDeEscena {
    */
   readonly audio: Audio;
   readonly reloj: Reloj;
-  /** El azar del juego. Lo reciben los minijuegos, para que una `semilla` los haga repetibles también a ellos. */
-  readonly azar: Azar;
+  /** El azar del juego (`Math.random`): entrega un número mayor o igual a 0 y menor que 1. Lo reciben los minijuegos. */
+  readonly azar: () => number;
   readonly reparto: Reparto;
   /**
    * El estado del nivel. Los minijuegos lo leen; lo cambian el ejecutor de pasos y, con lo que otorga

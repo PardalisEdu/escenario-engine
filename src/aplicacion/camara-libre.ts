@@ -12,10 +12,9 @@
 
 import { GROSOR_DE_FRANJAS_POR_DEFECTO } from '../dominio/contenido.ts';
 import type { Contenido, Plano } from '../dominio/contenido.ts';
-import { alejarPlano, girarPlano } from '../dominio/encuadrar-plano.ts';
+import { alejarPlano, girarPlano, redactarPlano } from '../dominio/plano-de-camara.ts';
 import type { Punto } from '../dominio/geometria.ts';
 import type { Decorado } from '../dominio/mundo.ts';
-import { redactarPlano } from '../dominio/redactar-plano.ts';
 import type { Escenario, Toque } from '../puertos/escenario.ts';
 import type { OrdenDeDepuracion, PanelDeDepuracion } from '../puertos/panel-de-depuracion.ts';
 import { buscarLugarMasCercano, reunirLugaresConNombre } from './lugares-con-nombre.ts';

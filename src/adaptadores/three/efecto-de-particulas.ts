@@ -3,7 +3,7 @@
 // El `confeti` no son puntitos sino papelitos que giran: está en confeti-de-papel.ts.
 //
 // El azar de aquí es solo de apariencia (hacia dónde sale cada chispa), por eso usa `Math.random`
-// y no el azar del juego.
+// directo, sin pasar por el `azar` que el motor entrega a los minijuegos.
 
 import { BufferAttribute, BufferGeometry, Color, Points, PointsMaterial } from 'three';
 

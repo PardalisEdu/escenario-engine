@@ -18,7 +18,7 @@ import type { MapaDeCaminos, RejillaDeCaminos } from './rejilla-de-caminos.ts';
 import { esCaminable } from './terreno.ts';
 import type { Terreno } from './terreno.ts';
 
-export interface Camino {
+interface Camino {
   /** Los puntos por los que hay que pasar, en orden. No incluye el punto de partida. */
   readonly puntos: readonly Punto[];
   /** `false` = el destino no se puede alcanzar: el camino termina en el lugar alcanzable más cercano a él. */
@@ -60,7 +60,7 @@ export function buscarCamino(desde: Punto, hasta: Punto, mapa: MapaDeCaminos): C
 }
 
 /** Dice si se puede ir en línea recta de un punto a otro pisando siempre donde se puede caminar. */
-export function elTramoEstaLibre(desde: Punto, hasta: Punto, terreno: Terreno): boolean {
+function elTramoEstaLibre(desde: Punto, hasta: Punto, terreno: Terreno): boolean {
   const largo = distanciaEntre(desde, hasta);
   const cantidadDePasos = Math.ceil(largo / PASO_AL_REVISAR_UN_TRAMO_EN_METROS);
 

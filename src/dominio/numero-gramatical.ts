@@ -5,13 +5,13 @@
 // «las tortillas» es plural. Un nombre que no empieza con una de esas palabras no se adivina.
 
 /** Si un nombre es de una sola cosa o de varias. */
-export type NumeroGramatical = 'singular' | 'plural';
+type NumeroGramatical = 'singular' | 'plural';
 
 /** Artículos y posesivos que dicen que el nombre es de una sola cosa: «el maíz», «tu mochila». */
-export const PALABRAS_DE_SINGULAR: readonly string[] = ['el', 'la', 'lo', 'un', 'una', 'mi', 'tu', 'su'];
+const PALABRAS_DE_SINGULAR: readonly string[] = ['el', 'la', 'lo', 'un', 'una', 'mi', 'tu', 'su'];
 
 /** Artículos y posesivos que dicen que el nombre es de varias cosas: «las tortillas», «tus libros». */
-export const PALABRAS_DE_PLURAL: readonly string[] = ['los', 'las', 'unos', 'unas', 'mis', 'tus', 'sus'];
+const PALABRAS_DE_PLURAL: readonly string[] = ['los', 'las', 'unos', 'unas', 'mis', 'tus', 'sus'];
 
 // Uno o más espacios seguidos, para separar las palabras. En "el  maíz" encuentra los dos espacios.
 const ESPACIOS = /\s+/;

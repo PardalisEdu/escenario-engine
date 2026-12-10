@@ -8,7 +8,7 @@ import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/contenido.ts';
 import type { Jugador } from '../dominio/contenido.ts';
 import { crearEstadoDeNivel } from '../dominio/estado.ts';
 import type { ImagenDeEscena } from '../puertos/escenario.ts';
-import { EstadoEnJuego } from './estado-en-juego.ts';
+import { EstadoEnJuego } from '../dominio/estado-en-juego.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 import { reproducirEfecto } from './reproducir-efecto.ts';
 import { Reparto } from './reparto.ts';

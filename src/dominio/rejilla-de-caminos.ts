@@ -13,7 +13,7 @@ import type { Terreno } from './terreno.ts';
  * Lado de cada celda. Más chico rodea mejor los rincones pero hace más celdas;
  * un cuarto de metro deja pasar a un personaje por cualquier pasillo que se vea como tal.
  */
-export const LADO_DE_CELDA_EN_METROS = 0.25;
+const LADO_DE_CELDA_EN_METROS = 0.25;
 
 export interface RejillaDeCaminos {
   /** La esquina de menor `x` y menor `y` de la rejilla. */

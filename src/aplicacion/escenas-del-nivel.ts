@@ -8,7 +8,7 @@
 
 import type { Punto } from '../dominio/geometria.ts';
 import type { Nivel } from '../dominio/nivel.ts';
-import type { CinematicaEnCodigo } from '../puertos/cinematica-en-codigo.ts';
+import type { CinematicaEnCodigo } from '../dominio/cinematica-en-codigo.ts';
 import type { Video } from '../puertos/video.ts';
 import type { CamaraDeEscena } from './camara-de-escena.ts';
 import { Cinematicas } from './cinematicas.ts';

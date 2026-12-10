@@ -11,7 +11,7 @@ import { leerCondicionDeTexto } from '../dominio/condicion.ts';
 import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/contenido.ts';
 import type { VariablesDeEstado } from '../dominio/estado.ts';
 import type { Nivel } from '../dominio/nivel.ts';
-import type { Minijuego } from '../puertos/minijuego.ts';
+import type { Minijuego } from '../dominio/minijuego.ts';
 import { jugarNivel } from './jugar-nivel.ts';
 
 /**

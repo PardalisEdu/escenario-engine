@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { distanciaEntre } from './geometria.ts';
-import { debeEmpezarASeguir, lugarParaSeguir, tapaAlOtro } from './seguir.ts';
+import { debeEmpezarASeguir, lugarParaSeguir } from './seguir.ts';
 import type { Terreno } from './terreno.ts';
 
 const JUGADOR = { x: 5, y: 2 };
@@ -21,10 +21,9 @@ test('empieza a caminar cuando el otro se aleja más de su distancia y un poco m
 });
 
 test('aunque esté cerca, empieza a caminar si quedó delante del otro tapándolo', () => {
-  expect(tapaAlOtro({ x: 5.2, y: 2.3 }, JUGADOR)).toBe(true);
   expect(debeEmpezarASeguir({ x: 5.2, y: 2.3 }, JUGADOR, 0.9)).toBe(true);
   // Detrás del otro (más lejos de la cámara) no lo tapa: su dibujo queda atrás.
-  expect(tapaAlOtro({ x: 5.2, y: 1.7 }, JUGADOR)).toBe(false);
+  expect(debeEmpezarASeguir({ x: 5.2, y: 1.7 }, JUGADOR, 0.9)).toBe(false);
 });
 
 test('su lugar está a su distancia, de su lado y un poco atrás del otro', () => {

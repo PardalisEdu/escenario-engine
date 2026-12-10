@@ -58,8 +58,8 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
         │   adaptadores/   three/   dom/   audio/   red/   archivos/   tiled/   json/   memoria/
         │        │ implementan
         │        ▼
-        │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · LectorDeNiveles · LectorDeMapas · Reloj · Azar
-        │                  (el de depuración: PanelDeDepuracion; los de la línea de comandos: Carpetas · EscritorDeManifiestos)
+        │   puertos/       Escenario · Interfaz · Audio · Video · Controles · Cargador · Reloj
+        │                  (y el de depuración: PanelDeDepuracion)
         │        ▲ usan
         │        │
         │   aplicacion/    cargar un nivel · ejecutar pasos · cinemáticas · minijuegos · guardar
@@ -73,9 +73,10 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 
 | Carpeta | Qué contiene | Puede importar de |
 | --- | --- | --- |
-| `src/dominio/` | Las reglas puras: qué es un nivel, un paso, una condición; cómo cambia el estado; qué es válido. Solo datos y funciones. | **Nada** fuera de `dominio/` |
+| `src/dominio/` | Las reglas puras: qué es un nivel, un paso, una condición; cómo cambia el estado; qué es válido. Datos y funciones, y algunas clases con estado puro, sin nada de afuera (`EstadoEnJuego`, `PartidaEnCurso`). También los contratos que **implementa el host** (`Minijuego` en `minijuego.ts`, `CinematicaEnCodigo` en `cinematica-en-codigo.ts`): son tipos del juego, no algo que la aplicación pida al exterior, así que no son puertos. | **Nada** fuera de `dominio/` |
 | `src/puertos/` | Interfaces de TypeScript que describen lo que la aplicación **necesita** del exterior. No tienen código que se ejecute. | `dominio/` |
 | `src/aplicacion/` | Los casos de uso: lo que el motor **hace**. Coordina dominio y puertos. | `dominio/`, `puertos/` |
+| `src/niveles/` | Valida niveles con el mismo lector en el navegador y la CLI. También genera manifiestos para la CLI. | `dominio/`, `puertos/`, `aplicacion/` y los adaptadores de formato JSON, Tiled y SVG |
 | `src/adaptadores/` | Una carpeta por tecnología. Cada una implementa uno o más puertos. | `dominio/`, `puertos/` y **su** librería |
 | `src/crear.ts` | La raíz de composición: el **único** lugar que crea adaptadores y se los entrega a la aplicación. | Todo |
 | `src/validar.ts` | Entrada pública sin navegador (`@pardalis/escenario-engine/validar`): arma lo necesario para validar un nivel del disco. | Todo menos `three/` y `dom/` |
@@ -86,12 +87,13 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 | Carpeta | Tecnología | Implementa |
 | --- | --- | --- |
 | `adaptadores/three/` | Three.js | `Escenario`: piso, telones, personajes de papel, cámara, efectos |
-| `adaptadores/dom/` | DOM y CSS | `Interfaz`: globos, opciones, tarjetas, botones, franjas de cine; `Video`; `Controles` del teclado; `Reloj` del navegador; `PanelDeDepuracion` |
+| `adaptadores/dom/` | DOM y CSS | `Interfaz`: globos, opciones, tarjetas, botones, franjas de cine; `Video`; `Controles` del teclado; `Reloj` del navegador; `PanelDeDepuracion`. Además las funciones de `entorno-del-navegador.ts` (lienzo, densidad de pantalla, movimiento reducido, visibilidad de la página), que solo usa `crear.ts` (no son un puerto) |
 | `adaptadores/audio/` | Web Audio y voz del navegador | `Audio`: voces, sonidos, música |
 | `adaptadores/red/` | `fetch` | `Cargador`: descarga niveles, manifiestos y assets |
-| `adaptadores/archivos/` | Archivos del disco (`node:fs`) | `Cargador` y `Carpetas` para la línea de comandos |
-| `adaptadores/json/` | Zod | `LectorDeNiveles`: convierte el JSON de `nivel.json`, del contenido y de `assets.json` en tipos del dominio. `EscritorDeManifiestos`: escribe `assets.json` |
-| `adaptadores/tiled/` | Formato `.tmj` | `LectorDeMapas`: convierte el mapa de Tiled en el `Mundo` del dominio (sin Zod: revisa el JSON a mano) |
+| `adaptadores/archivos/` | Archivos del disco (`node:fs`) | `Cargador` para la línea de comandos, y las funciones `listarArchivos`, `leerArchivo` y `escribirTexto` con las que `cli.ts` recorre y escribe una carpeta de assets (no son un puerto) |
+| `adaptadores/json/` | Zod | Funciones `leerDescripcionDeNivel`, `leerContenido` y `leerManifiesto`: convierten el JSON de `nivel.json`, del contenido y de `assets.json` en tipos del dominio para `niveles/`. La CLI usa `leerConfiguracionDeAssets` y `redactarManifiesto` para generar `assets.json` |
+| `adaptadores/svg/` | `@xmldom/xmldom` | Lee las medidas y los enlaces del dibujo al generar un manifiesto desde la CLI |
+| `adaptadores/tiled/` | Formato `.tmj` | Función `leerMundo`: convierte el mapa de Tiled en el `Mundo` del dominio (sin Zod: revisa el JSON a mano; tampoco es un puerto) |
 | `adaptadores/memoria/` | Ninguna | Versiones falsas de cada puerto, para las pruebas |
 
 ### Reglas de dependencia
@@ -115,6 +117,11 @@ Si la rompes, `bun test` falla y te dice qué archivo importó qué.
 | dice «primero esto, luego aquello» usando varias piezas | `aplicacion/` |
 | describe algo que la aplicación necesita pedir afuera | `puertos/` |
 | nombra una librería, el DOM, un formato de archivo o la red | `adaptadores/` |
+
+**¿Puerto o función?** Es un **puerto** (una interfaz en `puertos/`) si tiene estado o ciclo de vida (algo que se
+crea, se usa y se libera, como `Escenario` o `Audio`), o si tiene más de una implementación real (como `Cargador`:
+red y disco). El validador recibe el cargador e importa las funciones de lectura de cada formato. Las pruebas
+usan esos mismos lectores con archivos de un cargador en memoria.
 
 ### Por qué hexagonal aquí
 
@@ -169,9 +176,15 @@ const tocado = this.interactuables.find((interactuable) => puntoDentroDeForma(pu
 ### 4.3 Archivos
 
 - **Una responsabilidad por archivo.** Si para describirlo necesitas un «y además», son dos archivos.
+  Pero una *responsabilidad* es un tema, no una función: las funciones, tipos y constantes del mismo tema
+  viven juntos.
+- **No crees un archivo para algo pequeño con un solo uso.** Una función o un tipo de menos de ~40 líneas que
+  se usa en un solo archivo vive en ese archivo. Saltar entre archivos cuesta más que leer unas líneas de más.
+- **No exportes lo que nadie importa.** Si algo solo se usa dentro de su archivo, no lleva `export`
+  (tampoco para probarlo: se prueba a través de lo que sí se exporta).
 - **Cada archivo empieza con un comentario** que dice qué hace y, si no es obvio, cómo se usa.
   Es lo primero que lee quien llega.
-- **Archivos de hasta ~250 líneas.** Uno más largo casi siempre esconde dos ideas.
+- **Archivos de hasta ~300 líneas.** Uno más largo casi siempre esconde dos ideas.
 - **Sin archivos «cajón»:** nada de `utils.ts`, `helpers.ts` ni `comun.ts`. Cada función vive en un archivo
   con el nombre de lo que hace (`geometria.ts`, `texto-con-variables.ts`).
 - **Sin archivos `index.ts` que solo reexportan** dentro de `src/`. Se importa del archivo real, para que
@@ -359,7 +372,6 @@ bun ejemplo/servidor.ts     # la demo, en http://localhost:3000
 En la dirección de la demo, `?nivel=barrio` entra directo a ese nivel y `&depurar` muestra las guías del mapa
 y activa la cámara libre (tecla `C`).
 
-Los comandos de demo se documentan aquí conforme se agreguen.
 Usa Bun para todo; no Node, npm ni vitest. Ver `CLAUDE.md`.
 
 **Antes de dar un cambio por terminado:**
@@ -392,8 +404,7 @@ Tipos en la entrada pública, documentación en `docs/DISENO-3.0.md` y `README.m
 
 - **Una opción** se agrega en `opciones-de-escenario.ts` y se revisa en `revisar-opciones.ts`: ahí se registra
   (si no, `bun check` falla) y se comprueba su valor con un mensaje que diga qué se esperaba y qué llegó.
-- **Un evento** se agrega en `juego.ts` (`EventosDeJuego`) y en `emisor-de-eventos.ts`; quien lo emite es
-  `avisos-para-el-host.ts`.
+- **Un evento** se agrega en `juego.ts` (`EventosDeJuego`) y en `emisor-de-eventos.ts` (en la lista de oyentes); quien lo emite es `crearAvisosParaElHost`, en ese mismo archivo.
 - Lo que el host pueda escribir mal debe explicarse solo: el mensaje nombra la opción o la llamada
   (`opciones.nivel: ...`, `escena.camina("mama", "cocina"): ...`) y lleva una prueba con el texto exacto.
 - Cada tipo público lleva su comentario y, si se usa llamándolo, un `@example` corto que funcione tal cual.
