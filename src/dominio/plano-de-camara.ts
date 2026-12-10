@@ -1,6 +1,6 @@
 // Plano de cámara: los encuadres de la cámara y cómo pasa de uno a otro con suavidad (pasos `camara` con
 // duración y seguimiento), cómo se encuadra a mano con la cámara libre del modo depuración
-// (docs/DISENO-3.0.md §9.3) y cómo se escribe un plano como renglón de `mundo.planos`.
+// (docs/DISENO-3.0.md sección 9.3) y cómo se escribe un plano como renglón de `mundo.planos`.
 
 import type { AjustesDeCamara, Plano } from './contenido.ts';
 import type { Punto } from './geometria.ts';

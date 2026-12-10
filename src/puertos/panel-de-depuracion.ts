@@ -1,5 +1,5 @@
 // El puerto del panel de depuración: lo que quien arma un nivel le pide al motor con el teclado y el ratón
-// mientras usa la cámara libre (docs/DISENO-3.0.md §9.3), y el texto con el que el motor le responde.
+// mientras usa la cámara libre (docs/DISENO-3.0.md sección 9.3), y el texto con el que el motor le responde.
 // Solo existe cuando el juego se crea con `depurar: true`.
 
 import type { GrosorDeFranjas } from '../dominio/contenido.ts';

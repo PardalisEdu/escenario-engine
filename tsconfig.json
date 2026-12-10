@@ -8,7 +8,7 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": ["bun"],
 
-    // Modo estricto completo (AGENTS.md §4.5).
+    // Modo estricto completo (AGENTS.md sección 4.5).
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "noImplicitOverride": true,

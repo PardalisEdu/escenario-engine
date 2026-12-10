@@ -61,7 +61,7 @@ function ponerLaMusicaDelNivel(pedido: PedidoDeJuego, audio: Audio): void {
 }
 
 /**
- * En modo depuración, dibuja las guías del mapa y crea la cámara libre (docs/DISENO-3.0.md §9.3).
+ * En modo depuración, dibuja las guías del mapa y crea la cámara libre (docs/DISENO-3.0.md sección 9.3).
  * Sin depuración devuelve `undefined`.
  */
 async function prepararDepuracion(

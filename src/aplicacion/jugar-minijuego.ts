@@ -1,5 +1,5 @@
 // Hace que un paso `juego` ocurra: abre un espacio a pantalla completa, llama al minijuego que registró
-// el host y espera su resultado (docs/DISENO-3.0.md §6).
+// el host y espera su resultado (docs/DISENO-3.0.md sección 6).
 //
 // El minijuego es código del host: no es confiable. Por eso:
 // - si lanza un error, cuenta como `{ exito: false }` y el diálogo sigue por el camino amable `siNo`;

@@ -1,4 +1,4 @@
-// El puerto del video: reproduce un video pregrabado a pantalla completa (docs/DISENO-3.0.md §7.4).
+// El puerto del video: reproduce un video pregrabado a pantalla completa (docs/DISENO-3.0.md sección 7.4).
 
 /** Cómo terminó un video. */
 export type ResultadoDeVideo =

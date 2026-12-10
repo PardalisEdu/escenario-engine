@@ -1,4 +1,4 @@
-// La cámara libre del modo depuración (docs/DISENO-3.0.md §9.3). Con ella, quien arma un nivel encuadra
+// La cámara libre del modo depuración (docs/DISENO-3.0.md sección 9.3). Con ella, quien arma un nivel encuadra
 // a mano un plano de cámara y lo copia como JSON, listo para pegar en `mundo.planos`. No hay editor aparte.
 //
 //   C            entra o sale de la cámara libre (el juego se pausa mientras tanto)

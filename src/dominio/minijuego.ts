@@ -1,4 +1,4 @@
-// El contrato de un minijuego (docs/DISENO-3.0.md §6).
+// El contrato de un minijuego (docs/DISENO-3.0.md sección 6).
 // Un minijuego es una función que escribe el host: recibe un elemento del DOM a pantalla completa,
 // dibuja lo que quiera dentro y devuelve una promesa con el resultado.
 

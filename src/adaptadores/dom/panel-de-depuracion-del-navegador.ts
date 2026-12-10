@@ -1,5 +1,5 @@
 // El panel de depuración en el navegador: convierte teclas, arrastres del ratón y la rueda en órdenes
-// para la cámara libre (docs/DISENO-3.0.md §9.3), y muestra en una esquina el texto con el que el motor responde.
+// para la cámara libre (docs/DISENO-3.0.md sección 9.3), y muestra en una esquina el texto con el que el motor responde.
 // Este archivo solo se carga cuando el juego se crea con `depurar: true`.
 //
 // Se verifica a mano en la demo (`?depurar` en la dirección); no tiene pruebas automáticas porque necesita un navegador.

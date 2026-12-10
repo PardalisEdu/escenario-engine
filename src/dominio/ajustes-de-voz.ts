@@ -1,6 +1,6 @@
 // Cómo suena la voz sintetizada de un personaje: más aguda o más grave, más rápida o más lenta.
 // Mientras no hay voces grabadas, esto es lo que hace que mamá, el protagonista y su primo no suenen igual.
-// Se escribe en `meta.personajes.<id>.voz` del contenido (docs/NIVELES.md §3).
+// Se escribe en `meta.personajes.<id>.voz` del contenido (docs/NIVELES.md sección 3).
 
 /** Los ajustes de la voz sintetizada de alguien. 1 = como suena el dispositivo. */
 export interface AjustesDeVoz {

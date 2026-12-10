@@ -1,4 +1,4 @@
-// Las opciones que recibe `crearEscenario()` (docs/DISENO-3.0.md §4).
+// Las opciones que recibe `crearEscenario()` (docs/DISENO-3.0.md sección 4).
 
 import type { Idioma } from './dominio/idioma.ts';
 import type { ProgresoDeCarga } from './dominio/progreso-de-carga.ts';

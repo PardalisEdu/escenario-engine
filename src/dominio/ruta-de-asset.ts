@@ -1,4 +1,4 @@
-// Reglas para las rutas de archivos de assets (AGENTS.md §2, principio 5: solo se piden archivos permitidos):
+// Reglas para las rutas de archivos de assets (AGENTS.md sección 2, principio 5: solo se piden archivos permitidos):
 // qué rutas son seguras (relativas a su carpeta de assets: sin subir de carpeta, sin raíz, sin URL), cómo sacar
 // la extensión y el nombre de una ruta, qué tipo de asset es cada extensión y cómo se arma la ruta bajo la
 // `raizDeAssets` que da el host.
@@ -84,7 +84,7 @@ function decodificar(ruta: string): string {
 
 // --- Assets bajo `raizDeAssets` ---
 // Con `raizDeAssets` (una carpeta o un CDN) los assets se buscan bajo esa raíz, con la misma estructura de
-// carpetas (docs/DISENO-3.0.md §8.3). La raíz ocupa el lugar de la carpeta que contiene a las de los niveles:
+// carpetas (docs/DISENO-3.0.md sección 8.3). La raíz ocupa el lugar de la carpeta que contiene a las de los niveles:
 //
 //   nivel:    /niveles/barrio/nivel.json      raíz: https://assets.pardalis.mx/aventura/
 //   carpeta "."         archivo img/spr_tortu.svg  →  barrio/img/spr_tortu.svg

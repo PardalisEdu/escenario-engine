@@ -175,7 +175,7 @@ export type GuionDeCinematica =
   | { readonly tipo: 'pasos'; readonly pasos: readonly Paso[] }
   | { readonly tipo: 'codigo'; readonly nombre: string };
 
-/** Una escena que se reproduce sola, sin control del jugador (docs/DISENO-3.0.md §7). */
+/** Una escena que se reproduce sola, sin control del jugador (docs/DISENO-3.0.md sección 7). */
 export interface Cinematica {
   readonly inicio: InicioDeCinematica;
   /** Solo empieza si esto se cumple. Si el nivel no lo dice, es «todavía no se ha visto»: se ve una sola vez. */

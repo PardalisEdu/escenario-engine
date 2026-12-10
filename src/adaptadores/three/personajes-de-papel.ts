@@ -2,7 +2,7 @@
 // Aquí se ponen, se quitan, se mueven, se voltean y cambian de dibujo.
 //
 // Un personaje se voltea como se voltea un papel: su hoja gira hasta quedar de canto y sigue hasta
-// mostrar el otro lado («giro de papel», docs/DISENO-3.0.md §7.2).
+// mostrar el otro lado («giro de papel», docs/DISENO-3.0.md sección 7.2).
 // Y mientras camina da pasitos: su hoja sube y baja un poco y se mece, como una figura de papel
 // que alguien lleva de la mano. Así no parece que se desliza.
 

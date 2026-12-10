@@ -4,7 +4,7 @@
 //
 // Las texturas son del almacén: las piezas del escenario las usan pero no las liberan.
 // Entre un nivel y otro se conservan las que el nivel nuevo también usa y se libera el resto
-// (docs/DISENO-3.0.md §8.4): `empezarOtroLugar()` al montar, y `liberarLasQueSobran()` cuando ya cargó.
+// (docs/DISENO-3.0.md sección 8.4): `empezarOtroLugar()` al montar, y `liberarLasQueSobran()` cuando ya cargó.
 
 import type { Texture } from 'three';
 import type { ImagenDeEscena } from '../../puertos/escenario.ts';

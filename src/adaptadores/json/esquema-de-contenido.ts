@@ -179,7 +179,7 @@ const esquemaDeSalida: z.ZodType<Salida> = z.strictObject({
   flecha: esquemaDeFlecha.optional(),
 });
 
-// Sección `cinematicas` (docs/DISENO-3.0.md §7.1):
+// Sección `cinematicas` (docs/DISENO-3.0.md sección 7.1):
 //
 //   "intro": {
 //     "inicia": "alEntrar",          // "alEntrar" | "manual" | { "zona": nombre } | { "objetivo": nombre }

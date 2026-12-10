@@ -1,4 +1,4 @@
-// La `escena` que recibe una cinemática escrita en código (docs/DISENO-3.0.md §7.3).
+// La `escena` que recibe una cinemática escrita en código (docs/DISENO-3.0.md sección 7.3).
 //
 // Cada método arma el mismo paso que se escribiría en el JSON y lo manda al ejecutor de pasos:
 // así una cinemática en código se salta y se interrumpe igual que una escrita en el nivel.

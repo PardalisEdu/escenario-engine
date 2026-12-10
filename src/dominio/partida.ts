@@ -1,4 +1,4 @@
-// La partida guardada (docs/DISENO-3.0.md §10).
+// La partida guardada (docs/DISENO-3.0.md sección 10).
 // Es un objeto plano: el host lo guarda donde quiera con `JSON.stringify`.
 //
 // Una partida viene de afuera, así que no es confiable: `leerPartida` revisa su forma

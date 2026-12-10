@@ -1,4 +1,4 @@
-// Lleva la partida mientras se juega (docs/DISENO-3.0.md §10): el estado con el que se dejó cada nivel
+// Lleva la partida mientras se juega (docs/DISENO-3.0.md sección 10): el estado con el que se dejó cada nivel
 // y en qué nivel está el jugador.
 //
 // Desde que un nivel sale hacia otro, la partida ya dice que el jugador está en el nivel de destino,

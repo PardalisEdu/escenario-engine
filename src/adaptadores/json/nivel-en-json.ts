@@ -9,7 +9,7 @@ import type { Lectura } from '../../dominio/lectura.ts';
 import { esquemaDeContenido } from './esquema-de-contenido.ts';
 import { leerJsonConEsquema } from './leer-json.ts';
 
-// Cómo se escribe el archivo `nivel.json` (docs/DISENO-3.0.md §5.2):
+// Cómo se escribe el archivo `nivel.json` (docs/DISENO-3.0.md sección 5.2):
 //   { "mapa": "mapa.tmj", "contenido": "contenido.json", "assets": [".", "../comun"] }
 const esquemaDeNivel: z.ZodType<DescripcionDeNivel> = z.strictObject({
   mapa: z.string().min(1),

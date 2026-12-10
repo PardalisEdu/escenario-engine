@@ -1,4 +1,4 @@
-// Lo que dice el archivo `nivel.json`: de qué archivos se compone un nivel (docs/DISENO-3.0.md §5.2).
+// Lo que dice el archivo `nivel.json`: de qué archivos se compone un nivel (docs/DISENO-3.0.md sección 5.2).
 // Todas las rutas son relativas al propio `nivel.json`.
 
 export interface DescripcionDeNivel {

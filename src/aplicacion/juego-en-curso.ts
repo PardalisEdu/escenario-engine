@@ -1,5 +1,5 @@
 // Lleva el juego completo: qué nivel se está jugando, el paso de un nivel a otro y la partida de todos
-// (docs/DISENO-3.0.md §4, §5.3 y §10).
+// (docs/DISENO-3.0.md secciones 4, 5.3 y 10).
 //
 // Reglas:
 // - Solo se juega un nivel a la vez. Al cargar otro, el anterior termina y su estado queda en la partida.

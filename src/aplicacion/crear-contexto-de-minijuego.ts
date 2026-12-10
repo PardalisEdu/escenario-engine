@@ -1,4 +1,4 @@
-// Arma lo que el motor le entrega a un minijuego (docs/DISENO-3.0.md §6): su elemento, la configuración
+// Arma lo que el motor le entrega a un minijuego (docs/DISENO-3.0.md sección 6): su elemento, la configuración
 // del nivel, y el estado, el audio, los assets, el azar y el reloj (con su pausa) del motor vistos desde el
 // minijuego.
 //

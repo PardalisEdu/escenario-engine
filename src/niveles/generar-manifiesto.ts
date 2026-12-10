@@ -1,4 +1,4 @@
-// Caso de uso: armar el manifiesto `assets.json` de una carpeta de assets (docs/DISENO-3.0.md §8.1).
+// Caso de uso: armar el manifiesto `assets.json` de una carpeta de assets (docs/DISENO-3.0.md sección 8.1).
 // Es lo que hace `escenario-engine assets <carpeta>`. `generarManifiesto` no escribe nada: devuelve el
 // manifiesto. `generarYEscribirManifiesto` además lo guarda como `assets.json` en la carpeta.
 //

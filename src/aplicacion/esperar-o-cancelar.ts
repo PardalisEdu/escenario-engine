@@ -1,6 +1,6 @@
 // Espera una acción larga, pero deja de esperar si se cancela.
 //
-// Toda acción debería terminar sola al cancelarse (AGENTS.md §4.8). Esta función es la red de seguridad
+// Toda acción debería terminar sola al cancelarse (AGENTS.md sección 4.8). Esta función es la red de seguridad
 // para las que no lo hacen, como un minijuego del host que ignora la señal: sin ella, el diálogo
 // quedaría trabado para siempre.
 

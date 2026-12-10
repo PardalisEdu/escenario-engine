@@ -1,4 +1,4 @@
-// Las guías del modo depuración (docs/DISENO-3.0.md §9.3): los dibujos que dejan ver lo que normalmente
+// Las guías del modo depuración (docs/DISENO-3.0.md sección 9.3): los dibujos que dejan ver lo que normalmente
 // no se ve del mapa (el piso, las huellas, las zonas, la salida y los puntos con nombre), cada uno con su etiqueta.
 // Sirven a quien arma un nivel para comprobar que el mapa dice lo que quiso decir.
 

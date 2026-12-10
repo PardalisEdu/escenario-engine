@@ -1,4 +1,4 @@
-// Vigila lo que hace EMPEZAR una cinemática (docs/DISENO-3.0.md §7.1): entrar al nivel, que el jugador entre
+// Vigila lo que hace EMPEZAR una cinemática (docs/DISENO-3.0.md sección 7.1): entrar al nivel, que el jugador entre
 // a una zona, o que se cumpla un objetivo. Solo dice cuáles empiezan; reproducirlas es cosa de cinematicas.ts.
 // (Las de inicio `manual` no aparecen aquí: esas las pide el host.)
 

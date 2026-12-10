@@ -1,4 +1,4 @@
-// Decide si el motor puede pedir un archivo a una dirección (AGENTS.md §2, principio 5).
+// Decide si el motor puede pedir un archivo a una dirección (AGENTS.md sección 2, principio 5).
 // Solo se permiten dos casos: el mismo sitio que la página, o un origen HTTPS que el host
 // puso en `origenesPermitidos` (por ejemplo, su CDN).
 

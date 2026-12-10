@@ -6,7 +6,7 @@
 //   - sin duración es un corte: la cámara salta al encuadre nuevo;
 //   - con duración es un viaje: la cámara va con suavidad del encuadre que tenía al nuevo.
 //
-// Con «movimiento reducido» activo en el sistema, los viajes se vuelven cortes (docs/DISENO-3.0.md §7.5).
+// Con «movimiento reducido» activo en el sistema, los viajes se vuelven cortes (docs/DISENO-3.0.md sección 7.5).
 
 import type { AjustesDeCamara, Contenido } from '../dominio/contenido.ts';
 import { mezclarEncuadres, perseguirEncuadre, suavizarAvance } from '../dominio/plano-de-camara.ts';

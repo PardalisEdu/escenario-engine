@@ -1,4 +1,4 @@
-// Anima una imagen de un minijuego (`assets.animar`, docs/DISENO-3.0.md §6): le va cambiando la dirección
+// Anima una imagen de un minijuego (`assets.animar`, docs/DISENO-3.0.md sección 6): le va cambiando la dirección
 // (`src`) para que muestre, uno tras otro, los cuadros de una animación del manifiesto.
 //
 // Hace con un `<img>` lo mismo que el escenario hace con las hojas de papel

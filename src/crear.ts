@@ -1,4 +1,4 @@
-// `crearEscenario()`: la única puerta de entrada del motor en el navegador (docs/DISENO-3.0.md §4).
+// `crearEscenario()`: la única puerta de entrada del motor en el navegador (docs/DISENO-3.0.md sección 4).
 // Es la raíz de composición: el único lugar que crea los adaptadores del navegador y se los entrega a la aplicación.
 
 import { AudioDelNavegador } from './adaptadores/audio/audio-del-navegador.ts';
@@ -222,7 +222,7 @@ async function empezarElPrimerNivel(
   const empiezaConElBoton = opciones.iniciarCon !== 'host';
   if (empiezaConElBoton) {
     // Hasta que toquen el botón no pasa el tiempo: así la cinemática de entrada empieza con ese toque,
-    // que es también el que deja al navegador reproducir sonido (§7.5).
+    // que es también el que deja al navegador reproducir sonido (sección 7.5).
     pausa.esperarElInicio();
   }
   await piezas.juegoEnCurso.jugar(primerNivel);

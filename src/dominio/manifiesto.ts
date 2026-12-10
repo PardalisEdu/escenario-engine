@@ -1,5 +1,5 @@
 // El manifiesto de assets: la lista de imágenes, animaciones, sonidos y videos de una carpeta,
-// cada uno con su clave (docs/DISENO-3.0.md §8.1). Es el contenido del archivo `assets.json`,
+// cada uno con su clave (docs/DISENO-3.0.md sección 8.1). Es el contenido del archivo `assets.json`,
 // que nadie escribe a mano: lo genera `escenario-engine assets <carpeta>`.
 //
 // La clave de un asset es el nombre de su archivo sin extensión: `img/spr_mama.svg` → `spr_mama`.

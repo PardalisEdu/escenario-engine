@@ -1,5 +1,5 @@
 // `juego.decir(texto, opciones)`: el host dice algo en voz alta con la voz del motor, por ejemplo una palabra
-// de su cuaderno o lo que dice su pantalla final (docs/DISENO-3.0.md §4, «El objeto `juego`»).
+// de su cuaderno o lo que dice su pantalla final (docs/DISENO-3.0.md sección 4, «El objeto `juego`»).
 //
 // Por qué pasa por el motor y no directo por la voz del navegador: así espera su turno en la misma fila que
 // las líneas del juego (voz-en-orden.ts) y no se encima con ellas ni las corta; y se oye aunque el juego

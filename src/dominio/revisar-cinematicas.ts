@@ -1,4 +1,4 @@
-// Revisa la sección `cinematicas` del contenido (docs/DISENO-3.0.md §7):
+// Revisa la sección `cinematicas` del contenido (docs/DISENO-3.0.md sección 7):
 // - lo que la hace empezar existe (el objetivo; la zona se revisa aparte, contra el mapa);
 // - su condición usa variables declaradas;
 // - si está escrita en código, el host la registró;

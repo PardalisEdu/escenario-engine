@@ -8,7 +8,7 @@ Para quién es cada documento:
 - [`AGENTS.md`](../AGENTS.md): arquitectura y reglas de código.
 
 Es una **reescritura completa**: no hay compatibilidad con la versión 2.0 (`EscenarioEngine` sobre Phaser),
-ni con sus mapas, ni con sus partidas guardadas. Los números de sección (§) se citan desde comentarios del
+ni con sus mapas, ni con sus partidas guardadas. Los números de sección se citan desde comentarios del
 código: no los renumeres.
 
 ## 1. Objetivo
@@ -30,7 +30,7 @@ Un paquete simple de usar que dibuje el modo Aventura de Pardalis con estilo «p
 | Versión anterior | **Se reescribe todo.** Sin compatibilidad hacia atrás |
 
 Los principios de Pardalis (nunca castigar, nada requiere leer, el motor no navega ni guarda por su cuenta,
-lo validado no falla al jugar) están en [`AGENTS.md` §2](../AGENTS.md).
+lo validado no falla al jugar) están en [`AGENTS.md` sección 2](../AGENTS.md).
 
 ## 2. Reescritura: qué se toma de la versión anterior
 
@@ -47,7 +47,7 @@ De la versión 2.0 se toman **ideas**, no archivos ni formatos:
 No se arrastra: Phaser, el formato v1 sin mapa, los mapas en coordenadas de pantalla, el contrato de
 minijuegos sobre escenas del motor gráfico, las migraciones de partidas viejas y las advertencias de deprecación.
 
-La estructura del código (carpetas, puertos, adaptadores) y sus reglas están en [`AGENTS.md` §3](../AGENTS.md).
+La estructura del código (carpetas, puertos, adaptadores) y sus reglas están en [`AGENTS.md` sección 3](../AGENTS.md).
 
 ## 3. Uso mínimo
 
@@ -95,18 +95,18 @@ Cada uno trae su explicación al pasar el cursor en el editor.
 | --- | --- | --- | --- |
 | `niveles` | `Record<string, string>` | — | Id de nivel → URL de su `nivel.json`. |
 | `nivel` | `string` | — | Id del nivel inicial, o directamente una URL si solo hay un nivel. |
-| `minijuegos` | `Record<string, Minijuego>` | `{}` | Ver §6. |
-| `cinematicas` | `Record<string, CinematicaEnCodigo>` | `{}` | Cinemáticas escritas en código. Ver §7. |
+| `minijuegos` | `Record<string, Minijuego>` | `{}` | Ver la sección 6. |
+| `cinematicas` | `Record<string, CinematicaEnCodigo>` | `{}` | Cinemáticas escritas en código. Ver la sección 7. |
 | `partida` | `unknown` | `undefined` | Partida a restaurar. Corrupta o de otra versión: se ignora con advertencia. Si nombra un nivel de `niveles`, el juego continúa en ese nivel y no en `nivel`. |
-| `raizDeAssets` | `string` | junto a cada `nivel.json` | Carpeta o CDN donde están los assets. Ver §8.3. |
+| `raizDeAssets` | `string` | junto a cada `nivel.json` | Carpeta o CDN donde están los assets. Ver la sección 8.3. |
 | `origenesPermitidos` | `string[]` | `[]` | Orígenes HTTPS externos permitidos (el CDN). |
 | `idioma` | `'es' \| 'en'` | `'es'` | Idioma base de la interfaz. |
-| `iniciarCon` | `'boton' \| 'host'` | `'boton'` | Quién da el primer toque que desbloquea el audio. Ver §7.5. |
+| `iniciarCon` | `'boton' \| 'host'` | `'boton'` | Quién da el primer toque que desbloquea el audio. Ver la sección 7.5. |
 | `proyeccion` | `boolean` | `false` | Modo salón de clases: todo más grande. |
 | `pausarAlOcultar` | `boolean` | `true` | Pausa juego, audio y video mientras la página no se ve y los reanuda al volver. Ver «Pausa al ocultar la página». |
 | `alCargar` | `({ cargados, total }) => void` | — | Progreso de carga de las imágenes de cada nivel, para que el host dibuje su propia barra. Avisa una vez al empezar (0 de `total`) y otra por cada archivo. |
 | `senal` | `AbortSignal` | — | Cancela la creación (por ejemplo, si el componente se desmonta mientras carga). |
-| `depurar` | `boolean` | `false` | Dibuja piso, huellas y zonas, y activa la cámara libre (§9.3). |
+| `depurar` | `boolean` | `false` | Dibuja piso, huellas y zonas, y activa la cámara libre (sección 9.3). |
 
 ### El objeto `juego`
 
@@ -260,7 +260,7 @@ Es una razón de pausa aparte de la del host, y ninguna deshace a la otra:
   `juego.reanudar()`;
 - si el host llama a `juego.reanudar()` con la página oculta, el juego sigue detenido hasta que la página
   se vuelve a ver;
-- mientras se espera el botón de inicio (§7.5), volver a la página no echa a andar el tiempo.
+- mientras se espera el botón de inicio (sección 7.5), volver a la página no echa a andar el tiempo.
 
 Con `pausarAlOcultar: false` el motor no escucha nada y el host decide qué hacer.
 
@@ -270,7 +270,7 @@ El formato de un nivel (carpetas, mapa, contenido, assets) está en [`NIVELES.md
 
 ### 5.2 `nivel.json`
 
-Dice de qué archivos se compone el nivel; sus rutas son relativas a él. Detalle: [`NIVELES.md` §1](NIVELES.md#1-niveljson).
+Dice de qué archivos se compone el nivel; sus rutas son relativas a él. Detalle: [`NIVELES.md` sección 1](NIVELES.md#1-niveljson).
 
 ### 5.3 La casa como nivel intermedio
 
@@ -321,7 +321,7 @@ estilo sin perder su lugar. Un ejemplo completo está en [`ejemplo/tortilleria.t
 
 Los personajes de un minijuego se mueven igual que en el escenario. `assets.animar(imagen, clave)` le va
 cambiando el `src` a un `<img>` con los cuadros de una animación del manifiesto, al ritmo (`fps`) y en el orden
-(`secuencia`) de `assets.config.json` ([`NIVELES.md` §4](NIVELES.md#4-assets-imágenes-voces-y-videos)), y la
+(`secuencia`) de `assets.config.json` ([`NIVELES.md` sección 4](NIVELES.md#4-assets-imágenes-voces-y-videos)), y la
 repite sin fin. Devuelve un control con dos métodos:
 
 - `cambiar(clave)`: pasa a otra animación en la misma imagen, desde su primer cuadro. Con él se alterna entre
@@ -459,7 +459,7 @@ la cinemática termina ahí, el juego sigue y el host recibe el evento `error`.
 - El video es un asset del manifiesto: el validador sabe si existe.
 - Formato: **MP4 (H.264 + AAC)**, que funciona en iPad y en Chrome.
 - Si el video no se puede reproducir, la cinemática continúa con el paso siguiente (nunca se queda trabada).
-- Pendiente: que el nivel termine de cargar por detrás mientras se ve el video (§14).
+- Pendiente: que el nivel termine de cargar por detrás mientras se ve el video (sección 14).
 
 ### 7.5 Reglas
 
@@ -504,12 +504,12 @@ Lo que ve quien escribe niveles (acompañante, caras, variables en textos, condi
   se puede volver, la partida sigue nombrando el destino, para intentarlo de nuevo al abrir el juego.
 - **Si el nivel siguiente no logra empezar** (por ejemplo, no cargó una imagen), se vuelve a jugar el anterior
   con su estado guardado y el host recibe el evento `error`.
-- **Cada nivel tiene su propio estado.** Solo las variables de `estado.compartidas` viajan con la partida (§10).
+- **Cada nivel tiene su propio estado.** Solo las variables de `estado.compartidas` viajan con la partida (sección 10).
 
 ## 8. Assets
 
 El formato (claves, animaciones, `assets.config.json`, qué revisa el validador) está en
-[`NIVELES.md` §4](NIVELES.md#4-assets-imágenes-voces-y-videos).
+[`NIVELES.md` sección 4](NIVELES.md#4-assets-imágenes-voces-y-videos).
 
 ### 8.1 Manifiesto generado
 
@@ -570,7 +570,7 @@ Los manifiestos `assets.json` también se leen de ahí.
 
 El mapa es el **plano del lugar**: lo que se dibuja en él es exactamente lo que bloquea el paso, sin ajustes de
 «huella» a mano. La altura no está en el mapa: sale del tamaño de cada sprite.
-Capas, clases y propiedades: [`NIVELES.md` §2](NIVELES.md#2-el-mapa-de-tiled).
+Capas, clases y propiedades: [`NIVELES.md` sección 2](NIVELES.md#2-el-mapa-de-tiled).
 
 ### 9.2 Unidades
 
@@ -727,6 +727,6 @@ pruebas en verde, el validador aceptando el nivel de ejemplo y la demo funcionan
 
 ## 14. Pendiente
 
-- Nombres finales de los eventos (§4): se ajustan al usarlos en el primer host real.
-- Cargar el nivel por detrás de un video (§7.4).
-- El campo `momento` de la partida (§10): hoy, al volver a un nivel, el jugador aparece en su inicio.
+- Nombres finales de los eventos (sección 4): se ajustan al usarlos en el primer host real.
+- Cargar el nivel por detrás de un video (sección 7.4).
+- El campo `momento` de la partida (sección 10): hoy, al volver a un nivel, el jugador aparece en su inicio.

@@ -1,7 +1,7 @@
 // Lleva las razones por las que el juego está detenido. Hay tres, y ninguna deshace a las otras:
 //   - alguien lo pausó: el host con `juego.pausar()`, o la cámara libre del modo depuración;
 //   - la página está oculta: otra pestaña, la ventana minimizada, el teléfono bloqueado (`pausarAlOcultar`);
-//   - todavía no tocan el botón de inicio (docs/DISENO-3.0.md §7.5).
+//   - todavía no tocan el botón de inicio (docs/DISENO-3.0.md sección 7.5).
 // El tiempo del juego solo pasa cuando no queda ninguna. Lo que suena (audio y video) se calla con las dos
 // primeras, pero no mientras se espera el inicio: ahí nada suena todavía.
 //

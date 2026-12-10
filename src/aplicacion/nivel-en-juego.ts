@@ -21,7 +21,7 @@ import type { FundidoDePantalla } from './fundido-de-pantalla.ts';
 import type { CierreDeMinijuego } from './jugar-minijuego.ts';
 import type { VocesDelNivel } from './voces-del-nivel.ts';
 
-/** Lo que hace falta para el modo depuración (docs/DISENO-3.0.md §9.3). */
+/** Lo que hace falta para el modo depuración (docs/DISENO-3.0.md sección 9.3). */
 export interface HerramientasDeDepuracion {
   readonly panel: PanelDeDepuracion;
   /** Congelan y reanudan el juego: la cámara libre lo pausa mientras se encuadra un plano. */

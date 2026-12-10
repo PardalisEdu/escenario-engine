@@ -2,7 +2,7 @@
 //
 // La imagen se dibuja primero en un lienzo, al tamaño en píxeles que conviene, y ese lienzo es la textura.
 // Así un SVG, que es un dibujo sin píxeles propios, queda nítido en tablet y en proyector
-// (docs/DISENO-3.0.md §8.2).
+// (docs/DISENO-3.0.md sección 8.2).
 //
 // Quien guarda las texturas ya hechas, para no repetir este trabajo, es almacen-de-texturas.ts.
 

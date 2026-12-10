@@ -1,4 +1,4 @@
-// Qué tan fuerte suena cada cosa del juego (docs/DISENO-3.0.md §4, «El objeto `juego`»). El host lo ajusta,
+// Qué tan fuerte suena cada cosa del juego (docs/DISENO-3.0.md sección 4, «El objeto `juego`»). El host lo ajusta,
 // por ejemplo con un botón grande de bocina para el salón de clases o para una casa donde alguien duerme.
 //
 // Hay un volumen general y uno por canal: la música de fondo, las voces y los efectos (sonidos y tonos).

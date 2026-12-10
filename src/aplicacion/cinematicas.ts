@@ -1,4 +1,4 @@
-// Las cinemáticas del nivel (docs/DISENO-3.0.md §7): escenas que se reproducen solas, sin control del jugador.
+// Las cinemáticas del nivel (docs/DISENO-3.0.md sección 7): escenas que se reproducen solas, sin control del jugador.
 // Este archivo lleva la fila de las que esperan su turno y la que está en curso. Qué las hace empezar
 // lo vigila inicios-de-cinematicas.ts, y sus pasos los ejecuta ejecutar-pasos.ts.
 //

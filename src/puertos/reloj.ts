@@ -1,4 +1,4 @@
-// El puerto por el que pasa el tiempo del juego (AGENTS.md §4.8).
+// El puerto por el que pasa el tiempo del juego (AGENTS.md sección 4.8).
 // La aplicación nunca llama a `setTimeout`: pide esperar aquí. Así las pruebas no esperan de verdad,
 // el juego se puede pausar y las cinemáticas se pueden saltar.
 

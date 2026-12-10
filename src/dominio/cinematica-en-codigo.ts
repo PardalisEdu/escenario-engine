@@ -1,4 +1,4 @@
-// El contrato de una cinemática escrita en código (docs/DISENO-3.0.md §7.3).
+// El contrato de una cinemática escrita en código (docs/DISENO-3.0.md sección 7.3).
 // El host escribe una función que recibe `escena` y va llamando sus pasos con `await`.
 //
 // Cada método hace lo mismo que el paso del mismo nombre en el JSON de un nivel. El paso `cuando`

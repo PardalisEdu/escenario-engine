@@ -1,5 +1,5 @@
 // Calcula la dirección completa de un archivo de assets de un nivel: junto a su `nivel.json`,
-// o bajo `raizDeAssets` si el host la dio (docs/DISENO-3.0.md §8.3).
+// o bajo `raizDeAssets` si el host la dio (docs/DISENO-3.0.md sección 8.3).
 
 import type { AssetsDeNivel } from '../dominio/assets-de-nivel.ts';
 import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';

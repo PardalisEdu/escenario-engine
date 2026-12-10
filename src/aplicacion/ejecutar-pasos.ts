@@ -5,7 +5,7 @@
 //
 // Una ejecución va a uno de tres ritmos:
 //   - normal: cada paso dura lo que dura;
-//   - rápido: la escena se saltó (solo pasa en las cinemáticas, docs/DISENO-3.0.md §7.5). El paso en curso
+//   - rápido: la escena se saltó (solo pasa en las cinemáticas, docs/DISENO-3.0.md sección 7.5). El paso en curso
 //     se corta y cada paso que falta se resuelve al instante dejando su resultado final: los personajes
 //     en su destino y el estado cambiado; las líneas, los sonidos y los videos se omiten;
 //   - terminada: la escena se interrumpió. No se ejecuta ningún paso más.

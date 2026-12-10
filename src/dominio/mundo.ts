@@ -1,5 +1,5 @@
 // El mundo de un nivel: el DÓNDE. Sale del mapa de Tiled, que es el plano del lugar visto desde arriba
-// (docs/DISENO-3.0.md §9). El resto del motor solo conoce este modelo, no el formato de Tiled.
+// (docs/DISENO-3.0.md sección 9). El resto del motor solo conoce este modelo, no el formato de Tiled.
 //
 // Todas las medidas están en metros del escenario. En el plano, `x` es izquierda–derecha
 // e `y` es profundidad: más grande = más cerca de la cámara. La altura no está en el plano:

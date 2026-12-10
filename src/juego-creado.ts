@@ -1,4 +1,4 @@
-// El objeto `juego` que `crearEscenario()` le entrega al host (docs/DISENO-3.0.md §4).
+// El objeto `juego` que `crearEscenario()` le entrega al host (docs/DISENO-3.0.md sección 4).
 // Junta el juego en curso (aplicacion/juego-en-curso.ts) con los adaptadores del navegador que hay que
 // pausar, ajustar y, al final, destruir.
 

@@ -41,7 +41,7 @@ export interface RevisionDeOpciones {
 }
 
 /**
- * Las opciones que `crearEscenario()` conoce (docs/DISENO-3.0.md §4).
+ * Las opciones que `crearEscenario()` conoce (docs/DISENO-3.0.md sección 4).
  *
  * Es un objeto con una entrada por opción (y no una lista) para que TypeScript avise si a
  * `OpcionesDeEscenario` se le agrega una opción y aquí se olvida: sin eso, la opción nueva

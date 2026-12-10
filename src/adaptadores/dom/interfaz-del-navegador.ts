@@ -1,6 +1,6 @@
 // La interfaz del juego hecha con elementos de la página: globos de diálogo, tarjetas de opciones,
 // señales, franjas de cine, fundidos y el botón de inicio. Va encima del lienzo del escenario,
-// dentro de un «shadow root» (docs/DISENO-3.0.md §9.4). Su apariencia está en estilos-de-la-interfaz.ts.
+// dentro de un «shadow root» (docs/DISENO-3.0.md sección 9.4). Su apariencia está en estilos-de-la-interfaz.ts.
 //
 // Este archivo junta las piezas (cada una en su archivo) y atiende lo que es de todas: los toques
 // para seguir un diálogo, el teclado y el espacio de los minijuegos. Tras un toque que cierra la última línea,
@@ -244,7 +244,7 @@ export class InterfazDelNavegador implements Interfaz {
 
   /**
    * Muestra un botón grande de jugar sobre el juego y llama a `alTocar` cuando lo tocan.
-   * Ese primer toque es el que deja al navegador reproducir sonido (docs/DISENO-3.0.md §7.5).
+   * Ese primer toque es el que deja al navegador reproducir sonido (docs/DISENO-3.0.md sección 7.5).
    */
   mostrarBotonDeInicio(alTocar: () => void): void {
     // El botón no lleva texto: el triángulo de «reproducir» se entiende sin leer.

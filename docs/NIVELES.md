@@ -86,7 +86,7 @@ Lo que se dibuja en el plano es exactamente lo que bloquea: no hay ajustes de «
 parado cerca de la cámara) y le cubre la cabeza o el cuerpo, se vuelve transparente poco a poco mientras lo tapa,
 y recupera su color al dejar de taparlo. Lo bajito que solo le tapa los pies (una banca) no cambia. No hace falta mover el dibujo; aun así, no pongas cosas altas donde el jugador camina seguido.
 
-Si el `asset` de un objeto es una **animación** (archivos numerados, ver §4), se repite sola todo el tiempo:
+Si el `asset` de un objeto es una **animación** (archivos numerados, ver la sección 4), se repite sola todo el tiempo:
 sirve para una tele encendida, una bandera o un foco que parpadea.
 
 #### Decorado que aparece y desaparece (`visibleCuando`)
@@ -458,7 +458,7 @@ Quien reacciona debe estar en el escenario.
 ### Pasos de escena
 
 Mueven la cámara y a los personajes. Nacieron para las cinemáticas, pero sirven igual dentro de cualquier diálogo.
-Su equivalente en código está en [`DISENO-3.0.md` §7.2](DISENO-3.0.md).
+Su equivalente en código está en [`DISENO-3.0.md` sección 7.2](DISENO-3.0.md).
 
 | Paso | Ejemplo | Qué hace |
 | --- | --- | --- |
@@ -713,7 +713,7 @@ secuencia de arriba deja los ojos abiertos cinco cuadros y los cierra uno; a `"f
 casi dos segundos abiertos y un instante cerrados. Cada número es el del archivo; nombrar uno que no existe
 es error. Sin `secuencia`, los cuadros pasan del primero al último.
 
-Los minijuegos usan las mismas animaciones: ver [`DISENO-3.0.md` §6](DISENO-3.0.md), «Imágenes animadas en un minijuego».
+Los minijuegos usan las mismas animaciones: ver [`DISENO-3.0.md` sección 6](DISENO-3.0.md), «Imágenes animadas en un minijuego».
 
 El generador avisa si un SVG enlaza archivos externos (una foto, una fuente): al usarse en el juego no se cargan.
 
@@ -774,7 +774,7 @@ Y los de las cinemáticas y los pasos de escena:
 
 ### Verlo en la demo
 
-Los controles del jugador (tocar, teclado, elegir opciones) están en [`DISENO-3.0.md` §9.5](DISENO-3.0.md).
+Los controles del jugador (tocar, teclado, elegir opciones) están en [`DISENO-3.0.md` sección 9.5](DISENO-3.0.md).
 
 ```bash
 bun ejemplo/servidor.ts     # y abrir http://localhost:3000

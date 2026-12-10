@@ -1,5 +1,5 @@
 // El video a pantalla completa, hecho con un elemento `<video>` encima del lienzo del escenario
-// (docs/DISENO-3.0.md §7.4). Formato esperado: MP4 (H.264 + AAC), que funciona en iPad y en Chrome.
+// (docs/DISENO-3.0.md sección 7.4). Formato esperado: MP4 (H.264 + AAC), que funciona en iPad y en Chrome.
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador.
 

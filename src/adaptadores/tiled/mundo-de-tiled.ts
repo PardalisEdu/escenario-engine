@@ -1,4 +1,4 @@
-// Convierte un mapa de Tiled (.tmj) en el `Mundo` del dominio (docs/DISENO-3.0.md §9.1).
+// Convierte un mapa de Tiled (.tmj) en el `Mundo` del dominio (docs/DISENO-3.0.md sección 9.1).
 // El mapa es el plano del lugar visto desde arriba; cada capa se reconoce por su nombre exacto:
 //
 //   suelo         capa de imagen     la textura del piso

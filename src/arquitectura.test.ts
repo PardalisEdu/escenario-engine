@@ -1,4 +1,4 @@
-// Comprueba las reglas de dependencia de AGENTS.md §3 leyendo los `import` de cada archivo de `src/`.
+// Comprueba las reglas de dependencia de AGENTS.md sección 3 leyendo los `import` de cada archivo de `src/`.
 // Si falla, el mensaje dice qué archivo importó qué y a qué regla falta.
 //
 // Lo que esta prueba NO puede comprobar y se revisa a mano:

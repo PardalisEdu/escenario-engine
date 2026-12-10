@@ -1,4 +1,4 @@
-// Arma el manifiesto de una carpeta a partir de la lista de sus archivos de assets (docs/DISENO-3.0.md §8.1).
+// Arma el manifiesto de una carpeta a partir de la lista de sus archivos de assets (docs/DISENO-3.0.md sección 8.1).
 //
 // Reglas:
 // - La clave de un asset es el nombre de su archivo sin extensión: `img/spr_mama.svg` → `spr_mama`.

@@ -11,7 +11,7 @@ Es una librería sin framework: recibe un elemento del DOM y funciona igual en S
 
 > **Versión 3.0, reescritura completa.** Ya valida niveles, los dibuja en 3D, se juegan enteros (caminar, hablar,
 > elegir, minijuegos, cinemáticas, varios niveles con partida) y trae un CLI. Avance por fases:
-> [`docs/DISENO-3.0.md` §13](docs/DISENO-3.0.md#13-avance-por-fases).
+> [`docs/DISENO-3.0.md` sección 13](docs/DISENO-3.0.md#13-avance-por-fases).
 
 ## Documentación
 
@@ -83,7 +83,7 @@ avisa con eventos y el host decide.
 
 ### Lo que ofrece, en una línea
 
-Todo está explicado, con ejemplos, en [`docs/DISENO-3.0.md` §4](docs/DISENO-3.0.md#4-crearescenarioelemento-opciones).
+Todo está explicado, con ejemplos, en [`docs/DISENO-3.0.md` sección 4](docs/DISENO-3.0.md#4-crearescenarioelemento-opciones).
 
 - **Opciones:** `niveles`, `nivel`, `minijuegos`, `cinematicas`, `partida`, `raizDeAssets`, `origenesPermitidos`,
   `idioma`, `iniciarCon`, `proyeccion`, `pausarAlOcultar`, `alCargar`, `senal`, `depurar`.
@@ -92,8 +92,8 @@ Todo está explicado, con ejemplos, en [`docs/DISENO-3.0.md` §4](docs/DISENO-3.
 - **Métodos y propiedades de `juego`:** `guardar`, `cargar`, `reproducir`, `interrumpir`, `pausar`, `reanudar`,
   `decir`, `callar`, `ajustarVolumenes`, `destruir`; `volumen`, `silenciado`, `volumenes`, `proyeccion`, `nivel`,
   `estado`.
-- **Minijuegos** (una función que recibe un elemento y promete un resultado): [§6](docs/DISENO-3.0.md#6-minijuegos).
-- **Cinemáticas en código:** [§7.3](docs/DISENO-3.0.md#73-en-código).
+- **Minijuegos** (una función que recibe un elemento y promete un resultado): [sección 6](docs/DISENO-3.0.md#6-minijuegos).
+- **Cinemáticas en código:** [sección 7.3](docs/DISENO-3.0.md#73-en-código).
 - **Errores:** `crearEscenario` rechaza con `ErrorDeEscenario`; `error.problemas` lista cada problema con su ruta.
 
 ## Validar un nivel
