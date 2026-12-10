@@ -419,4 +419,8 @@ Tipos en la entrada pública, documentación en `docs/DISENO-3.0.md` y `README.m
 - **No agregues dependencias, configuración ni herramientas** que nadie pidió.
 - **No borres ni debilites pruebas** para que pasen.
 - **Di lo que no verificaste.** Si no pudiste abrir la demo, dilo.
-- **Commits en español** con prefijo: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`. Un commit = un cambio con sentido propio.
+- **Commits en español.** Usa `subsistema: Resumen breve`, con un verbo que indique la acción.
+  El prefijo identifica el área del proyecto, como en `audio: Conservar el tono al cargar sonidos`.
+  Haz un commit por cambio y explica el motivo en el cuerpo cuando haga falta.
+- **Metadatos de commits.** Omite los enlaces de sesión y los trailers de coautoría añadidos por
+  asistentes de IA. Conserva los créditos y otros trailers de las personas que contribuyeron.

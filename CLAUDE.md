@@ -15,5 +15,5 @@ Node solo se usa para comprobar que el paquete ya construido (`dist/`) también 
 
 ## Commits
 
-- Deja la línea `Co-Authored-By` de Claude, pero **no** agregues la línea `Claude-Session:`
-  ni ninguna otra URL de la sesión.
+Sigue la convención de commits de [AGENTS.md](AGENTS.md). Omite cualquier línea `Claude-Session:`,
+URL de sesión y trailer `Co-authored-by` de Claude. Conserva los créditos de quienes contribuyeron.
