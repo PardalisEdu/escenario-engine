@@ -8,6 +8,7 @@
 
 import type { Punto } from '../dominio/geometria.ts';
 import type { PasoDeEfecto } from '../dominio/paso.ts';
+import { animarOpacidad } from './animar-opacidad.ts';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 
 /** Una nota de la musiquita de un efecto. */
@@ -94,35 +95,16 @@ async function destellar(senal: AbortSignal, piezas: PiezasDeEscena): Promise<vo
   piezas.interfaz.ponerDestello(OPACIDAD_DEL_DESTELLO_COMPLETO);
   try {
     await piezas.reloj.esperar(SEGUNDOS_DEL_DESTELLO_A_TODO_BLANCO, senal);
-    await desvanecerDestello(senal, piezas);
+    await animarOpacidad({
+      desde: OPACIDAD_DEL_DESTELLO_COMPLETO,
+      hasta: OPACIDAD_SIN_DESTELLO,
+      duracionEnSegundos: SEGUNDOS_EN_QUE_SE_DESVANECE_EL_DESTELLO,
+      poner: (opacidad) => piezas.interfaz.ponerDestello(opacidad),
+    }, piezas.reloj, senal);
   } finally {
     // También si se interrumpió a la mitad: la pantalla nunca se queda blanca.
     piezas.interfaz.ponerDestello(OPACIDAD_SIN_DESTELLO);
   }
-}
-
-/** Baja el blanco cuadro a cuadro. Termina cuando ya no queda nada o cuando `senal` se dispara. */
-function desvanecerDestello(senal: AbortSignal, piezas: PiezasDeEscena): Promise<void> {
-  if (senal.aborted) return Promise.resolve();
-
-  return new Promise((terminar) => {
-    let segundosTranscurridos = 0;
-    let dejarDeAvanzar = (): void => {};
-    const finalizar = (): void => {
-      dejarDeAvanzar();
-      senal.removeEventListener('abort', finalizar);
-      terminar();
-    };
-    dejarDeAvanzar = piezas.reloj.enCadaCuadro((segundos) => {
-      segundosTranscurridos += segundos;
-      const avance = Math.min(1, segundosTranscurridos / SEGUNDOS_EN_QUE_SE_DESVANECE_EL_DESTELLO);
-      piezas.interfaz.ponerDestello(OPACIDAD_DEL_DESTELLO_COMPLETO * (1 - avance));
-      if (avance >= 1) {
-        finalizar();
-      }
-    });
-    senal.addEventListener('abort', finalizar, { once: true });
-  });
 }
 
 function buscarNotas(nombre: string): readonly Nota[] {
