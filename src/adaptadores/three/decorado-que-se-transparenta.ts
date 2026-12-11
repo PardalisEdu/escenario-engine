@@ -10,7 +10,7 @@
 // el orden de dibujo (orden-de-lo-transparente.ts): desde el punto donde pisa cada hoja. Así solo se aclara
 // lo que de verdad se dibuja encima del jugador.
 
-import { Box3, MeshBasicMaterial, Vector3 } from 'three';
+import { Box2, Box3, Matrix4, MeshBasicMaterial, Vector2, Vector3 } from 'three';
 import type { Camera, Mesh } from 'three';
 import { profundidadAnteLaCamara } from './orden-de-lo-transparente.ts';
 
@@ -23,14 +23,7 @@ const PARTE_CUBIERTA_QUE_CUENTA = 0.25;
 /** Qué parte del alto del jugador, contando desde su cabeza, es la que no debe quedar tapada. */
 const PARTE_DE_ARRIBA_DEL_JUGADOR = 0.5;
 
-/** Un rectángulo de la pantalla, en la medida de Three.js: de -1 a 1 en cada eje. */
-interface RectanguloEnPantalla {
-  readonly izquierda: number;
-  readonly derecha: number;
-  readonly abajo: number;
-  readonly arriba: number;
-}
-
+/** Ajusta la opacidad de las piezas según cuánto tapan al jugador en pantalla. */
 export class DecoradoQueSeTransparenta {
   /** Las piezas paradas del decorado que pueden aclararse. */
   private piezas: Mesh[] = [];
@@ -57,11 +50,14 @@ export class DecoradoQueSeTransparenta {
   actualizar(camara: Camera, hojaDelJugador: Mesh | undefined, segundos: number): void {
     // La cámara pudo moverse desde el último dibujo: así las medidas son las de este cuadro.
     camara.updateMatrixWorld();
-    let rectanguloDelJugador: RectanguloEnPantalla | undefined;
+    const delMundoALaPantalla = new Matrix4().multiplyMatrices(camara.projectionMatrix, camara.matrixWorldInverse);
+    let rectanguloDelJugador: Box2 | undefined;
     let profundidadDelJugador = 0;
     if (hojaDelJugador !== undefined) {
-      const rectanguloCompleto = rectanguloEnPantallaDe(cajaDeLaHojaSinVoltear(hojaDelJugador), camara);
-      rectanguloDelJugador = soloLaParteDeArriba(rectanguloCompleto, PARTE_DE_ARRIBA_DEL_JUGADOR);
+      const cajaDelJugador = cajaDeLaHojaSinVoltear(hojaDelJugador);
+      rectanguloDelJugador = rectanguloEnPantallaDe(cajaDelJugador, delMundoALaPantalla);
+      const alto = rectanguloDelJugador.max.y - rectanguloDelJugador.min.y;
+      rectanguloDelJugador.min.y = rectanguloDelJugador.max.y - alto * PARTE_DE_ARRIBA_DEL_JUGADOR;
       profundidadDelJugador = profundidadAnteLaCamara(hojaDelJugador, camara);
     }
 
@@ -72,8 +68,8 @@ export class DecoradoQueSeTransparenta {
       const estaMasCercaDeLaCamara = profundidad > 0 && profundidad < profundidadDelJugador;
       if (rectanguloDelJugador !== undefined && estaMasCercaDeLaCamara) {
         const cajaDeLaPieza = new Box3().setFromObject(pieza);
-        const cubierta = parteCubierta(rectanguloDelJugador, rectanguloEnPantallaDe(cajaDeLaPieza, camara));
-        if (cubierta >= PARTE_CUBIERTA_QUE_CUENTA) {
+        const rectanguloDeLaPieza = rectanguloEnPantallaDe(cajaDeLaPieza, delMundoALaPantalla);
+        if (parteCubierta(rectanguloDelJugador, rectanguloDeLaPieza) >= PARTE_CUBIERTA_QUE_CUENTA) {
           opacidadDeseada = OPACIDAD_MIENTRAS_TAPA;
         }
       }
@@ -117,40 +113,23 @@ function cajaDeLaHojaSinVoltear(hoja: Mesh): Box3 {
   return caja;
 }
 
-/** El rectángulo de la pantalla que encierra a una caja del espacio tal como la ve la cámara. */
-function rectanguloEnPantallaDe(caja: Box3, camara: Camera): RectanguloEnPantalla {
-  let izquierda = Infinity;
-  let derecha = -Infinity;
-  let abajo = Infinity;
-  let arriba = -Infinity;
-  // Las ocho esquinas de la caja, llevadas a la pantalla.
-  for (const x of [caja.min.x, caja.max.x]) {
-    for (const y of [caja.min.y, caja.max.y]) {
-      for (const z of [caja.min.z, caja.max.z]) {
-        const enPantalla = new Vector3(x, y, z).project(camara);
-        izquierda = Math.min(izquierda, enPantalla.x);
-        derecha = Math.max(derecha, enPantalla.x);
-        abajo = Math.min(abajo, enPantalla.y);
-        arriba = Math.max(arriba, enPantalla.y);
-      }
-    }
-  }
-  return { izquierda, derecha, abajo, arriba };
+// Se proyectan juntas las ocho esquinas de la caja. Para medir la superposición solo interesan los ejes x e y.
+function rectanguloEnPantallaDe(caja: Box3, delMundoALaPantalla: Matrix4): Box2 {
+  caja.applyMatrix4(delMundoALaPantalla);
+  return new Box2(new Vector2(caja.min.x, caja.min.y), new Vector2(caja.max.x, caja.max.y));
 }
 
-/** La parte de arriba de un rectángulo: `parte` es qué tanto de su alto se queda, contando desde arriba. */
-function soloLaParteDeArriba(rectangulo: RectanguloEnPantalla, parte: number): RectanguloEnPantalla {
-  const alto = rectangulo.arriba - rectangulo.abajo;
-  return { ...rectangulo, abajo: rectangulo.arriba - alto * parte };
+/** Qué parte del jugador queda dentro de la pieza, de 0 a 1. */
+function parteCubierta(jugador: Box2, pieza: Box2): number {
+  const areaDelJugador = calcularArea(jugador);
+  if (areaDelJugador <= 0) return 0;
+
+  // intersect modifica su primer rectángulo. El del jugador se conserva para las demás piezas.
+  const zonaCubierta = pieza.intersect(jugador);
+  return calcularArea(zonaCubierta) / areaDelJugador;
 }
 
-/** Qué parte de `tapado` queda dentro de `encima`: 0 = nada, 1 = todo. */
-function parteCubierta(tapado: RectanguloEnPantalla, encima: RectanguloEnPantalla): number {
-  const anchoComun = Math.min(tapado.derecha, encima.derecha) - Math.max(tapado.izquierda, encima.izquierda);
-  const altoComun = Math.min(tapado.arriba, encima.arriba) - Math.max(tapado.abajo, encima.abajo);
-  if (anchoComun <= 0 || altoComun <= 0) return 0;
-
-  const areaDelTapado = (tapado.derecha - tapado.izquierda) * (tapado.arriba - tapado.abajo);
-  if (areaDelTapado <= 0) return 0;
-  return (anchoComun * altoComun) / areaDelTapado;
+function calcularArea(rectangulo: Box2): number {
+  const tamano = rectangulo.getSize(new Vector2());
+  return tamano.x * tamano.y;
 }
