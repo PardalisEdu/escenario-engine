@@ -299,7 +299,7 @@ test('lo que falta para decir algo en un minijuego se avisa una vez y nunca lanz
   expect(resultado).toEqual({ exito: true });
   expect(audio.frasesDichas[0]).toEqual({ texto: '¡Otra vez!', idioma: 'es', direccionDeLaVoz: undefined });
   expect(avisos).toEqual([
-    '[escenario-engine] contexto.audio.decir: "vo_sin_grabar" no está en los assets del nivel; se usa voz sintetizada',
+    '[escenario-engine] contexto.audio.decir: "vo_sin_grabar" no está en los assets del nivel; se usa el proveedor de voz si está configurado',
     '[escenario-engine] contexto.audio.decir: "pardi" no es un personaje del nivel (meta.personajes); ' +
       'se usa la voz normal',
   ]);
@@ -327,7 +327,7 @@ test('una clave o un quien que no son texto se ignoran con un aviso, y la frase 
   expect(resultado).toEqual({ exito: true });
   expect(audio.frasesDichas[0]).toEqual({ texto: '¡Otra vez!', idioma: 'es', direccionDeLaVoz: undefined });
   expect(avisos).toEqual([
-    '[escenario-engine] contexto.audio.decir: la clave de la voz no es un texto; se usa voz sintetizada',
+    '[escenario-engine] contexto.audio.decir: la clave de la voz no es un texto; se usa el proveedor de voz si está configurado',
     '[escenario-engine] contexto.audio.decir: quien no es el id de un personaje; se usa la voz normal',
   ]);
 });

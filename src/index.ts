@@ -5,6 +5,7 @@
 export { crearEscenario } from './crear.ts';
 export { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
 
+export type { FraseSintetizada, ProveedorDeVoz, ResultadoDeDecir } from '#escenario/puertos/audio';
 export type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
 export type { ProgresoDeCarga } from '#escenario/dominio/nivel/progreso-de-carga';
 export type {

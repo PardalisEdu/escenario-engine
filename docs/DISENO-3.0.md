@@ -141,6 +141,15 @@ juego.ajustarVolumenes({ musica: 0.3 });       // solo la música; también `voc
 Un valor que no sirve (fuera de 0 a 1, un canal que no existe) lanza `ErrorDeEscenario` y no cambia nada.
 `efectos` son los sonidos cortos (los de `sonido` y los de los minijuegos) y los tonos.
 
+Al crear el escenario, `proveedorDeVoz` elige cómo decir una frase si falta su grabación o falla al reproducirse.
+Acepta `'navegador'` o un objeto que implemente `ProveedorDeVoz`. Si se omite, solo se oyen las grabaciones.
+Cuando una línea queda sin voz, el globo permanece el tiempo de lectura y luego avanza. El jugador también puede tocar para continuar.
+
+El método `decir(frase, senal)` recibe el texto, el idioma, los ajustes de voz del personaje y el volumen efectivo
+de 0 a 1. Su promesa devuelve `'dicho'` cuando termina el audio o `'sin_voz'` si no pudo hablar.
+Cuando se cancela la señal, el proveedor debe detener la reproducción y resolver la promesa.
+Si el proveedor necesita liberar recursos, puede implementar `destruir()`: el juego lo llama al destruirse.
+
 `juego.decir` dice algo del host (una palabra del cuaderno, la pantalla final) con la voz del motor, en vez de
 usar `speechSynthesis` por su cuenta:
 
@@ -150,7 +159,7 @@ usar `speechSynthesis` por su cuenta:
   cuando le toca hablar, no mientras espera en la fila.
 - Se oye **aunque el juego esté en pausa**: el host suele pausar justo para mostrar lo suyo.
 - Una frase nueva de `juego.decir` corta la anterior de `juego.decir` (no las del juego).
-- `clave` es una voz grabada del nivel actual; si falta, se usa la voz sintetizada y se avisa en la consola
+- `clave` es una voz grabada del nivel actual; si falta, se usa el proveedor configurado y se avisa en la consola
   **una vez por clave y por nivel**.
 - `quien` es el id de un personaje del nivel actual: la frase suena con su `voz` de `meta.personajes`
   ([`NIVELES.md`](NIVELES.md)), igual que sus líneas. Un id que el nivel no tiene no es un error: se avisa una

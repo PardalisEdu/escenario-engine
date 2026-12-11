@@ -31,12 +31,18 @@ Conviene fijar un commit (`github:PardalisEdu/escenario-engine#<commit>`) para q
 
 Este ejemplo supone que tu página tiene un elemento con el id `juego`, sirve los niveles desde `/niveles/` y tiene disponible el [minijuego Tortilleria](../ejemplo/tortilleria.ts).
 
+Las grabaciones del nivel tienen prioridad. Para las frases sin grabación, pasa tu propio
+`proveedorDeVoz` a `crearEscenario` o elige `'navegador'` como en la demo. Si omites la opción,
+el diálogo deja tiempo para leer y avanza. Los proyectos que usaban la síntesis automática
+pueden conservarla añadiendo esta opción al crear el juego.
+
 ```js
 import { crearEscenario } from '@pardalis/escenario-engine';
 
 const juego = await crearEscenario(document.querySelector('#juego'), {
   niveles: { casa: '/niveles/casa/nivel.json', barrio: '/niveles/barrio/nivel.json' },
   nivel: 'casa',
+  proveedorDeVoz: 'navegador',
   minijuegos: { Tortilleria },
   partida: JSON.parse(localStorage.getItem('pardalis:partida')),
 });
@@ -53,7 +59,7 @@ avisa con eventos y el host decide.
 Todo está explicado, con ejemplos, en [`docs/DISENO-3.0.md` sección 4](DISENO-3.0.md#4-crearescenarioelemento-opciones).
 
 - **Opciones:** `niveles`, `nivel`, `minijuegos`, `cinematicas`, `partida`, `raizDeAssets`, `origenesPermitidos`,
-  `idioma`, `iniciarCon`, `proyeccion`, `pausarAlOcultar`, `alCargar`, `senal`, `depurar`.
+  `idioma`, `proveedorDeVoz`, `iniciarCon`, `proyeccion`, `pausarAlOcultar`, `alCargar`, `senal`, `depurar`.
 - **Eventos** (`juego.on`): `guardar`, `objetivo`, `palabra`, `nivel`, `cinematica`, `dialogo`, `minijuego`,
   `estado`, `salida`, `error`.
 - **Métodos y propiedades de `juego`:** `guardar`, `cargar`, `reproducir`, `interrumpir`, `pausar`, `reanudar`,

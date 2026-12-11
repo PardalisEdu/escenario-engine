@@ -40,7 +40,7 @@ export class VocesDelNivel {
 
     if (!this.clavesYaAvisadas.has(clave)) {
       this.clavesYaAvisadas.add(clave);
-      console.warn(`[escenario-engine] ${llamada}: "${clave}" no está en los assets del nivel; se usa voz sintetizada`);
+      console.warn(`[escenario-engine] ${llamada}: "${clave}" no está en los assets del nivel; se usa el proveedor de voz si está configurado`);
     }
     return undefined;
   }

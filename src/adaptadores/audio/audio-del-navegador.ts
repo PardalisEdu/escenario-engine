@@ -11,8 +11,7 @@
 
 import type { CanalDeAudio, VolumenesDeAudio } from '#escenario/dominio/audio/volumenes';
 import { VOLUMENES_POR_DEFECTO, volumenDelCanal } from '#escenario/dominio/audio/volumenes';
-import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '#escenario/puertos/audio';
-import { VozSintetizada } from './voz-sintetizada.ts';
+import type { Audio, FrasePorDecir, OpcionesDeSonido, ProveedorDeVoz, ResultadoDeDecir } from '#escenario/puertos/audio';
 
 /** Qué tan fuerte suena la música de fondo: baja, para que no tape las voces. 1 = volumen completo. */
 const VOLUMEN_DE_LA_MUSICA = 0.35;
@@ -38,7 +37,6 @@ export class AudioDelNavegador implements Audio {
   private readonly sonando = new Map<HTMLAudioElement, Sonando>();
   /** Los efectos que la pausa congeló: solo esos se reanudan. */
   private readonly congelados = new Set<HTMLAudioElement>();
-  private readonly vozSintetizada = new VozSintetizada();
   private volumenes: VolumenesDeAudio = VOLUMENES_POR_DEFECTO;
   /** El reproductor de la música de fondo. `undefined` = no hay música puesta. */
   private musica: HTMLAudioElement | undefined;
@@ -48,6 +46,8 @@ export class AudioDelNavegador implements Audio {
   private contextoDeTonos: AudioContext | undefined;
   private estaDestruido = false;
 
+  constructor(private readonly proveedorDeVoz: ProveedorDeVoz | undefined) {}
+
   async decir(frase: FrasePorDecir, senal: AbortSignal): Promise<ResultadoDeDecir> {
     if (senal.aborted || this.estaDestruido) return 'dicho';
 
@@ -55,15 +55,23 @@ export class AudioDelNavegador implements Audio {
       const comoSeReproduce: Reproduccion = { canal: 'voces', volumenPropio: 1, tono: 1 };
       const seReprodujo = await this.reproducirGrabacion(frase.direccionDeLaVoz, comoSeReproduce, senal);
       if (seReprodujo) return 'dicho';
-      console.warn(`[escenario-engine] no se pudo reproducir la voz ${frase.direccionDeLaVoz}; se usa voz sintetizada`);
+      console.warn(`[escenario-engine] no se pudo reproducir la voz ${frase.direccionDeLaVoz}; se usa el proveedor de voz si está configurado`);
     }
+    if (senal.aborted || this.estaDestruido) return 'dicho';
+    if (this.proveedorDeVoz === undefined) return 'sin_voz';
     const fraseSintetizada = {
       texto: frase.texto,
       idioma: frase.idioma,
       voz: frase.voz,
       volumen: volumenDelCanal(this.volumenes, 'voces'),
     };
-    return this.vozSintetizada.decir(fraseSintetizada, senal);
+    try {
+      return await this.proveedorDeVoz.decir(fraseSintetizada, senal);
+    } catch (error: unknown) {
+      if (senal.aborted) return 'dicho';
+      console.warn('[escenario-engine] el proveedor de voz no pudo decir la frase:', error);
+      return 'sin_voz';
+    }
   }
 
   tocar(direccionDelSonido: string, opciones?: OpcionesDeSonido): void {
@@ -180,7 +188,7 @@ export class AudioDelNavegador implements Audio {
       });
       this.contextoDeTonos = undefined;
     }
-    this.vozSintetizada.destruir();
+    this.proveedorDeVoz?.destruir?.();
   }
 
   private volumenDeLaMusica(): number {

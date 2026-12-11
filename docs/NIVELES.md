@@ -187,7 +187,7 @@ Solo `meta` es obligatoria. **Una clave que el motor no conoce es un error**: as
 
 #### Voz de cada personaje
 
-Mientras no haya voces grabadas, cada línea se dice con la voz sintetizada del dispositivo. Para que cada
+Mientras no haya voces grabadas, cada línea puede decirse con el proveedor de voz del juego. Para que cada
 personaje suene distinto, `voz` le cambia el tono y la velocidad (es opcional, y no cambia las voces grabadas):
 
 ```json
@@ -728,7 +728,7 @@ Al terminar dice qué animaciones formó, para que una que nadie quiso se note a
 ### Qué revisa el validador
 
 - Una **imagen** que el contenido o el mapa nombran y no existe es **error**: el nivel no puede dibujarse.
-- Una **voz** que no existe es **advertencia**: se usa voz sintetizada, así que se puede escribir el nivel antes de grabar.
+- Una **voz** que no existe es **advertencia**: se usa el proveedor de voz si está configurado, así que se puede escribir el nivel antes de grabar.
 - La animación de un paso `anima` y un **video** que no existen son **error**; un **sonido** o una **música**
   que faltan son **advertencia**: solo no suenan.
 - Usar una clave del tipo equivocado (una imagen donde va un audio) es error.
@@ -751,7 +751,7 @@ pero no bloquean. Cada mensaje dice dónde está el problema, con la ruta dentro
 ✗ secuencia "aun_no_item" usada en npcs.tortu.alVolver.siNo pero no existe en "secuencias"
 ✗ npcs.tortu.dialogo[1].dice[0]: el hablante "tortuga" no existe en meta.personajes
 ✗ meta.personajes.tortu.sprite: no existe la imagen "spr_tortu" en los assets del nivel
-⚠ npcs.tortu.dialogo[0].dice[0].audio: no existe la voz "vo_tortu_provecho"; se usará voz sintetizada
+⚠ npcs.tortu.dialogo[0].dice[0].audio: no existe la voz "vo_tortu_provecho"; se usará el proveedor de voz si está configurado
 ```
 
 Los problemas del mapa nombran el objeto de Tiled por su número y su nombre:

@@ -210,7 +210,7 @@ function buscarVozGrabada(clave: unknown, piezas: PiezasDeEscena): string | unde
   if (clave === undefined) return undefined;
   // El minijuego puede estar escrito en JavaScript sin tipos: lo que no es texto se ignora, no se rompe.
   if (typeof clave !== 'string') {
-    console.warn('[escenario-engine] contexto.audio.decir: la clave de la voz no es un texto; se usa voz sintetizada');
+    console.warn('[escenario-engine] contexto.audio.decir: la clave de la voz no es un texto; se usa el proveedor de voz si está configurado');
     return undefined;
   }
   return piezas.voces.direccionDeVoz(clave, 'contexto.audio.decir');

@@ -59,7 +59,7 @@ export interface PasoDeLinea {
   readonly traduccion?: string;
   /** Si existe, la línea enseña esta palabra y el motor emite el evento `palabra`. */
   readonly palabra?: PalabraDeVocabulario;
-  /** Clave de la voz grabada. `undefined` = se usa voz sintetizada. */
+  /** Clave de la voz grabada. `undefined` = se usa el proveedor de voz si está configurado. */
   readonly audio?: string;
   /**
    * Clave del dibujo (imagen o animación) que quien habla toma mientras dura la línea: una cara de sorpresa,

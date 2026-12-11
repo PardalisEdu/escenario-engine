@@ -143,7 +143,7 @@ test('una clave sin voz grabada se avisa una sola vez por nivel', async () => {
     await dejarCorrer();
   });
 
-  const aviso = '[escenario-engine] juego.decir: "vo_no_existe" no está en los assets del nivel; se usa voz sintetizada';
+  const aviso = '[escenario-engine] juego.decir: "vo_no_existe" no está en los assets del nivel; se usa el proveedor de voz si está configurado';
   expect(avisos).toEqual([aviso, aviso]);
 });
 

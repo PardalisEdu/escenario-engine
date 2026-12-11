@@ -28,7 +28,7 @@ import type { VozEnOrden } from './voz-en-orden.ts';
 export interface OpcionesParaDecir {
   /** En qué idioma está el texto: decide el acento de la voz sintetizada. */
   readonly idioma: Idioma;
-  /** Clave de una voz grabada en los assets del nivel actual. Si falta o no está, se usa la voz sintetizada. */
+  /** Clave de una voz grabada en los assets del nivel actual. Si falta o no está, se usa el proveedor de voz si está configurado. */
   readonly clave?: string;
   /** Tono y velocidad de la voz sintetizada, como en `meta.personajes` (docs/NIVELES.md). `undefined` = normal. */
   readonly voz?: { readonly tono?: number; readonly velocidad?: number };
@@ -141,7 +141,7 @@ function elegirVoz(
   return voces.vozDe(quien, 'juego.decir');
 }
 
-/** La dirección de la voz grabada `clave`. Entre un nivel y otro no hay assets: se usa la voz sintetizada. */
+/** La dirección de la voz grabada `clave`. Entre un nivel y otro no hay assets: se usa el proveedor de voz si está configurado. */
 function buscarVozGrabada(clave: unknown, voces: VocesDelNivel | undefined): string | undefined {
   if (typeof clave !== 'string' || voces === undefined) return undefined;
   return voces.direccionDeVoz(clave, 'juego.decir');

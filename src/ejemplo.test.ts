@@ -25,7 +25,7 @@ test('las únicas advertencias del barrio son por voces que todavía no se graba
 
   expect(resultado.advertencias).toHaveLength(8);
   for (const advertencia of resultado.advertencias) {
-    expect(advertencia).toEndWith('; se usará voz sintetizada');
+    expect(advertencia).toEndWith('; se usará el proveedor de voz si está configurado');
   }
 });
 
@@ -49,7 +49,7 @@ test('las únicas advertencias de la casa son por voces y sonidos que todavía n
 
   expect(resultado.advertencias).toEqual([
     'cinematicas.intro.pasos[3].juntos[1].sonido: no existe el audio "puerta_abre"; no sonará',
-    'cinematicas.intro.pasos[8].audio: no existe la voz "vo_mama_tortillas"; se usará voz sintetizada',
-    'cinematicas.intro.pasos[11].audio: no existe la voz "vo_tommy_si"; se usará voz sintetizada',
+    'cinematicas.intro.pasos[8].audio: no existe la voz "vo_mama_tortillas"; se usará el proveedor de voz si está configurado',
+    'cinematicas.intro.pasos[11].audio: no existe la voz "vo_tommy_si"; se usará el proveedor de voz si está configurado',
   ]);
 });
