@@ -33,7 +33,7 @@ test('lo que falta se avisa una sola vez, aunque lo pidan distintas llamadas', (
   }
 
   expect(avisos).toEqual([
-    '[escenario-engine] juego.decir: "vo_hola" no está en los assets del nivel; se usa voz sintetizada',
+    '[escenario-engine] juego.decir: "vo_hola" no está en los assets del nivel; se usa el proveedor de voz si está configurado',
     '[escenario-engine] juego.decir: "constructor" no es un personaje del nivel (meta.personajes); se usa la voz normal',
   ]);
 });

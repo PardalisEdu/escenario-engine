@@ -221,7 +221,7 @@ test('una voz que falta es una advertencia y el nivel se entrega', async () => {
 
   expect(resultado.errores).toEqual([]);
   expect(resultado.advertencias).toEqual([
-    'secuencias.saludo[0].audio: no existe la voz "vo_mama_hola"; se usará voz sintetizada',
+    'secuencias.saludo[0].audio: no existe la voz "vo_mama_hola"; se usará el proveedor de voz si está configurado',
   ]);
   expect(resultado.nivel).toBeDefined();
 });

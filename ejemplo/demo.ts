@@ -25,6 +25,7 @@ if (elemento === null || aviso === null) {
 try {
   const juego = await crearEscenario(elemento, {
     niveles: NIVELES,
+    proveedorDeVoz: 'navegador',
     nivel: leerNivelDeLaDireccion() ?? NIVEL_INICIAL,
     minijuegos: { Tortilleria },
     depurar: new URLSearchParams(location.search).has('depurar'),

@@ -1,6 +1,7 @@
 // `crearEscenario()`: la única puerta de entrada del motor en el navegador (docs/DISENO-3.0.md sección 4).
 // Es la raíz de composición: el único lugar que crea los adaptadores del navegador y se los entrega a la aplicación.
 
+import { VozSintetizada } from '#escenario/adaptadores/audio/voz-sintetizada';
 import { AudioDelNavegador } from '#escenario/adaptadores/audio/audio-del-navegador';
 import { ControlesDelTeclado } from '#escenario/adaptadores/dom/controles-del-teclado';
 import {
@@ -61,7 +62,7 @@ export async function crearEscenario(elemento: HTMLElement, opcionesDelHost: Opc
   const crearPanelDeDepuracion = await importarPanelDeDepuracion(opciones);
   revisarQueNoSeCancelo(opciones);
 
-  const adaptadores = crearAdaptadores(elemento, crearPanelDeDepuracion);
+  const adaptadores = crearAdaptadores(elemento, crearPanelDeDepuracion, opciones.proveedorDeVoz);
   const emisor = new EmisorDeEventos();
   // Todo lo que se dice pasa por una sola fila, también lo que dice el host con `juego.decir()`.
   const voz = new VozEnOrden(adaptadores.audio, adaptadores.reloj);
@@ -172,6 +173,7 @@ async function importarPanelDeDepuracion(
 function crearAdaptadores(
   elemento: HTMLElement,
   crearPanelDeDepuracion: CreadorDelPanelDeDepuracion | undefined,
+  proveedor: OpcionesDeEscenario['proveedorDeVoz'],
 ): AdaptadoresDelJuego {
   // El escenario va primero: es el único que puede fallar al crearse (si el navegador no tiene WebGL),
   // y así no queda ningún otro adaptador escuchando el teclado sin que nadie lo destruya.
@@ -183,7 +185,7 @@ function crearAdaptadores(
   return {
     escenario,
     reloj: new RelojDelNavegador(),
-    audio: new AudioDelNavegador(),
+    audio: new AudioDelNavegador(proveedor === 'navegador' ? new VozSintetizada() : proveedor),
     controles: new ControlesDelTeclado(),
     video: new VideoDelNavegador(elemento),
     interfaz: new InterfazDelNavegador(elemento),

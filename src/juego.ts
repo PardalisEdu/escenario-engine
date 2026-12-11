@@ -21,7 +21,7 @@ export interface CambiosDeVolumen {
 export interface OpcionesDeVoz {
   /** En qué idioma está el texto: decide el acento y la voz del dispositivo. */
   readonly idioma: Idioma;
-  /** Clave de una voz grabada del nivel actual. Si falta o el nivel no la tiene, se usa la voz sintetizada. */
+  /** Clave de una voz grabada del nivel actual. Si falta o el nivel no la tiene, se usa el proveedor de voz si está configurado. */
   readonly clave?: string;
   /**
    * Tono y velocidad de la voz sintetizada, de 0.5 a 2 (1 = normal), como la `voz` de `meta.personajes`.

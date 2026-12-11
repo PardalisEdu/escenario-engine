@@ -69,12 +69,12 @@ test('el sprite de un personaje que no existe es un error', () => {
   ]);
 });
 
-test('una voz que no existe es solo una advertencia: se usará voz sintetizada', () => {
+test('una voz que no existe es solo una advertencia: se usará el proveedor de voz si está configurado', () => {
   const diagnostico = revisarPasos([{ tipo: 'linea', hablante: 'tortu', texto: '¡Adiós!', audio: 'vo_adios' }]);
 
   expect(diagnostico.errores).toEqual([]);
   expect(diagnostico.advertencias).toEqual([
-    'secuencias.prueba[0].audio: no existe la voz "vo_adios"; se usará voz sintetizada',
+    'secuencias.prueba[0].audio: no existe la voz "vo_adios"; se usará el proveedor de voz si está configurado',
   ]);
 });
 
@@ -97,7 +97,7 @@ test('la imagen de una opción que no existe es un error; su voz, una advertenci
     'secuencias.prueba[0].opciones[0].imagen: no existe la imagen "img_azul" en los assets del nivel',
   ]);
   expect(diagnostico.advertencias).toEqual([
-    'secuencias.prueba[0].opciones[0].audio: no existe la voz "vo_azul"; se usará voz sintetizada',
+    'secuencias.prueba[0].opciones[0].audio: no existe la voz "vo_azul"; se usará el proveedor de voz si está configurado',
   ]);
 });
 
@@ -132,7 +132,7 @@ test('se revisan también los pasos de adentro de una opción', () => {
   ]);
 
   expect(diagnostico.advertencias).toEqual([
-    'secuencias.prueba[0].opciones[0].secuencia[0].audio: no existe la voz "vo_si"; se usará voz sintetizada',
+    'secuencias.prueba[0].opciones[0].secuencia[0].audio: no existe la voz "vo_si"; se usará el proveedor de voz si está configurado',
   ]);
 });
 

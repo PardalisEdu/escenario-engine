@@ -24,7 +24,7 @@ export interface OpcionesDeAnimacion {
 
 /** Opciones de `escena.dice`. Se llaman igual que los campos del paso `dice` de un nivel. */
 export interface OpcionesDeLinea {
-  /** Clave de la voz grabada en el manifiesto. Sin ella se usa voz sintetizada. */
+  /** Clave de la voz grabada en el manifiesto. Sin ella se usa el proveedor de voz si está configurado. */
   readonly audio?: string;
   /** Traducción al idioma base; se muestra más pequeña, debajo del texto. */
   readonly trad?: string;

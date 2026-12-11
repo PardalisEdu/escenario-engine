@@ -33,7 +33,7 @@ export interface AudioParaMinijuego {
   tocarTono(frecuenciaEnHertz: number, duracionEnSegundos: number): void;
   /**
    * Dice un texto en voz alta. Si `clave` nombra una voz grabada se usa esa;
-   * si no, se usa la voz sintetizada del navegador (y se avisa en la consola, una vez por nivel y clave).
+   * si no, se usa el proveedor de voz configurado (y se avisa en la consola, una vez por nivel y clave).
    * `quien` es el id de un personaje del nivel: la voz sintetizada suena con su tono y su velocidad
    * (`meta.personajes.<id>.voz`), igual que sus líneas. Sin `quien`, o con un id que el nivel no tiene
    * (se avisa una vez), suena la voz normal. Para dar `quien` sin voz grabada, `clave` va en `undefined`.

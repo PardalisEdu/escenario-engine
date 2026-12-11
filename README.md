@@ -64,12 +64,18 @@ Conviene fijar un commit (`github:PardalisEdu/escenario-engine#<commit>`) para q
 
 ## Uso
 
+Las grabaciones del nivel tienen prioridad. Para las frases sin grabación, pasa tu propio
+`proveedorDeVoz` a `crearEscenario` o elige `'navegador'` como en la demo. Si omites la opción,
+el diálogo deja tiempo para leer y avanza. Los proyectos que usaban la síntesis automática
+pueden conservarla añadiendo esta opción al crear el juego.
+
 ```js
 import { crearEscenario } from '@pardalis/escenario-engine';
 
 const juego = await crearEscenario(document.querySelector('#juego'), {
   niveles: { casa: '/niveles/casa/nivel.json', barrio: '/niveles/barrio/nivel.json' },
   nivel: 'casa',
+  proveedorDeVoz: 'navegador',
   minijuegos: { Tortilleria },
   partida: JSON.parse(localStorage.getItem('pardalis:partida')),
 });

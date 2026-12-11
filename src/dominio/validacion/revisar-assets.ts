@@ -176,7 +176,7 @@ function revisarVoz(clave: string | undefined, ruta: string, revision: RevisionD
 
   const asset = buscarAsset(clave, revision.assets);
   if (asset === undefined) {
-    revision.diagnostico.advertencias.push(`${ruta}: no existe la voz "${clave}"; se usará voz sintetizada`);
+    revision.diagnostico.advertencias.push(`${ruta}: no existe la voz "${clave}"; se usará el proveedor de voz si está configurado`);
     return;
   }
   if (asset.tipo !== 'audio') {

@@ -5,6 +5,8 @@ import type { ProgresoDeCarga } from '#escenario/dominio/nivel/progreso-de-carga
 import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
 import type { Minijuego } from '#escenario/dominio/escenas/minijuego';
 
+import type { ProveedorDeVoz } from '#escenario/puertos/audio';
+
 /** Opciones de `crearEscenario()`. Solo `nivel` es obligatoria. */
 export interface OpcionesDeEscenario {
   /** Id de nivel → URL de su `nivel.json`. Se puede omitir si `nivel` ya es una URL. */
@@ -24,6 +26,8 @@ export interface OpcionesDeEscenario {
   readonly raizDeAssets?: string;
   /** Orígenes HTTPS externos permitidos (el CDN). Por defecto, ninguno. */
   readonly origenesPermitidos?: readonly string[];
+  /** Voz para frases sin grabación reproducible. Al omitirla, el diálogo da tiempo para leer. */
+  readonly proveedorDeVoz?: ProveedorDeVoz | 'navegador';
   /** Idioma base de la interfaz. Por defecto `'es'`. */
   readonly idioma?: Idioma;
   /**
