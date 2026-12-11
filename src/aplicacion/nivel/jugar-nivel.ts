@@ -31,7 +31,6 @@ export async function jugarNivel(
   const dejarDeDibujar = puertos.reloj.enCadaCuadro((segundos) => avanzarUnCuadro(armado, puertos, segundos));
 
   return {
-    leerVariables: () => armado.estado.actual.variables,
     leerEstado: () => armado.estado.actual,
     interrumpir: () => armado.escenas.interrumpir(),
     reproducirCinematica: (id) => armado.escenas.reproducirCinematica(id),

@@ -208,7 +208,7 @@ test('cuando un diálogo cumple un objetivo, el nivel avisa y la variable queda 
   await reloj.avanzar(0.1);
 
   expect(objetivosCumplidos).toEqual(['tortillas']);
-  expect(nivelEnJuego.leerVariables()).toEqual({ 'charlas.tortu': true, tortillas: true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ 'charlas.tortu': true, tortillas: true });
 });
 
 test('un diálogo con un personaje avisa al empezar y al terminar, con quién', async () => {
@@ -239,7 +239,7 @@ test('un minijuego dentro de un diálogo otorga una sola vez, y avisa su fin ya 
   escenario.simularToque({ tipo: 'personaje', id: 'tortu' });
   await reloj.avanzar(3);
 
-  expect(nivelEnJuego.leerVariables()).toMatchObject({ dinero: 85, tortillas: true });
+  expect(nivelEnJuego.leerEstado().variables).toMatchObject({ dinero: 85, tortillas: true });
   expect(cronologia).toEqual([
     'dialogo inicio tortu',
     'estado {"charlas.tortu":true}',
@@ -302,7 +302,7 @@ test('al llegar a la salida con todo cumplido, el nivel avisa del destino', asyn
 test('las variables guardadas se restauran al empezar', async () => {
   const { nivelEnJuego } = await empezar(NIVEL, { tortillas: true, 'charlas.tortu': true });
 
-  expect(nivelEnJuego.leerVariables()).toEqual({ tortillas: true, 'charlas.tortu': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ tortillas: true, 'charlas.tortu': true });
 });
 
 test('interrumpir cierra el diálogo en curso', async () => {

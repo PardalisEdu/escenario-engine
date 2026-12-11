@@ -185,7 +185,7 @@ test('los pasos de la cinemática ocurren uno tras otro, y al terminar se marca 
 
   expect(interfaz.hayFranjasDeCine).toBe(false);
   expect(avisosDeCinematicas).toEqual(['inicio intro', 'fin intro']);
-  expect(nivelEnJuego.leerVariables()).toEqual({ saludo: true, 'vista.intro': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ saludo: true, 'vista.intro': true });
 });
 
 test('durante una cinemática, ni el teclado ni los toques mueven al jugador', async () => {
@@ -221,7 +221,7 @@ test('al saltar una cinemática, cada personaje queda en su posición final y el
   expect(escenario.personajes.get('mama')?.posicion).toEqual({ x: 5, y: 2 });
   expect(interfaz.globosMostrados).toEqual([]);
   expect(interfaz.hayFranjasDeCine).toBe(false);
-  expect(nivelEnJuego.leerVariables()).toEqual({ saludo: true, 'vista.intro': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ saludo: true, 'vista.intro': true });
 });
 
 test('interrumpir desde el host también salta la cinemática en curso', async () => {
@@ -232,7 +232,7 @@ test('interrumpir desde el host también salta la cinemática en curso', async (
   await reloj.avanzar(0);
 
   expect(escenario.personajes.get('mama')?.posicion).toEqual({ x: 5, y: 2 });
-  expect(nivelEnJuego.leerVariables()).toEqual({ saludo: true, 'vista.intro': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ saludo: true, 'vista.intro': true });
 });
 
 test('una cinemática que no se puede saltar no muestra el botón de saltar', async () => {
@@ -312,7 +312,7 @@ test('un paso "sale" avisa del destino cuando la cinemática termina, ya marcada
 
   expect(salidas).toEqual(['barrio']);
   // Lo que seguía a "sale" todavía se ejecutó: la salida ocurre al terminar la escena.
-  expect(nivelEnJuego.leerVariables()).toEqual({ saludo: true, 'vista.intro': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ saludo: true, 'vista.intro': true });
 });
 
 test('el host puede reproducir una cinemática aunque ya se haya visto, y la promesa termina con ella', async () => {
@@ -352,7 +352,7 @@ test('si el nivel termina a media cinemática, no se marca como vista: al volver
   nivelEnJuego.terminar();
   await reloj.avanzar(0);
 
-  expect(nivelEnJuego.leerVariables()).toEqual({});
+  expect(nivelEnJuego.leerEstado().variables).toEqual({});
 });
 
 test('al terminar una escena, la cámara vuelve al jugador y la pantalla se aclara', async () => {
@@ -408,7 +408,7 @@ test('una cinemática en código usa los mismos pasos y se salta igual', async (
 
   expect(escenario.personajes.get('mama')?.posicion).toEqual({ x: 5, y: 2 });
   expect(interfaz.globosMostrados).toEqual([]);
-  expect(nivelEnJuego.leerVariables()).toEqual({ saludo: true, 'vista.intro': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ saludo: true, 'vista.intro': true });
 });
 
 test('si una cinemática en código nombra algo que no existe, falla diciendo qué llamada fue y el juego sigue', async () => {
@@ -491,7 +491,7 @@ test('los pasos de una cinemática en código se pueden separar de `escena` y si
 
   expect(fallas).toEqual([]);
   expect(escenario.personajes.get('mama')?.posicion).toEqual({ x: 5, y: 2 });
-  expect(nivelEnJuego.leerVariables()).toEqual({ saludo: true, 'vista.intro': true });
+  expect(nivelEnJuego.leerEstado().variables).toEqual({ saludo: true, 'vista.intro': true });
 });
 
 test('una línea dicha desde código puede llevar traducción y enseñar una palabra, igual que en el nivel', async () => {

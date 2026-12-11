@@ -96,8 +96,6 @@ export interface AvisosDelNivel {
 
 /** Un nivel que se está jugando. */
 export interface NivelEnJuego {
-  /** Las variables del nivel en este momento. */
-  leerVariables(): VariablesDeEstado;
   /** El estado del nivel en este momento: sus variables y lo que el nivel declaró de ellas. */
   leerEstado(): EstadoDeNivel;
   /** Salta la cinemática en curso o, si no hay, termina el diálogo en curso. Sin ninguno, no hace nada. */
