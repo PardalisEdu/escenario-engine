@@ -12,7 +12,7 @@ interface VisitanteDePasos {
   /** Se llama una vez por cada paso. */
   alVerPaso(paso: Paso, ruta: string): void;
   /** Se llama cada vez que un lugar usa una secuencia por su nombre. */
-  alVerSecuenciaPorNombre(nombre: string, ruta: string): void;
+  alVerSecuenciaPorNombre?(nombre: string, ruta: string): void;
 }
 
 export function recorrerPasos(contenido: Contenido, visitante: VisitanteDePasos): void {
@@ -65,7 +65,7 @@ function recorrerLista(pasos: readonly Paso[], ruta: string, visitante: Visitant
 function recorrerPasosOSecuencia(valor: PasosOSecuencia, ruta: string, visitante: VisitanteDePasos): void {
   switch (valor.tipo) {
     case 'secuencia':
-      visitante.alVerSecuenciaPorNombre(valor.nombre, ruta);
+      visitante.alVerSecuenciaPorNombre?.(valor.nombre, ruta);
       break;
     case 'pasos':
       recorrerLista(valor.pasos, ruta, visitante);
@@ -89,7 +89,7 @@ function recorrerPaso(paso: Paso, ruta: string, visitante: VisitanteDePasos): vo
       break;
 
     case 'secuencia':
-      visitante.alVerSecuenciaPorNombre(paso.nombre, ruta);
+      visitante.alVerSecuenciaPorNombre?.(paso.nombre, ruta);
       break;
 
     case 'juntos':

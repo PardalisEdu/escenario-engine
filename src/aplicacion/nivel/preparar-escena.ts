@@ -98,9 +98,6 @@ export function prepararImagenesDeEscenas(nivel: Nivel, ubicacion: UbicacionDeAs
         claves.add(personaje.sprite);
       }
     },
-    alVerSecuenciaPorNombre() {
-      // No hace falta: los pasos de cada secuencia ya se recorren.
-    },
   });
 
   // Quien empieza en una pose vuelve a su `sprite` en cuanto un paso `anima` sin `repite` termina.

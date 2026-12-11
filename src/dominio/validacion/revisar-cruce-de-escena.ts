@@ -20,14 +20,9 @@ interface CruceDeEscena {
   readonly diagnostico: Diagnostico;
 }
 
-export function revisarCruceDeEscena(contenido: Contenido, mundo: Mundo, diagnostico: Diagnostico): void {
-  const cruce: CruceDeEscena = {
-    contenido,
-    mundo,
-    personajesEnEscena: reunirPersonajesEnEscena(contenido, mundo),
-    diagnostico,
-  };
-
+/** Revisa los planos, las zonas y los pasos con los personajes que pueden llegar a estar en escena. */
+export function revisarCruceDeEscena(cruce: CruceDeEscena): void {
+  const contenido = cruce.contenido;
   const acompanante = contenido.jugador?.acompanante;
   if (acompanante !== undefined) {
     revisarQueEsteEnEscena(acompanante, 'jugador.acompanante', cruce);
@@ -38,29 +33,7 @@ export function revisarCruceDeEscena(contenido: Contenido, mundo: Mundo, diagnos
     alVerPaso(paso, ruta) {
       revisarPaso(paso, ruta, cruce);
     },
-    alVerSecuenciaPorNombre() {
-      // Una secuencia por nombre no nombra nada del mapa: sus pasos ya se recorren en `secuencias`.
-    },
   });
-}
-
-/** Están en el escenario: el jugador, los NPCs del mapa y quien entre con un paso `aparece`. */
-function reunirPersonajesEnEscena(contenido: Contenido, mundo: Mundo): Set<string> {
-  const enEscena = new Set<string>(Object.keys(mundo.npcs));
-  if (contenido.jugador !== undefined) {
-    enEscena.add(contenido.jugador.personaje);
-  }
-  recorrerPasos(contenido, {
-    alVerPaso(paso) {
-      if (paso.tipo === 'aparece') {
-        enEscena.add(paso.personaje);
-      }
-    },
-    alVerSecuenciaPorNombre() {
-      // No hace falta: los pasos de cada secuencia ya se recorren.
-    },
-  });
-  return enEscena;
 }
 
 function revisarPlanos(cruce: CruceDeEscena): void {

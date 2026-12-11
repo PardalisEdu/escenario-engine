@@ -31,9 +31,6 @@ export function revisarAssets(contenido: Contenido, assets: AssetsDeNivel, diagn
     alVerPaso(paso, ruta) {
       revisarAssetsDePaso(paso, ruta, revision);
     },
-    alVerSecuenciaPorNombre() {
-      // Una secuencia por nombre no nombra assets: sus pasos ya se recorren en `secuencias`.
-    },
   });
 }
 

@@ -20,13 +20,20 @@ import { revisarCruceDeEscena } from './revisar-cruce-de-escena.ts';
 import { reunirVariablesDeclaradas, revisarCondicion } from './revisar-variables.ts';
 
 export function revisarCruce(contenido: Contenido, mundo: Mundo, diagnostico: Diagnostico): void {
-  revisarNpcs(contenido, mundo, diagnostico);
+  revisarNpcsDelMapa(contenido, mundo, diagnostico);
+  const npcs = reunirNpcsDelNivel(contenido, mundo);
+  revisarDialogosDeNpcs(contenido, npcs, diagnostico);
   revisarInteractivos(contenido, mundo, diagnostico);
   revisarPisoEInicio(contenido, mundo, diagnostico);
   revisarZonas(contenido, mundo, diagnostico);
   revisarSalida(contenido, mundo, diagnostico);
   revisarVisibilidadDelDecorado(contenido, mundo, diagnostico);
-  revisarCruceDeEscena(contenido, mundo, diagnostico);
+  // El jugador puede actuar en una escena aunque no sea un NPC con diálogo.
+  const personajesEnEscena = new Set(npcs);
+  if (contenido.jugador !== undefined) {
+    personajesEnEscena.add(contenido.jugador.personaje);
+  }
+  revisarCruceDeEscena({ contenido, mundo, personajesEnEscena, diagnostico });
 
   recorrerPasos(contenido, {
     alVerPaso(paso, ruta) {
@@ -34,22 +41,21 @@ export function revisarCruce(contenido: Contenido, mundo: Mundo, diagnostico: Di
         revisarDestinoDeCaminata(paso, ruta, mundo, diagnostico);
       }
     },
-    alVerSecuenciaPorNombre() {
-      // Una secuencia por nombre no nombra nada del mapa: sus pasos ya se recorren en `secuencias`.
-    },
   });
 }
 
-function revisarNpcs(contenido: Contenido, mundo: Mundo, diagnostico: Diagnostico): void {
+function revisarNpcsDelMapa(contenido: Contenido, mundo: Mundo, diagnostico: Diagnostico): void {
   for (const id of Object.keys(mundo.npcs)) {
     if (!Object.hasOwn(contenido.meta.personajes, id)) {
       const npc = mundo.npcs[id]!; // `id` viene de `Object.keys`, así que existe
       diagnostico.errores.push(`mapa: ${npc.descripcion} (npc) tiene id "${id}", que no existe en meta.personajes`);
     }
   }
-  const quienesAparecen = reunirQuienesAparecen(contenido);
+}
+
+function revisarDialogosDeNpcs(contenido: Contenido, npcs: ReadonlySet<string>, diagnostico: Diagnostico): void {
   for (const id of Object.keys(contenido.npcs)) {
-    if (!Object.hasOwn(mundo.npcs, id) && !quienesAparecen.has(id)) {
+    if (!npcs.has(id)) {
       diagnostico.errores.push(
         `npcs.${id} no tiene un objeto con ese id en la capa "npcs" del mapa, ni entra con un paso "aparece"`,
       );
@@ -57,20 +63,17 @@ function revisarNpcs(contenido: Contenido, mundo: Mundo, diagnostico: Diagnostic
   }
 }
 
-/** Los personajes que entran al escenario con un paso `aparece` en algún lugar del contenido. */
-function reunirQuienesAparecen(contenido: Contenido): Set<string> {
-  const quienesAparecen = new Set<string>();
+/** Los NPCs que empiezan en el mapa o entran más tarde con un paso `aparece`. */
+function reunirNpcsDelNivel(contenido: Contenido, mundo: Mundo): Set<string> {
+  const npcs = new Set(Object.keys(mundo.npcs));
   recorrerPasos(contenido, {
     alVerPaso(paso) {
       if (paso.tipo === 'aparece') {
-        quienesAparecen.add(paso.personaje);
+        npcs.add(paso.personaje);
       }
     },
-    alVerSecuenciaPorNombre() {
-      // No hace falta: los pasos de cada secuencia ya se recorren.
-    },
   });
-  return quienesAparecen;
+  return npcs;
 }
 
 function revisarInteractivos(contenido: Contenido, mundo: Mundo, diagnostico: Diagnostico): void {
@@ -110,9 +113,6 @@ function reunirIdsQueSeNombran(contenido: Contenido): Set<string> {
       if (paso.tipo === 'anima') {
         nombres.add(paso.personaje);
       }
-    },
-    alVerSecuenciaPorNombre() {
-      // No hace falta: los pasos de cada secuencia ya se recorren.
     },
   });
   return nombres;
