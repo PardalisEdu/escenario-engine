@@ -4,10 +4,19 @@
 // Se reparten a lo ancho de lo que ve la cámara y su tamaño crece con la distancia a ella: así se ven
 // como papelitos sueltos tanto en un plano cercano como en uno lejano (el comedor se ve desde 13 metros).
 //
-// El azar de aquí es solo de apariencia, por eso usa `Math.random`
-// directo, sin pasar por el `azar` que el motor entrega a los minijuegos.
+// El azar de aquí es solo de apariencia, por eso no pasa por el `azar` que el motor entrega a los minijuegos.
 
-import { Color, DoubleSide, InstancedMesh, MathUtils, MeshBasicMaterial, Object3D, PlaneGeometry, Vector3 } from 'three';
+import {
+  Color,
+  DoubleSide,
+  InstancedMesh,
+  MathUtils,
+  MeshBasicMaterial,
+  Object3D,
+  PlaneGeometry,
+  Vector2,
+  Vector3,
+} from 'three';
 import type { PerspectiveCamera } from 'three';
 
 const CANTIDAD_DE_PAPELITOS = 110;
@@ -130,29 +139,33 @@ function crearPapelito(camara: PerspectiveCamera, distanciaALoQueSeMira: number)
   const haciaLaDerecha = new Vector3().crossVectors(haciaAdelante, camara.up).normalize();
   const haciaArriba = new Vector3().crossVectors(haciaLaDerecha, haciaAdelante).normalize();
 
-  const parteDeLaDistancia = alAzarEntre(
+  const parteDeLaDistancia = MathUtils.randFloat(
     PROFUNDIDAD_MINIMA_EN_PARTE_DE_LA_DISTANCIA,
     PROFUNDIDAD_MAXIMA_EN_PARTE_DE_LA_DISTANCIA,
   );
   const profundidad = Math.max(distanciaALoQueSeMira * parteDeLaDistancia, PROFUNDIDAD_MINIMA_EN_METROS);
-  // Lo alto y lo ancho de lo que ve la cámara a esa profundidad.
-  const altoVisible = 2 * profundidad * Math.tan(MathUtils.degToRad(camara.fov) / 2);
-  const anchoVisible = altoVisible * camara.aspect;
+  const tamanoVisible = camara.getViewSize(profundidad, new Vector2());
+  const anchoVisible = tamanoVisible.x;
+  const altoVisible = tamanoVisible.y;
 
   const inicio = camara.position.clone().addScaledVector(haciaAdelante, profundidad);
-  inicio.addScaledVector(haciaLaDerecha, alAzarEntre(-0.5, 0.5) * anchoVisible);
-  inicio.addScaledVector(haciaArriba, altoVisible * (0.5 + alAzarEntre(0, ESCALONADO_EN_PANTALLAS)));
+  inicio.addScaledVector(haciaLaDerecha, MathUtils.randFloat(-0.5, 0.5) * anchoVisible);
+  inicio.addScaledVector(haciaArriba, altoVisible * (0.5 + MathUtils.randFloat(0, ESCALONADO_EN_PANTALLAS)));
 
-  const caidaEnMetros = altoVisible * alAzarEntre(CAIDA_MINIMA_EN_PANTALLAS, CAIDA_MAXIMA_EN_PANTALLAS);
-  const ejeDeGiro = new Vector3(alAzarEntre(-1, 1), alAzarEntre(-1, 1), alAzarEntre(-1, 1)).normalize();
+  const caidaEnMetros = altoVisible * MathUtils.randFloat(CAIDA_MINIMA_EN_PANTALLAS, CAIDA_MAXIMA_EN_PANTALLAS);
+  const ejeDeGiro = new Vector3(
+    MathUtils.randFloat(-1, 1),
+    MathUtils.randFloat(-1, 1),
+    MathUtils.randFloat(-1, 1),
+  ).normalize();
   return {
     inicio,
     largoEnMetros: altoVisible * LARGO_DEL_PAPELITO_EN_PARTE_DE_LA_PANTALLA,
     rapidezDeCaida: (caidaEnMetros + altoVisible * ESCALONADO_EN_PANTALLAS) / DURACION_EN_SEGUNDOS,
     mecido: haciaLaDerecha.clone().multiplyScalar(altoVisible * MECIDO_EN_PANTALLAS),
-    faseDelMecido: alAzarEntre(0, Math.PI * 2),
+    faseDelMecido: MathUtils.randFloat(0, Math.PI * 2),
     ejeDeGiro,
-    rapidezDeGiro: alAzarEntre(GIRO_MINIMO_EN_RADIANES_POR_SEGUNDO, GIRO_MAXIMO_EN_RADIANES_POR_SEGUNDO),
+    rapidezDeGiro: MathUtils.randFloat(GIRO_MINIMO_EN_RADIANES_POR_SEGUNDO, GIRO_MAXIMO_EN_RADIANES_POR_SEGUNDO),
   };
 }
 
@@ -162,8 +175,4 @@ function opacidadA(parteDeLaVida: number): number {
   const parteQueQueda = 1 - PARTE_DE_LA_VIDA_EN_QUE_EMPIEZAN_A_DESAPARECER;
   const parteDesvanecida = (parteDeLaVida - PARTE_DE_LA_VIDA_EN_QUE_EMPIEZAN_A_DESAPARECER) / parteQueQueda;
   return Math.max(0, 1 - parteDesvanecida);
-}
-
-function alAzarEntre(minimo: number, maximo: number): number {
-  return minimo + Math.random() * (maximo - minimo);
 }

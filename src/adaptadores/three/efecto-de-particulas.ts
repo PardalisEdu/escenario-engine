@@ -2,10 +2,9 @@
 // Es una nube de puntitos de colores que se mueve sola durante un momento y luego se quita.
 // El `confeti` no son puntitos sino papelitos que giran: está en confeti-de-papel.ts.
 //
-// El azar de aquí es solo de apariencia (hacia dónde sale cada chispa), por eso usa `Math.random`
-// directo, sin pasar por el `azar` que el motor entrega a los minijuegos.
+// El azar decide hacia dónde sale cada chispa y es independiente del `azar` que el motor entrega a los minijuegos.
 
-import { BufferAttribute, BufferGeometry, Color, Points, PointsMaterial } from 'three';
+import { BufferAttribute, BufferGeometry, Color, MathUtils, Points, PointsMaterial } from 'three';
 
 /** Un punto del espacio 3D de Three.js. */
 interface LugarEnElEspacio {
@@ -35,9 +34,9 @@ const RECETAS: Readonly<Record<string, RecetaDeEfecto>> = {
     colores: [0xffe066, 0xff8ad8, 0x8ae2ff],
     gravedadEnMetrosPorSegundoAlCuadrado: -1.5,
     crearParticula(centro) {
-      const rapidez = alAzarEntre(0.8, 2.6);
-      const giro = alAzarEntre(0, Math.PI * 2);
-      const inclinacion = alAzarEntre(-Math.PI / 2, Math.PI / 2);
+      const rapidez = MathUtils.randFloat(0.8, 2.6);
+      const giro = MathUtils.randFloat(0, Math.PI * 2);
+      const inclinacion = MathUtils.randFloat(-Math.PI / 2, Math.PI / 2);
       return {
         posicion: centro,
         velocidad: {
@@ -139,8 +138,4 @@ export class EfectoDeParticulas {
       material.dispose();
     }
   }
-}
-
-function alAzarEntre(minimo: number, maximo: number): number {
-  return minimo + Math.random() * (maximo - minimo);
 }

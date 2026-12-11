@@ -5,7 +5,7 @@
 // vertical para seguir viendo lo mismo de ancho: así nadie queda cortado por la orilla; a cambio se ve un poco
 // más de cielo y de piso. En una más ancha, el ángulo vertical se queda igual y se ve más a los lados.
 
-import { PerspectiveCamera } from 'three';
+import { MathUtils, PerspectiveCamera } from 'three';
 import type { AjustesDeCamara } from '#escenario/dominio/nivel/contenido';
 import type { Punto } from '#escenario/dominio/mundo/geometria';
 
@@ -29,8 +29,6 @@ const DISTANCIA_MAXIMA_VISIBLE_EN_METROS = 200;
 /** A qué altura sobre el piso mira la cámara: más o menos el pecho de un personaje. */
 const ALTURA_DE_LA_MIRADA_EN_METROS = 0.9;
 
-const GRADOS_POR_MEDIA_VUELTA = 180;
-
 /**
  * El ángulo de visión vertical, en grados, para un lienzo de esa forma (ancho dividido entre alto).
  * Si el lienzo es más angosto que 16:9, abre el ángulo para que el ancho visible sea el de 16:9.
@@ -42,19 +40,11 @@ export function calcularAnguloDeVisionVertical(anchoEntreAlto: number): number {
   }
   // Lo que se ve de ancho a una distancia es proporcional a tan(ángulo horizontal / 2) = tan(vertical / 2) · proporción.
   // Para conservar el ancho de 16:9 con una proporción menor, la tangente de la mitad del vertical crece en esa razón.
-  const mitadDeReferenciaEnRadianes = convertirEnRadianes(ANGULO_DE_VISION_EN_GRADOS) / 2;
+  const mitadDeReferenciaEnRadianes = MathUtils.degToRad(ANGULO_DE_VISION_EN_GRADOS) / 2;
   const razonDeProporciones = PROPORCION_DE_REFERENCIA_ANCHO_ENTRE_ALTO / anchoEntreAlto;
   const mitadNuevaEnRadianes = Math.atan(Math.tan(mitadDeReferenciaEnRadianes) * razonDeProporciones);
-  const anguloNuevoEnGrados = convertirEnGrados(mitadNuevaEnRadianes * 2);
+  const anguloNuevoEnGrados = MathUtils.radToDeg(mitadNuevaEnRadianes * 2);
   return Math.min(anguloNuevoEnGrados, ANGULO_DE_VISION_MAXIMO_EN_GRADOS);
-}
-
-function convertirEnRadianes(grados: number): number {
-  return (grados * Math.PI) / GRADOS_POR_MEDIA_VUELTA;
-}
-
-function convertirEnGrados(radianes: number): number {
-  return (radianes * GRADOS_POR_MEDIA_VUELTA) / Math.PI;
 }
 
 export class CamaraEnPerspectiva {
@@ -67,7 +57,7 @@ export class CamaraEnPerspectiva {
 
   /** Pone la cámara detrás y arriba de un punto del piso, girada alrededor de él, y la hace mirarlo. */
   colocar(punto: Punto, ajustes: AjustesDeCamara): void {
-    const giroEnRadianes = convertirEnRadianes(ajustes.giroEnGrados);
+    const giroEnRadianes = MathUtils.degToRad(ajustes.giroEnGrados);
     const haciaUnLado = Math.sin(giroEnRadianes) * ajustes.distanciaEnMetros;
     const haciaAtras = Math.cos(giroEnRadianes) * ajustes.distanciaEnMetros;
 
