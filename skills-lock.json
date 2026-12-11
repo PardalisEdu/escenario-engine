@@ -1,0 +1,54 @@
+{
+  "skills": {
+    "ai-regression-testing": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "6bf926906555728aee226ceec2d58f4907f85ed878a1998cf56b7108e460ce2d",
+      "skillPath": "skills/ai-regression-testing/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "grill-me": {
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "computedHash": "ab1acb9fbd9eaee03da254abb8a8de228d1e7a07475fe959da4a5eefa34ea4b9",
+      "skillPath": "skills/productivity/grill-me/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "hexagonal-architecture": {
+      "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "computedHash": "365f9ec13315c077889fbed05cdad5efb277c214a46f7ba3150e6738941d6860",
+      "skillPath": "skills/hexagonal-architecture/SKILL.md",
+      "source": "affaan-m/ECC",
+      "sourceType": "github"
+    },
+    "threejs-animation": {
+      "commit": "92789c1eda17bbfade4a4274903038dcfe6cbff0",
+      "computedHash": "a71d94bcaa0083074ac3317dc60387f5908f9cdf0067d07984a4656414c93804",
+      "skillPath": "skills/threejs-animation/SKILL.md",
+      "source": "full-stack-skills/threejs-skills",
+      "sourceType": "github"
+    },
+    "threejs-camera": {
+      "commit": "92789c1eda17bbfade4a4274903038dcfe6cbff0",
+      "computedHash": "3a974f9ea24851313c105f7f806681a3f1775694269011c2ba94c090ee40752d",
+      "skillPath": "skills/threejs-camera/SKILL.md",
+      "source": "full-stack-skills/threejs-skills",
+      "sourceType": "github"
+    },
+    "threejs-scenes": {
+      "commit": "92789c1eda17bbfade4a4274903038dcfe6cbff0",
+      "computedHash": "e1e5f2f015f4a81e317f535ff666f6a0296a6c195411bffc14f28bd08914be5a",
+      "skillPath": "skills/threejs-scenes/SKILL.md",
+      "source": "full-stack-skills/threejs-skills",
+      "sourceType": "github"
+    },
+    "typescript-strict": {
+      "commit": "7b3a142e06eb6c03ff4bd0d4e5ea373b32c1c0c9",
+      "computedHash": "5e568717133062bb5fb2329547acc86e8acd3162568f1cfa09aa08f2a19ad3df",
+      "skillPath": "plugins/typescript/skills/typescript-strict/SKILL.md",
+      "source": "microsoft/typescript-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
