@@ -90,8 +90,8 @@ function crearRaya(centro: Punto, mitad: Punto, color: string): Line {
 }
 
 function crearMaterialDeLinea(color: string): LineBasicMaterial {
-  // Sin prueba de profundidad: la guía se ve aunque haya algo delante.
-  return new LineBasicMaterial({ color, depthTest: false });
+  // Las guías entran en la misma lista de dibujo que las hojas de papel. Así su orden las deja encima.
+  return new LineBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false });
 }
 
 /** Lo que dice una etiqueta, de qué color es y sobre qué punto del piso va. */
