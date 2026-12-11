@@ -3,7 +3,6 @@
 // Corre en Bun y en Node. Uso: `escenario-engine ayuda`.
 
 import { escribirTexto, leerArchivo, listarArchivos } from '#escenario/adaptadores/archivos/archivos-de-una-carpeta';
-import { leerConfiguracionDeAssets, redactarManifiesto } from '#escenario/adaptadores/json/manifiesto-en-json';
 import { generarYEscribirManifiesto } from '#escenario/niveles/generar-manifiesto';
 import { redactarInformeDeAssets, redactarInformeDeValidacion } from '#escenario/niveles/informes';
 import { interpretarComando, TEXTO_DE_AYUDA } from '#escenario/aplicacion/comandos/interpretar-comando';
@@ -46,14 +45,7 @@ async function validar(rutaDelNivel: string, registros: OpcionesDeValidacion): P
 }
 
 async function generarAssets(carpeta: string): Promise<number> {
-  const dependencias = {
-    listarArchivos,
-    leerArchivo,
-    leerConfiguracion: leerConfiguracionDeAssets,
-    redactarManifiesto,
-    escribirTexto,
-  };
-  const resultado = await generarYEscribirManifiesto(carpeta, dependencias);
+  const resultado = await generarYEscribirManifiesto(carpeta, { listarArchivos, leerArchivo, escribirTexto });
 
   for (const linea of redactarInformeDeAssets(carpeta, resultado)) {
     console.log(linea);

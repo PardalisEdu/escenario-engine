@@ -1,15 +1,12 @@
+// Prueba el generador con archivos en memoria y el formato JSON que usa la CLI.
+
 import { expect, test } from 'bun:test';
 import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
-import type { ConfiguracionDeAssets } from '#escenario/dominio/assets/manifiesto';
 import { generarManifiesto, generarYEscribirManifiesto } from './generar-manifiesto.ts';
 
 /** El contenido de un archivo falso: texto, o bytes. */
 type ContenidoDeArchivo = string | Uint8Array;
 
-/**
- * Una carpeta falsa con sus archivos en memoria, más la lectura falsa de la configuración: acepta
- * cualquier JSON que tenga la forma `{ cuadrosPorSegundo, secuencias }`.
- */
 function crearDependencias(archivosPorCarpeta: Readonly<Record<string, Readonly<Record<string, ContenidoDeArchivo>>>>) {
   return {
     async listarArchivos(carpeta: string): Promise<string[]> {
@@ -22,11 +19,6 @@ function crearDependencias(archivosPorCarpeta: Readonly<Record<string, Readonly<
       const contenido = archivosPorCarpeta[carpeta]![ruta]!; // las pruebas solo piden archivos que existen
       if (typeof contenido === 'string') return new TextEncoder().encode(contenido);
       return contenido;
-    },
-    leerConfiguracion(json: unknown) {
-      const esConfiguracion = typeof json === 'object' && json !== null && 'cuadrosPorSegundo' in json;
-      if (!esConfiguracion) return { tipo: 'invalido' as const, errores: ['falta cuadrosPorSegundo'] };
-      return { tipo: 'leido' as const, valor: json as ConfiguracionDeAssets }; // la línea de arriba comprobó la forma
     },
   };
 }
@@ -60,7 +52,7 @@ test('genera el manifiesto con imágenes medidas, audio y video, e ignora lo que
 test('las imágenes numeradas salen como animación, con la velocidad de assets.config.json', async () => {
   const dependencias = crearDependencias({
     'niveles/casa': {
-      'assets.config.json': '{ "cuadrosPorSegundo": { "tommy_tele": 4 }, "secuencias": {} }',
+      'assets.config.json': '{ "fps": { "tommy_tele": 4 } }',
       'img/tommy_tele_1.svg': svgDe(90, 160),
       'img/tommy_tele_2.svg': svgDe(90, 160),
     },
@@ -152,7 +144,7 @@ test('un assets.config.json con otra forma se reporta con el nombre del archivo'
 
   const resultado = await generarManifiesto('niveles/casa', dependencias);
 
-  expect(resultado.errores).toEqual(['assets.config.json: falta cuadrosPorSegundo']);
+  expect(resultado.errores).toEqual(['assets.config.json: (raíz): Llave desconocida: "velocidades"']);
 });
 
 test('las imágenes numeradas del mismo nombre quedan como una sola animación en el manifiesto', async () => {
@@ -179,7 +171,6 @@ function crearDependenciasParaEscribir(
     escrituras,
     dependencias: {
       ...crearDependencias(archivosPorCarpeta),
-      redactarManifiesto: (manifiesto: object) => `manifiesto con ${Object.keys(manifiesto).length} assets`,
       async escribirTexto(carpeta: string, ruta: string, texto: string): Promise<void> {
         escrituras.push({ carpeta, ruta, texto });
       },
@@ -196,7 +187,12 @@ test('sin errores, el manifiesto se escribe como assets.json en la carpeta', asy
 
   expect(resultado.errores).toEqual([]);
   expect(resultado.manifiesto).toBeDefined();
-  expect(escrituras).toEqual([{ carpeta: 'niveles/casa', ruta: 'assets.json', texto: 'manifiesto con 1 assets' }]);
+  const contenidoEsperado = { spr_mama: { tipo: 'imagen', archivo: 'img/spr_mama.svg', ancho: 1, alto: 1 } };
+  expect(escrituras).toEqual([{
+    carpeta: 'niveles/casa',
+    ruta: 'assets.json',
+    texto: JSON.stringify(contenidoEsperado, null, 2) + '\n',
+  }]);
 });
 
 test('con errores no se escribe nada', async () => {

@@ -15,7 +15,7 @@ import type { ArchivoDeAsset } from '#escenario/dominio/assets/armar-manifiesto'
 import { crearDiagnostico } from '#escenario/dominio/validacion/diagnostico';
 import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
 import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
-import type { Lectura } from '#escenario/dominio/nivel/lectura';
+import { leerConfiguracionDeAssets, redactarManifiesto } from '#escenario/adaptadores/json/manifiesto-en-json';
 import {
   CONFIGURACION_DE_ASSETS_VACIA,
   NOMBRE_DE_LA_CONFIGURACION_DE_ASSETS,
@@ -25,23 +25,16 @@ import type { ConfiguracionDeAssets, Manifiesto } from '#escenario/dominio/asset
 import { leerSvg } from '#escenario/adaptadores/svg/leer-svg';
 import { MENSAJE_SOLO_SVG, esImagenDePixeles, tipoDeArchivoDeAsset } from '#escenario/dominio/assets/ruta-de-asset';
 
-/**
- * Lo que `generarManifiesto` necesita de afuera: cómo recorrer la carpeta y cómo leer la configuración.
- * La línea de comandos entrega las de verdad (disco y Zod); las pruebas, funciones simples.
- */
-export interface DependenciasParaGenerar {
+/** Operaciones de disco para leer la carpeta de assets. Las pruebas entregan archivos en memoria. */
+interface DependenciasParaGenerar {
   /** Las rutas de todos los archivos de la carpeta, relativas a ella. Rechaza con `ErrorDeEscenario` si no existe. */
   readonly listarArchivos: (carpeta: string) => Promise<string[]>;
   /** El contenido de un archivo de la carpeta. `ruta` es relativa a la carpeta. */
   readonly leerArchivo: (carpeta: string, ruta: string) => Promise<Uint8Array>;
-  /** Convierte el JSON de un `assets.config.json` en la configuración, o dice qué está mal. */
-  readonly leerConfiguracion: (json: unknown) => Lectura<ConfiguracionDeAssets>;
 }
 
-/** Además de lo anterior, `generarYEscribirManifiesto` necesita redactar el manifiesto y guardarlo. */
-export interface DependenciasParaGenerarYEscribir extends DependenciasParaGenerar {
-  /** El texto completo del archivo `assets.json` para ese manifiesto. */
-  readonly redactarManifiesto: (manifiesto: Manifiesto) => string;
+/** Además de lo anterior, `generarYEscribirManifiesto` necesita guardar el manifiesto. */
+interface DependenciasParaGenerarYEscribir extends DependenciasParaGenerar {
   /** Crea o reemplaza un archivo de texto dentro de la carpeta. Rechaza con `ErrorDeEscenario` si no puede. */
   readonly escribirTexto: (carpeta: string, ruta: string, texto: string) => Promise<void>;
 }
@@ -65,7 +58,7 @@ export async function generarYEscribirManifiesto(
   if (resultado.manifiesto === undefined) return resultado;
 
   try {
-    const texto = dependencias.redactarManifiesto(resultado.manifiesto);
+    const texto = redactarManifiesto(resultado.manifiesto);
     await dependencias.escribirTexto(carpeta, NOMBRE_DEL_MANIFIESTO, texto);
   } catch (error) {
     // Un archivo que no se pudo escribir se informa como los demás problemas; otro error es una falla del motor.
@@ -135,7 +128,7 @@ async function leerConfiguracion(
     return sinAjustes;
   }
 
-  const lectura = dependencias.leerConfiguracion(json);
+  const lectura = leerConfiguracionDeAssets(json);
   if (lectura.tipo === 'invalido') {
     for (const error of lectura.errores) {
       diagnostico.errores.push(`${NOMBRE_DE_LA_CONFIGURACION_DE_ASSETS}: ${error}`);
