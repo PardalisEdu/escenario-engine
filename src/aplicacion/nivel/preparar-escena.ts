@@ -2,18 +2,18 @@
 // la escenografía (suelo, telones, decorado), los personajes y las imágenes que las escenas usarán después,
 // cada imagen con su dirección y su tamaño en metros.
 
-import type { Asset } from '../../dominio/assets/manifiesto.ts';
-import type { LugarDePersonaje } from '../../dominio/mundo/mundo.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { PasoDeLinea } from '../../dominio/escenas/paso.ts';
-import { recorrerPasos } from '../../dominio/escenas/recorrer-pasos.ts';
+import type { Asset } from '#escenario/dominio/assets/manifiesto';
+import type { LugarDePersonaje } from '#escenario/dominio/mundo/mundo';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { PasoDeLinea } from '#escenario/dominio/escenas/paso';
+import { recorrerPasos } from '#escenario/dominio/escenas/recorrer-pasos';
 import type {
   DecoradoDeEscena,
   Escenografia,
   ImagenDeEscena,
   PersonajeDeEscena,
   TelonDeEscena,
-} from '../../puertos/escenario.ts';
+} from '#escenario/puertos/escenario';
 import { direccionDeArchivoDeAssets } from './direccion-de-asset.ts';
 import type { UbicacionDeAssets } from './direccion-de-asset.ts';
 

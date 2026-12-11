@@ -10,9 +10,9 @@
 //
 // Cualquier otra capa da una advertencia, salvo que lleve la propiedad `ignorar` = true (notas del equipo).
 
-import type { Diagnostico } from '../../dominio/validacion/diagnostico.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Decorado, LugarDePersonaje, Mundo, Suelo, Telon } from '../../dominio/mundo/mundo.ts';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Decorado, LugarDePersonaje, Mundo, Suelo, Telon } from '#escenario/dominio/mundo/mundo';
 import { aMetros } from './conversion.ts';
 import type { Conversion } from './conversion.ts';
 import { convertirDecorado, convertirPisos, convertirSuelo, convertirTelones } from './convertir-escenografia.ts';

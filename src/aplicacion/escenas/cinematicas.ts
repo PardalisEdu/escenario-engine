@@ -12,21 +12,21 @@
 // - Saltarla la pone en modo rápido: cada paso que falta deja su resultado final al instante.
 // - Al terminar, se marca `vista.<id>` en el estado.
 
-import { cumpleCondicion } from '../../dominio/estado/condicion.ts';
-import { GROSOR_DE_FRANJAS_POR_DEFECTO, PREFIJO_DE_VISTAS } from '../../dominio/nivel/contenido.ts';
-import type { Cinematica, Contenido } from '../../dominio/nivel/contenido.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Zona } from '../../dominio/mundo/mundo.ts';
-import type { CinematicaEnCodigo } from '../../dominio/escenas/cinematica-en-codigo.ts';
-import type { Interfaz } from '../../puertos/interfaz.ts';
+import { cumpleCondicion } from '#escenario/dominio/estado/condicion';
+import { GROSOR_DE_FRANJAS_POR_DEFECTO, PREFIJO_DE_VISTAS } from '#escenario/dominio/nivel/contenido';
+import type { Cinematica, Contenido } from '#escenario/dominio/nivel/contenido';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Zona } from '#escenario/dominio/mundo/mundo';
+import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
+import type { Interfaz } from '#escenario/puertos/interfaz';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
-import type { Conversacion } from '../dialogos/conversacion.ts';
+import type { Conversacion } from '#escenario/aplicacion/dialogos/conversacion';
 import type { EjecucionDePasos } from './ejecutar-pasos.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
 import { EscenaEnCodigo } from './escena-en-codigo.ts';
 import type { LugaresParaCodigo } from './escena-en-codigo.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 import { IniciosDeCinematicas } from './inicios-de-cinematicas.ts';
 
 export interface PiezasDeCinematicas {

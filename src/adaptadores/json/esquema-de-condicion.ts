@@ -5,8 +5,8 @@
 //   { "alguno": ["a", "b"] }     se cumple alguna
 
 import { z } from 'zod';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import type { Condicion } from '../../dominio/estado/condicion.ts';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import type { Condicion } from '#escenario/dominio/estado/condicion';
 
 const MENSAJE_DE_FORMA = 'se espera una condición: un texto, una lista de condiciones o { "alguno": [...] }';
 

@@ -125,6 +125,17 @@ reglas de dependencia.
 Estas reglas las comprueba una prueba automática (`src/arquitectura.test.ts`) que lee los `import` de cada archivo.
 Si la rompes, `bun test` falla y te dice qué archivo importó qué.
 
+### Importaciones entre carpetas
+
+Usa los alias de capa `#escenario/dominio/`, `#escenario/adaptadores/`, `#escenario/aplicacion/`,
+`#escenario/niveles/` y `#escenario/puertos/` para importar archivos de otras carpetas.
+Escribe el alias sin extensión, por ejemplo `#escenario/dominio/nivel/nivel`.
+Para archivos de la misma carpeta, usa rutas como `./archivo.ts`.
+
+Los alias se definen en `imports` de `src/package.json` para el código fuente y en el
+`package.json` de la raíz para los archivos de `dist/`.
+La prueba de arquitectura aplica las mismas reglas a los alias y a las rutas relativas.
+
 ### Cómo decidir dónde va algo
 
 | Si el código… | Va en |

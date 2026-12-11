@@ -3,9 +3,9 @@
 //
 // No mira el mapa: que un NPC o un punto exista en el mapa se revisa aparte, al cruzar mapa y contenido.
 
-import type { Contenido, Interlocutor } from '../nivel/contenido.ts';
+import type { Contenido, Interlocutor } from '#escenario/dominio/nivel/contenido';
 import type { Diagnostico } from './diagnostico.ts';
-import { recorrerPasos } from '../escenas/recorrer-pasos.ts';
+import { recorrerPasos } from '#escenario/dominio/escenas/recorrer-pasos';
 import { revisarCiclosDeSecuencias } from './revisar-ciclos-de-secuencias.ts';
 import { revisarCinematicas } from './revisar-cinematicas.ts';
 import { revisarPaso } from './revisar-paso.ts';

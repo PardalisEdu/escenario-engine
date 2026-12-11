@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
 import { buscarLugarMasCercano, reunirLugaresConNombre } from './lugares-con-nombre.ts';
-import { Reparto } from '../nivel/reparto.ts';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 const IMAGEN: ImagenDeEscena = {
   direcciones: ['spr.svg'],

@@ -7,10 +7,10 @@
 
 import { Color, Group, Scene, Vector3, WebGLRenderer } from 'three';
 import type { Object3D } from 'three';
-import type { AjustesDeCamara } from '../../dominio/nivel/contenido.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { GuiaDeDepuracion } from '../../dominio/mundo/guias-de-depuracion.ts';
-import type { Mira } from '../../dominio/mundo/mundo.ts';
+import type { AjustesDeCamara } from '#escenario/dominio/nivel/contenido';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { GuiaDeDepuracion } from '#escenario/dominio/mundo/guias-de-depuracion';
+import type { Mira } from '#escenario/dominio/mundo/mundo';
 import type {
   Escenario,
   Escenografia,
@@ -18,7 +18,7 @@ import type {
   LugarEnPantalla,
   PersonajeDeEscena,
   Toque,
-} from '../../puertos/escenario.ts';
+} from '#escenario/puertos/escenario';
 import { AlmacenDeTexturas } from './almacen-de-texturas.ts';
 import { AnimacionesDeHojas } from './animaciones-de-hojas.ts';
 import { armarEscenografia } from './armar-escenografia.ts';

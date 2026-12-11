@@ -4,10 +4,10 @@
 // estuviera clara. `cerrar` parte de lo oscura que ya esté la pantalla, para no dar un destello si ya era negra.
 // Solo hay un fundido a la vez: uno nuevo detiene al que estuviera en curso.
 
-import type { Interfaz } from '../../puertos/interfaz.ts';
+import type { Interfaz } from '#escenario/puertos/interfaz';
 import { animarOpacidad } from './animar-opacidad.ts';
 import { senalDeAccion } from './senal-de-accion.ts';
-import type { Reloj } from '../../puertos/reloj.ts';
+import type { Reloj } from '#escenario/puertos/reloj';
 
 const OPACIDAD_DE_PANTALLA_CLARA = 0;
 const OPACIDAD_DE_PANTALLA_NEGRA = 1;

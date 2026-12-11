@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { CargadorDeMemoria } from '../adaptadores/memoria/cargador-de-memoria.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../dominio/nivel/contenido.ts';
+import { CargadorDeMemoria } from '#escenario/adaptadores/memoria/cargador-de-memoria';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
 import { validarNivel } from './validar-nivel.ts';
 
 const DESCRIPCION = { mapa: 'mapa.tmj', contenido: 'contenido.json', assets: ['.'] };

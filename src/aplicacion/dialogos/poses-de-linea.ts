@@ -2,9 +2,9 @@
 // mientras dura la línea. Al terminar, cada quien vuelve al dibujo que tenía, sin que el nivel lo pida:
 // así nadie se queda con la cara de sorpresa puesta el resto del nivel.
 
-import type { PasoDeLinea } from '../../dominio/escenas/paso.ts';
+import type { PasoDeLinea } from '#escenario/dominio/escenas/paso';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
-import type { DibujoDePersonaje } from '../nivel/reparto.ts';
+import type { DibujoDePersonaje } from '#escenario/aplicacion/nivel/reparto';
 
 /** El dibujo que alguien tenía antes de tomar su pose, para devolvérselo. */
 interface DibujoPorDevolver {

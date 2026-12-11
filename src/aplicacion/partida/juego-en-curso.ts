@@ -13,18 +13,18 @@
 // - Al volver a un nivel ya visitado, se restauran sus variables.
 // - Las variables que un nivel declara en `estado.compartidas` son de la aventura: viajan de un nivel a otro.
 
-import { convertirEnErrorDeEscenario, ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import { separarCompartidas } from '../../dominio/estado/estado.ts';
-import type { EstadoDeNivel } from '../../dominio/estado/estado.ts';
-import type { Partida } from '../../dominio/estado/partida.ts';
-import { FundidoDePantalla } from '../escenas/fundido-de-pantalla.ts';
-import { jugarNivel } from '../nivel/jugar-nivel.ts';
-import { leerNivelPorJugar } from '../nivel/leer-nivel-por-jugar.ts';
-import type { NivelPorJugar } from '../nivel/leer-nivel-por-jugar.ts';
-import type { AvisosDelNivel, NivelEnJuego } from '../nivel/nivel-en-juego.ts';
-import { PartidaEnCurso } from '../../dominio/estado/partida-en-curso.ts';
+import { convertirEnErrorDeEscenario, ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { separarCompartidas } from '#escenario/dominio/estado/estado';
+import type { EstadoDeNivel } from '#escenario/dominio/estado/estado';
+import type { Partida } from '#escenario/dominio/estado/partida';
+import { FundidoDePantalla } from '#escenario/aplicacion/escenas/fundido-de-pantalla';
+import { jugarNivel } from '#escenario/aplicacion/nivel/jugar-nivel';
+import { leerNivelPorJugar } from '#escenario/aplicacion/nivel/leer-nivel-por-jugar';
+import type { NivelPorJugar } from '#escenario/aplicacion/nivel/leer-nivel-por-jugar';
+import type { AvisosDelNivel, NivelEnJuego } from '#escenario/aplicacion/nivel/nivel-en-juego';
+import { PartidaEnCurso } from '#escenario/dominio/estado/partida-en-curso';
 import type { PiezasDelJuegoEnCurso } from './piezas-del-juego-en-curso.ts';
-import type { VocesDelNivel } from '../audio/voces-del-nivel.ts';
+import type { VocesDelNivel } from '#escenario/aplicacion/audio/voces-del-nivel';
 
 /** Lo que tarda la pantalla en cerrarse a negro cuando un nivel sale hacia otro. */
 const DURACION_DEL_CIERRE_ENTRE_NIVELES_EN_SEGUNDOS = 0.4;

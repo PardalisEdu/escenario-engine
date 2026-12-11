@@ -2,15 +2,15 @@
 // cada una con las piezas del nivel ya puestas. Las acciones largas viven en su archivo (decir-linea.ts,
 // caminar-en-escena.ts, animar-en-escena.ts…); las cortas (aparecer, mirar, música, sonido, video) están aquí.
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import type { PasoDeAparicion, PasoDeMirada } from '../../dominio/escenas/paso.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { PasoDeAparicion, PasoDeMirada } from '#escenario/dominio/escenas/paso';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { animarEnEscena } from './animar-en-escena.ts';
 import { caminarEnEscena, colocarEnEscena } from './caminar-en-escena.ts';
-import { decirLinea } from '../dialogos/decir-linea.ts';
-import { elegirOpcion } from '../dialogos/elegir-opcion.ts';
-import { jugarMinijuego } from '../minijuegos/jugar-minijuego.ts';
+import { decirLinea } from '#escenario/aplicacion/dialogos/decir-linea';
+import { elegirOpcion } from '#escenario/aplicacion/dialogos/elegir-opcion';
+import { jugarMinijuego } from '#escenario/aplicacion/minijuegos/jugar-minijuego';
 import type { PiezasDeDireccion } from './piezas-de-direccion.ts';
 import { reproducirEfecto } from './reproducir-efecto.ts';
 

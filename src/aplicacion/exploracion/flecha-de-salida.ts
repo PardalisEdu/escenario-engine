@@ -1,13 +1,13 @@
 // La flecha que señala por dónde se sale del nivel. Aparece cuando se cumple `salida.flecha.visibleCuando`
 // (o siempre, si la salida no lo dice) y sigue a la salida en la pantalla aunque la cámara se mueva.
 
-import { cumpleCondicion } from '../../dominio/estado/condicion.ts';
-import { centroDeForma } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Escenario } from '../../puertos/escenario.ts';
-import type { Interfaz } from '../../puertos/interfaz.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { cumpleCondicion } from '#escenario/dominio/estado/condicion';
+import { centroDeForma } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Escenario } from '#escenario/puertos/escenario';
+import type { Interfaz } from '#escenario/puertos/interfaz';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 /** A qué altura sobre el piso queda la punta de la flecha: un poco por encima de una persona. */
 const ALTURA_DE_LA_FLECHA_EN_METROS = 1.9;

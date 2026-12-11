@@ -6,17 +6,17 @@
 //   - si otra cinemática empieza enseguida, la pantalla y la cámara se quedan como las dejó;
 //   - si no, la cámara vuelve al jugador y la pantalla se aclara: el jugador nunca se queda sin ver.
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { CinematicaEnCodigo } from '../../dominio/escenas/cinematica-en-codigo.ts';
-import type { Video } from '../../puertos/video.ts';
-import type { CamaraDeEscena } from '../camara/camara-de-escena.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
+import type { Video } from '#escenario/puertos/video';
+import type { CamaraDeEscena } from '#escenario/aplicacion/camara/camara-de-escena';
 import { Cinematicas } from './cinematicas.ts';
-import { Conversacion } from '../dialogos/conversacion.ts';
+import { Conversacion } from '#escenario/aplicacion/dialogos/conversacion';
 import { crearAccionesDePaso } from './crear-acciones-de-paso.ts';
 import type { FundidoDePantalla } from './fundido-de-pantalla.ts';
-import type { AvisosDelNivel } from '../nivel/nivel-en-juego.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
+import type { AvisosDelNivel } from '#escenario/aplicacion/nivel/nivel-en-juego';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
 
 /** Lo que tarda en aclararse la pantalla al empezar un nivel, si el anterior la dejó en negro. */
 const DURACION_AL_ABRIR_EL_NIVEL_EN_SEGUNDOS = 0.5;

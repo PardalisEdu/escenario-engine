@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { InterfazDeMemoria } from '../../adaptadores/memoria/interfaz-de-memoria.ts';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import { crearEstadoDeNivel } from '../../dominio/estado/estado.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
-import { Reparto } from '../nivel/reparto.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { InterfazDeMemoria } from '#escenario/adaptadores/memoria/interfaz-de-memoria';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import { crearEstadoDeNivel } from '#escenario/dominio/estado/estado';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
 import { SenalesDePendientes } from './senales-de-pendientes.ts';
 
 const IMAGEN: ImagenDeEscena = {

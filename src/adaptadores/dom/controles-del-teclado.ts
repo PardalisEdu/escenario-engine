@@ -17,7 +17,7 @@
 // Se verifica a mano en la demo; la decisión de qué tecla es de un control se prueba en
 // `tecla-de-un-control.test.ts`, y el descanso de la tecla de hablar en `espera-para-volver-a-hablar.test.ts`.
 
-import type { Controles, DireccionDeControl } from '../../puertos/controles.ts';
+import type { Controles, DireccionDeControl } from '#escenario/puertos/controles';
 import { EsperaParaVolverAHablar } from './espera-para-volver-a-hablar.ts';
 import { esTeclaDeUnCampo, esTeclaDeUnControl, esTeclaDeUnaVentana } from './tecla-de-un-control.ts';
 

@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import { volumenDelCanal } from '../../dominio/audio/volumenes.ts';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { volumenDelCanal } from '#escenario/dominio/audio/volumenes';
 import { VolumenDelJuego } from './volumen-del-juego.ts';
 
 /** Los problemas del error que lanza `accion`. */

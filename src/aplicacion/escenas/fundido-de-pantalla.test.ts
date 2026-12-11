@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { InterfazDeMemoria } from '../../adaptadores/memoria/interfaz-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
+import { InterfazDeMemoria } from '#escenario/adaptadores/memoria/interfaz-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
 import { FundidoDePantalla } from './fundido-de-pantalla.ts';
 
 const SIN_CORTAR = new AbortController().signal;

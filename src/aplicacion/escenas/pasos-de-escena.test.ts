@@ -2,19 +2,19 @@
 // y se oigan en un nivel de verdad: aquí se ejecutan dentro de una cinemática de entrada.
 
 import { expect, test } from 'bun:test';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { CargadorDeMemoria } from '../../adaptadores/memoria/cargador-de-memoria.ts';
-import { ControlesDeMemoria } from '../../adaptadores/memoria/controles-de-memoria.ts';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { InterfazDeMemoria } from '../../adaptadores/memoria/interfaz-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
-import { VideoDeMemoria } from '../../adaptadores/memoria/video-de-memoria.ts';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Paso } from '../../dominio/escenas/paso.ts';
-import { jugarNivel } from '../nivel/jugar-nivel.ts';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { CargadorDeMemoria } from '#escenario/adaptadores/memoria/cargador-de-memoria';
+import { ControlesDeMemoria } from '#escenario/adaptadores/memoria/controles-de-memoria';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { InterfazDeMemoria } from '#escenario/adaptadores/memoria/interfaz-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
+import { VideoDeMemoria } from '#escenario/adaptadores/memoria/video-de-memoria';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Paso } from '#escenario/dominio/escenas/paso';
+import { jugarNivel } from '#escenario/aplicacion/nivel/jugar-nivel';
 
 /**
  * Una sala de 10 × 4 metros. Tommy (el jugador) empieza en (2, 3) mirando a la derecha y mamá está en (6, 2).

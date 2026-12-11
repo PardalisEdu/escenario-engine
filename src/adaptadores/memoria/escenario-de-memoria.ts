@@ -1,11 +1,11 @@
 // Escenario falso para las pruebas: no dibuja nada. Recuerda lo que se le pidió
 // y deja que la prueba simule toques del jugador.
 
-import type { AjustesDeCamara } from '../../dominio/nivel/contenido.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { GuiaDeDepuracion } from '../../dominio/mundo/guias-de-depuracion.ts';
-import type { Mira } from '../../dominio/mundo/mundo.ts';
+import type { AjustesDeCamara } from '#escenario/dominio/nivel/contenido';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { GuiaDeDepuracion } from '#escenario/dominio/mundo/guias-de-depuracion';
+import type { Mira } from '#escenario/dominio/mundo/mundo';
 import type {
   Escenario,
   Escenografia,
@@ -13,7 +13,7 @@ import type {
   LugarEnPantalla,
   PersonajeDeEscena,
   Toque,
-} from '../../puertos/escenario.ts';
+} from '#escenario/puertos/escenario';
 
 /** Cómo está un personaje en el escenario falso. */
 export interface PersonajeRecordado {

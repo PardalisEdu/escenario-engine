@@ -5,7 +5,7 @@
 //
 // También convierte lo que el juego avisa por dentro (`AvisosDelJuego`) en esos eventos: `crearAvisosParaElHost`.
 
-import type { AvisosDelJuego } from './aplicacion/partida/piezas-del-juego-en-curso.ts';
+import type { AvisosDelJuego } from '#escenario/aplicacion/partida/piezas-del-juego-en-curso';
 import type { EventosDeJuego, NombreDeEvento } from './juego.ts';
 
 /** La función que el host registra para un evento: recibe el dato de ese evento. */

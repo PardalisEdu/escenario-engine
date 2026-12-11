@@ -1,6 +1,6 @@
 // Los datos que comparten todas las revisiones de un contenido mientras se valida.
 
-import type { Contenido } from '../nivel/contenido.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
 import type { Diagnostico } from './diagnostico.ts';
 
 export interface Revision {

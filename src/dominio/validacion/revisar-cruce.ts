@@ -10,12 +10,12 @@
 //
 // Lo que nombran los pasos de escena, los planos y las cinemáticas se cruza en revisar-cruce-de-escena.ts.
 
-import type { Contenido } from '../nivel/contenido.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
 import type { Diagnostico } from './diagnostico.ts';
-import { puntoDentroDePoligono } from '../mundo/geometria.ts';
-import type { Mundo } from '../mundo/mundo.ts';
-import type { PasoDeCaminata } from '../escenas/paso.ts';
-import { recorrerPasos } from '../escenas/recorrer-pasos.ts';
+import { puntoDentroDePoligono } from '#escenario/dominio/mundo/geometria';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
+import type { PasoDeCaminata } from '#escenario/dominio/escenas/paso';
+import { recorrerPasos } from '#escenario/dominio/escenas/recorrer-pasos';
 import { revisarCruceDeEscena } from './revisar-cruce-de-escena.ts';
 import { reunirVariablesDeclaradas, revisarCondicion } from './revisar-variables.ts';
 

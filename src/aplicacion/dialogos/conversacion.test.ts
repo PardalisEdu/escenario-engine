@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import { crearEstadoDeNivel, valorDe } from '../../dominio/estado/estado.ts';
-import type { AccionesDePaso } from '../escenas/acciones-de-paso.ts';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import { crearEstadoDeNivel, valorDe } from '#escenario/dominio/estado/estado';
+import type { AccionesDePaso } from '#escenario/aplicacion/escenas/acciones-de-paso';
 import { Conversacion } from './conversacion.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 const CONTENIDO: Contenido = {
   meta: { id: 'barrio', titulo: 'El barrio', personajes: { tortu: { idioma: 'es', sprite: 'spr_tortu' } } },

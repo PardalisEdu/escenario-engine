@@ -19,8 +19,7 @@
     // Obliga a escribir `import type` cuando algo solo se usa como tipo.
     "verbatimModuleSyntax": true,
 
-    // Los `import` se escriben con la extensión real (`./archivo.ts`);
-    // al construir, TypeScript la cambia por `.js`.
+    // Las rutas relativas llevan .ts. Al construir, TypeScript la cambia por .js.
     "allowImportingTsExtensions": true,
     "rewriteRelativeImportExtensions": true,
 

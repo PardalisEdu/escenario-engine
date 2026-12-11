@@ -7,8 +7,8 @@
 //   "intro_tele": { "tipo": "video", "archivo": "video/intro_tele.mp4" }
 
 import { z } from 'zod';
-import type { Asset, ConfiguracionDeAssets, Manifiesto } from '../../dominio/assets/manifiesto.ts';
-import { MENSAJE_SOLO_SVG, esRutaSeguraDeAsset, extensionDe } from '../../dominio/assets/ruta-de-asset.ts';
+import type { Asset, ConfiguracionDeAssets, Manifiesto } from '#escenario/dominio/assets/manifiesto';
+import { MENSAJE_SOLO_SVG, esRutaSeguraDeAsset, extensionDe } from '#escenario/dominio/assets/ruta-de-asset';
 
 const esquemaDeRuta = z.string().refine(esRutaSeguraDeAsset, {
   error: 'ruta no permitida: debe ser relativa a la carpeta de assets, sin ".." y sin ser una URL',

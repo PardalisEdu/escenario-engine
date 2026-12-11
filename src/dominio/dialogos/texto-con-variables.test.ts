@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { conCambios, crearEstadoDeNivel } from '../estado/estado.ts';
+import { conCambios, crearEstadoDeNivel } from '#escenario/dominio/estado/estado';
 import { completarTexto, variablesDesconocidasEn } from './texto-con-variables.ts';
 
 const ESTADO_INICIAL = crearEstadoDeNivel({

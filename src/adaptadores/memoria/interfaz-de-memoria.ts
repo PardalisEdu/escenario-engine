@@ -1,9 +1,9 @@
 // Interfaz falsa para las pruebas: no muestra nada. Recuerda lo que se le pidió mostrar
 // y deja que la prueba simule los toques del jugador.
 
-import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
-import type { LugarEnPantalla } from '../../puertos/escenario.ts';
-import type { GloboPorMostrar, Interfaz, OpcionPorMostrar } from '../../puertos/interfaz.ts';
+import type { GrosorDeFranjas } from '#escenario/dominio/nivel/contenido';
+import type { LugarEnPantalla } from '#escenario/puertos/escenario';
+import type { GloboPorMostrar, Interfaz, OpcionPorMostrar } from '#escenario/puertos/interfaz';
 
 /** Las opciones que están en pantalla. */
 export interface OpcionesMostradas {

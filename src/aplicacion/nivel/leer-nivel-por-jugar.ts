@@ -1,8 +1,8 @@
 // Lee y valida el nivel que se va a jugar. Al nivel se le nombra por su id en `niveles`
 // (los niveles que registró el host) o, si no está ahí, directamente por la dirección de su `nivel.json`.
 
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { Nivel, ResultadoDeValidacion } from '../../dominio/nivel/nivel.ts';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Nivel, ResultadoDeValidacion } from '#escenario/dominio/nivel/nivel';
 
 /** Un nivel ya leído y validado, listo para ponerse a jugar. */
 export interface NivelPorJugar {

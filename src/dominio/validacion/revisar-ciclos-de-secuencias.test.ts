@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { crearDiagnostico } from './diagnostico.ts';
-import type { Paso } from '../escenas/paso.ts';
+import type { Paso } from '#escenario/dominio/escenas/paso';
 import { revisarCiclosDeSecuencias } from './revisar-ciclos-de-secuencias.ts';
 
 function llamarA(nombre: string): Paso {

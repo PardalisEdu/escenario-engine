@@ -4,11 +4,11 @@
 // Estos tipos son el contenido ya leído y revisado. Su forma sigue de cerca la del archivo
 // `contenido.json`, que se explica en docs/NIVELES.md.
 
-import type { AjustesDeVoz } from '../audio/ajustes-de-voz.ts';
-import type { Condicion } from '../estado/condicion.ts';
-import type { DeclaracionDeEstado } from '../estado/estado.ts';
-import type { Idioma } from '../dialogos/idioma.ts';
-import type { Paso, PasoDeLinea, PasosOSecuencia } from '../escenas/paso.ts';
+import type { AjustesDeVoz } from '#escenario/dominio/audio/ajustes-de-voz';
+import type { Condicion } from '#escenario/dominio/estado/condicion';
+import type { DeclaracionDeEstado } from '#escenario/dominio/estado/estado';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { Paso, PasoDeLinea, PasosOSecuencia } from '#escenario/dominio/escenas/paso';
 
 /** Alguien que puede hablar o aparecer en el escenario. */
 export interface Personaje {

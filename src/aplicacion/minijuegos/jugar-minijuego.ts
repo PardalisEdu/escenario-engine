@@ -11,12 +11,12 @@
 // con `fase: 'fin'`). Así el host, al volver a mostrar lo suyo, ya puede leer el estado nuevo y animar
 // lo que cambió, que llega en `cambios`.
 
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
-import type { CambioDeVariable, VariablesDeEstado } from '../../dominio/estado/estado.ts';
-import type { ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '../../dominio/escenas/minijuego.ts';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
+import type { CambioDeVariable, VariablesDeEstado } from '#escenario/dominio/estado/estado';
+import type { ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '#escenario/dominio/escenas/minijuego';
 import { crearContextoDeMinijuego } from './crear-contexto-de-minijuego.ts';
-import { esperarOCancelar } from '../escenas/esperar-o-cancelar.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
+import { esperarOCancelar } from '#escenario/aplicacion/escenas/esperar-o-cancelar';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
 
 /** El paso `juego` que se va a ejecutar. */
 export interface MinijuegoPorJugar {

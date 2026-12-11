@@ -7,13 +7,13 @@
 // tocar un lugar (o pedir hablar con alguien) hace que no cuente la dirección que ya estaba oprimida,
 // hasta que el jugador la suelte y oprima otra vez.
 
-import { avanzarConElTeclado, avanzarHacia } from '../../dominio/mundo/caminar.ts';
-import type { Avance } from '../../dominio/mundo/caminar.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { buscarCamino } from '../../dominio/mundo/buscar-camino.ts';
-import type { MapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import { ajustarAlPiso } from '../../dominio/mundo/terreno.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import { avanzarConElTeclado, avanzarHacia } from '#escenario/dominio/mundo/caminar';
+import type { Avance } from '#escenario/dominio/mundo/caminar';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { buscarCamino } from '#escenario/dominio/mundo/buscar-camino';
+import type { MapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import { ajustarAlPiso } from '#escenario/dominio/mundo/terreno';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 const SIN_DIRECCION: Punto = { x: 0, y: 0 };
 

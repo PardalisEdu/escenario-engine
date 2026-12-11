@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { crearDiagnostico } from '../../dominio/validacion/diagnostico.ts';
-import type { Diagnostico } from '../../dominio/validacion/diagnostico.ts';
-import type { Mundo } from '../../dominio/mundo/mundo.ts';
+import { crearDiagnostico } from '#escenario/dominio/validacion/diagnostico';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
 import { leerMundo } from './mundo-de-tiled.ts';
 
 /** Un mapa de Tiled de 1000 × 600 píxeles con esas capas. Las pruebas usan 100 píxeles por metro. */

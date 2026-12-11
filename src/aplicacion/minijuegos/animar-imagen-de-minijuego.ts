@@ -8,8 +8,8 @@
 //
 // No toca el DOM: solo escribe `imagen.src`, que un `<img>` entiende y un objeto de prueba también.
 
-import type { AnimacionDeImagen, CuadrosDeAsset, ImagenAnimable } from '../../dominio/escenas/minijuego.ts';
-import type { Reloj } from '../../puertos/reloj.ts';
+import type { AnimacionDeImagen, CuadrosDeAsset, ImagenAnimable } from '#escenario/dominio/escenas/minijuego';
+import type { Reloj } from '#escenario/puertos/reloj';
 
 /** Lo que necesita una imagen animada. */
 export interface PedidoDeAnimacionDeImagen {

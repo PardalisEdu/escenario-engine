@@ -1,9 +1,9 @@
 // Convierte las capas del mapa que dicen dónde pasan las cosas: `npcs` e `interaccion`
 // (inicio del jugador, puntos con nombre, salida y zonas).
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { ESPERA_DE_ZONA_POR_DEFECTO_EN_SEGUNDOS } from '../../dominio/mundo/mundo.ts';
-import type { LugarDePersonaje, SalidaDelMapa, Zona } from '../../dominio/mundo/mundo.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { ESPERA_DE_ZONA_POR_DEFECTO_EN_SEGUNDOS } from '#escenario/dominio/mundo/mundo';
+import type { LugarDePersonaje, SalidaDelMapa, Zona } from '#escenario/dominio/mundo/mundo';
 import {
   anotarError,
   esCapaDeObjetos,

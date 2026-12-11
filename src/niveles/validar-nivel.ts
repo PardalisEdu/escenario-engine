@@ -7,17 +7,17 @@
 //   4. mapa: existe, se puede leer y coincide con el contenido (NPCs, puntos, zonas, salida, inicio del jugador)
 //   5. assets: cada carpeta de assets tiene su manifiesto, y existe cada imagen y voz que se nombra
 
-import { leerContenido, leerDescripcionDeNivel } from '../adaptadores/json/nivel-en-json.ts';
-import { leerMundo } from '../adaptadores/tiled/mundo-de-tiled.ts';
-import { crearDiagnostico } from '../dominio/validacion/diagnostico.ts';
-import type { Diagnostico } from '../dominio/validacion/diagnostico.ts';
-import { ErrorDeEscenario } from '../dominio/validacion/error-de-escenario.ts';
-import type { Nivel, ResultadoDeValidacion } from '../dominio/nivel/nivel.ts';
-import { revisarAssetsDelMundo } from '../dominio/validacion/revisar-assets-del-mundo.ts';
-import { revisarAssets } from '../dominio/validacion/revisar-assets.ts';
-import { revisarCruce } from '../dominio/validacion/revisar-cruce.ts';
-import { revisarEnlaces } from '../dominio/validacion/revisar-enlaces.ts';
-import type { Cargador } from '../puertos/cargador.ts';
+import { leerContenido, leerDescripcionDeNivel } from '#escenario/adaptadores/json/nivel-en-json';
+import { leerMundo } from '#escenario/adaptadores/tiled/mundo-de-tiled';
+import { crearDiagnostico } from '#escenario/dominio/validacion/diagnostico';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Nivel, ResultadoDeValidacion } from '#escenario/dominio/nivel/nivel';
+import { revisarAssetsDelMundo } from '#escenario/dominio/validacion/revisar-assets-del-mundo';
+import { revisarAssets } from '#escenario/dominio/validacion/revisar-assets';
+import { revisarCruce } from '#escenario/dominio/validacion/revisar-cruce';
+import { revisarEnlaces } from '#escenario/dominio/validacion/revisar-enlaces';
+import type { Cargador } from '#escenario/puertos/cargador';
 import { cargarAssetsDeNivel } from './cargar-assets-de-nivel.ts';
 
 interface PedidoDeValidacion {

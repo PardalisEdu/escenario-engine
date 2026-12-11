@@ -9,9 +9,9 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador con sonido.
 
-import type { CanalDeAudio, VolumenesDeAudio } from '../../dominio/audio/volumenes.ts';
-import { VOLUMENES_POR_DEFECTO, volumenDelCanal } from '../../dominio/audio/volumenes.ts';
-import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '../../puertos/audio.ts';
+import type { CanalDeAudio, VolumenesDeAudio } from '#escenario/dominio/audio/volumenes';
+import { VOLUMENES_POR_DEFECTO, volumenDelCanal } from '#escenario/dominio/audio/volumenes';
+import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '#escenario/puertos/audio';
 import { VozSintetizada } from './voz-sintetizada.ts';
 
 /** Qué tan fuerte suena la música de fondo: baja, para que no tape las voces. 1 = volumen completo. */

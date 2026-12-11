@@ -7,7 +7,7 @@
 //
 // Cada cosa lleva una `descripcion` (por ejemplo: `objeto #12 "Doña Tortu"`) para nombrarla en un mensaje de error.
 
-import type { Condicion } from '../estado/condicion.ts';
+import type { Condicion } from '#escenario/dominio/estado/condicion';
 import type { Forma, Punto, Rectangulo } from './geometria.ts';
 
 /** Hacia dónde mira un personaje. */

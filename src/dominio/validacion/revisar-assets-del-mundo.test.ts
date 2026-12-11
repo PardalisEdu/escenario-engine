@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import type { AssetsDeNivel } from '../assets/assets-de-nivel.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
 import { crearDiagnostico } from './diagnostico.ts';
-import type { Mundo } from '../mundo/mundo.ts';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
 import { revisarAssetsDelMundo } from './revisar-assets-del-mundo.ts';
 
 const ASSETS: AssetsDeNivel = {

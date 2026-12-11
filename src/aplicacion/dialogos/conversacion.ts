@@ -9,13 +9,13 @@
 // - Cada diálogo avisa cuándo empieza y cuándo termina (`alEmpezarDialogo`, `alTerminarDialogo`), con quién
 //   lo empezó. Una cinemática no: ella avisa por su cuenta.
 
-import { cumpleCondicion } from '../../dominio/estado/condicion.ts';
-import { PREFIJO_DE_CHARLAS } from '../../dominio/nivel/contenido.ts';
-import type { Contenido, Interlocutor, Rama } from '../../dominio/nivel/contenido.ts';
-import type { PasosOSecuencia } from '../../dominio/escenas/paso.ts';
-import type { AccionesDePaso } from '../escenas/acciones-de-paso.ts';
-import { ejecutarPasos, ejecutarPasosOSecuencia } from '../escenas/ejecutar-pasos.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { cumpleCondicion } from '#escenario/dominio/estado/condicion';
+import { PREFIJO_DE_CHARLAS } from '#escenario/dominio/nivel/contenido';
+import type { Contenido, Interlocutor, Rama } from '#escenario/dominio/nivel/contenido';
+import type { PasosOSecuencia } from '#escenario/dominio/escenas/paso';
+import type { AccionesDePaso } from '#escenario/aplicacion/escenas/acciones-de-paso';
+import { ejecutarPasos, ejecutarPasosOSecuencia } from '#escenario/aplicacion/escenas/ejecutar-pasos';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 /** Con quién se puede hablar: un NPC o un objeto interactivo del decorado. */
 export type TipoDeInterlocutor = 'npcs' | 'interactivos';

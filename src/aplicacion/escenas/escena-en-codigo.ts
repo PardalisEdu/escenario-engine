@@ -7,13 +7,13 @@
 // que exista lo que nombra (personajes, puntos, planos, animaciones). Si algo no existe, lanza un error
 // que dice qué llamada fue: la cinemática termina ahí y el juego sigue.
 
-import type { AssetsDeNivel } from '../../dominio/assets/assets-de-nivel.ts';
-import { cumpleCondicion, leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
-import { valorDe } from '../../dominio/estado/estado.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { CAMARA_AL_JUGADOR, EFECTOS_DISPONIBLES } from '../../dominio/escenas/paso.ts';
-import type { Paso } from '../../dominio/escenas/paso.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
+import { cumpleCondicion, leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
+import { valorDe } from '#escenario/dominio/estado/estado';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { CAMARA_AL_JUGADOR, EFECTOS_DISPONIBLES } from '#escenario/dominio/escenas/paso';
+import type { Paso } from '#escenario/dominio/escenas/paso';
 import type {
   EscenaDeCinematica,
   EstadoParaCinematica,
@@ -21,10 +21,10 @@ import type {
   OpcionesDeDuracion,
   OpcionesDeLinea,
   VideoPorIdioma,
-} from '../../dominio/escenas/cinematica-en-codigo.ts';
+} from '#escenario/dominio/escenas/cinematica-en-codigo';
 import type { EjecucionDePasos } from './ejecutar-pasos.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
-import { armarLineaDesdeCodigo } from '../dialogos/linea-desde-codigo.ts';
+import { armarLineaDesdeCodigo } from '#escenario/aplicacion/dialogos/linea-desde-codigo';
 
 /** Lo que una cinemática en código puede nombrar del mapa y de los assets. */
 export interface LugaresParaCodigo {

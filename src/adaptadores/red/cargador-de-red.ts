@@ -4,9 +4,9 @@
 // No tiene pruebas automáticas porque necesita un navegador (`location`); la regla de qué direcciones
 // se permiten sí las tiene, en src/dominio/direccion-permitida.test.ts.
 
-import { esDireccionPermitida } from '../../dominio/assets/direccion-permitida.ts';
-import { describirError, ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { Cargador } from '../../puertos/cargador.ts';
+import { esDireccionPermitida } from '#escenario/dominio/assets/direccion-permitida';
+import { describirError, ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Cargador } from '#escenario/puertos/cargador';
 
 export class CargadorDeRed implements Cargador {
   private readonly origenesPermitidos: readonly string[];

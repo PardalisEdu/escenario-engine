@@ -8,15 +8,15 @@
 //
 // Con «movimiento reducido» activo en el sistema, los viajes se vuelven cortes (docs/DISENO-3.0.md sección 7.5).
 
-import type { AjustesDeCamara, Contenido } from '../../dominio/nivel/contenido.ts';
-import { mezclarEncuadres, perseguirEncuadre, suavizarAvance } from '../../dominio/escenas/plano-de-camara.ts';
-import type { Encuadre } from '../../dominio/escenas/plano-de-camara.ts';
-import { centroDeRectangulo } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import { CAMARA_AL_JUGADOR } from '../../dominio/escenas/paso.ts';
-import type { Escenario } from '../../puertos/escenario.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import type { AjustesDeCamara, Contenido } from '#escenario/dominio/nivel/contenido';
+import { mezclarEncuadres, perseguirEncuadre, suavizarAvance } from '#escenario/dominio/escenas/plano-de-camara';
+import type { Encuadre } from '#escenario/dominio/escenas/plano-de-camara';
+import { centroDeRectangulo } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import { CAMARA_AL_JUGADOR } from '#escenario/dominio/escenas/paso';
+import type { Escenario } from '#escenario/puertos/escenario';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /** Lo que tarda la cámara en volver sola al jugador cuando una escena la dejó en otro lado. */
 const DURACION_DE_LA_VUELTA_AL_JUGADOR_EN_SEGUNDOS = 0.6;

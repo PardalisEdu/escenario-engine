@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { crearMapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import type { Terreno } from '../../dominio/mundo/terreno.ts';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { crearMapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import type { Terreno } from '#escenario/dominio/mundo/terreno';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
 import { Exploracion } from './exploracion.ts';
-import { Reparto } from '../nivel/reparto.ts';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /** Una calle de 10 × 4 metros con una caja de 1 × 1 en medio. */
 const TERRENO: Terreno = {

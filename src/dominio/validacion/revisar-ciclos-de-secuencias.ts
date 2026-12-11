@@ -2,7 +2,7 @@
 // Un ciclo así nunca terminaría al jugar, por eso es un error de validación.
 
 import type { Diagnostico } from './diagnostico.ts';
-import type { Paso, PasosOSecuencia } from '../escenas/paso.ts';
+import type { Paso, PasosOSecuencia } from '#escenario/dominio/escenas/paso';
 
 type Secuencias = Readonly<Record<string, readonly Paso[]>>;
 

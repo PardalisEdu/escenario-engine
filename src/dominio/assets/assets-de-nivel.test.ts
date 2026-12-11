@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { unirManifiestos } from './assets-de-nivel.ts';
-import { crearDiagnostico } from '../validacion/diagnostico.ts';
+import { crearDiagnostico } from '#escenario/dominio/validacion/diagnostico';
 import type { Asset } from './manifiesto.ts';
 
 const TOMMY_DEL_NIVEL: Asset = { tipo: 'imagen', archivo: 'img/spr_tommy.svg', anchoEnPixeles: 90, altoEnPixeles: 160 };

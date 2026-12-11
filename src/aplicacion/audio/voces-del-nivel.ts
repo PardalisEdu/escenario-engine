@@ -8,8 +8,8 @@
 // Las líneas del propio nivel no pasan por aquí: sus voces sin grabar ya las advierte la validación
 // al cargar el nivel.
 
-import type { AjustesDeVoz } from '../../dominio/audio/ajustes-de-voz.ts';
-import type { Personaje } from '../../dominio/nivel/contenido.ts';
+import type { AjustesDeVoz } from '#escenario/dominio/audio/ajustes-de-voz';
+import type { Personaje } from '#escenario/dominio/nivel/contenido';
 
 /** Lo que las voces necesitan del nivel. */
 export interface PiezasDeLasVoces {

@@ -1,9 +1,9 @@
 // Las opciones que recibe `crearEscenario()` (docs/DISENO-3.0.md sección 4).
 
-import type { Idioma } from './dominio/dialogos/idioma.ts';
-import type { ProgresoDeCarga } from './dominio/nivel/progreso-de-carga.ts';
-import type { CinematicaEnCodigo } from './dominio/escenas/cinematica-en-codigo.ts';
-import type { Minijuego } from './dominio/escenas/minijuego.ts';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { ProgresoDeCarga } from '#escenario/dominio/nivel/progreso-de-carga';
+import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
+import type { Minijuego } from '#escenario/dominio/escenas/minijuego';
 
 /** Opciones de `crearEscenario()`. Solo `nivel` es obligatoria. */
 export interface OpcionesDeEscenario {

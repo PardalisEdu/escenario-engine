@@ -1,7 +1,7 @@
 // Una señal que se coloca sobre un lugar de la pantalla y lo sigue: la flecha de la salida
 // y el aviso de que hay algo a la mano. Las dos son un dibujo que sube y baja; no atrapan toques.
 
-import type { LugarEnPantalla } from '../../puertos/escenario.ts';
+import type { LugarEnPantalla } from '#escenario/puertos/escenario';
 import { crearOculto } from './elementos.ts';
 
 export class SenalEnPantalla {

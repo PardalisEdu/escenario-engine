@@ -8,9 +8,9 @@
 
 import { Group } from 'three';
 import type { Mesh, Object3D, Scene } from 'three';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Mira } from '../../dominio/mundo/mundo.ts';
-import type { ImagenDeEscena, PersonajeDeEscena, Toque } from '../../puertos/escenario.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Mira } from '#escenario/dominio/mundo/mundo';
+import type { ImagenDeEscena, PersonajeDeEscena, Toque } from '#escenario/puertos/escenario';
 import type { AlmacenDeTexturas } from './almacen-de-texturas.ts';
 import type { AnimacionesDeHojas } from './animaciones-de-hojas.ts';
 import { crearHojaParada, crearSombra, liberarPieza } from './piezas-de-papel.ts';

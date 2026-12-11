@@ -1,7 +1,7 @@
 // Los archivos del manifiesto de assets: lee `assets.json` y `assets.config.json`, y redacta el texto de `assets.json`.
 
-import type { ConfiguracionDeAssets, Manifiesto } from '../../dominio/assets/manifiesto.ts';
-import type { Lectura } from '../../dominio/nivel/lectura.ts';
+import type { ConfiguracionDeAssets, Manifiesto } from '#escenario/dominio/assets/manifiesto';
+import type { Lectura } from '#escenario/dominio/nivel/lectura';
 import { convertirAssetAJson, esquemaDeConfiguracionDeAssets, esquemaDeManifiesto } from './esquema-de-manifiesto.ts';
 import { leerJsonConEsquema } from './leer-json.ts';
 

@@ -2,9 +2,9 @@
 // la de cada telón, la de cada objeto del decorado y el dibujo con que empieza un personaje (`anima`).
 // Una imagen que falta es un error.
 
-import type { AssetsDeNivel } from '../assets/assets-de-nivel.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
 import type { Diagnostico } from './diagnostico.ts';
-import type { Mundo } from '../mundo/mundo.ts';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
 import { problemaDeImagen } from './revisar-assets.ts';
 
 export function revisarAssetsDelMundo(mundo: Mundo, assets: AssetsDeNivel, diagnostico: Diagnostico): void {

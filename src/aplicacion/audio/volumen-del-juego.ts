@@ -2,12 +2,12 @@
 // pasa al audio. Los valores vienen del host, muchas veces de JavaScript sin tipos: se revisan aquí y un valor
 // que no sirve se explica con un `ErrorDeEscenario` que nombra la llamada, sin cambiar nada.
 
-import { describirValor } from '../../dominio/validacion/describir-valor.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
-import { esVolumenValido, VOLUMENES_POR_DEFECTO } from '../../dominio/audio/volumenes.ts';
-import type { CanalDeAudio, VolumenesDeAudio, VolumenesPorCanal } from '../../dominio/audio/volumenes.ts';
-import type { Audio } from '../../puertos/audio.ts';
+import { describirValor } from '#escenario/dominio/validacion/describir-valor';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
+import { esVolumenValido, VOLUMENES_POR_DEFECTO } from '#escenario/dominio/audio/volumenes';
+import type { CanalDeAudio, VolumenesDeAudio, VolumenesPorCanal } from '#escenario/dominio/audio/volumenes';
+import type { Audio } from '#escenario/puertos/audio';
 
 /** Los canales en el orden en que se nombran en los mensajes. */
 const CANALES: readonly CanalDeAudio[] = ['musica', 'voces', 'efectos'];

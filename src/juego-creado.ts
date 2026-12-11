@@ -2,25 +2,25 @@
 // Junta el juego en curso (aplicacion/juego-en-curso.ts) con los adaptadores del navegador que hay que
 // pausar, ajustar y, al final, destruir.
 
-import type { AudioDelNavegador } from './adaptadores/audio/audio-del-navegador.ts';
-import type { ControlesDelTeclado } from './adaptadores/dom/controles-del-teclado.ts';
-import type { InterfazDelNavegador } from './adaptadores/dom/interfaz-del-navegador.ts';
-import type { RelojDelNavegador } from './adaptadores/dom/reloj-del-navegador.ts';
-import type { VideoDelNavegador } from './adaptadores/dom/video-del-navegador.ts';
-import type { JuegoEnCurso } from './aplicacion/partida/juego-en-curso.ts';
-import type { VolumenDelJuego } from './aplicacion/audio/volumen-del-juego.ts';
-import type { VozDelHost } from './aplicacion/audio/voz-del-host.ts';
-import type { VozEnOrden } from './aplicacion/audio/voz-en-orden.ts';
-import { cumpleCondicion, leerCondicionDeTexto } from './dominio/estado/condicion.ts';
-import { valorDe } from './dominio/estado/estado.ts';
-import type { LectorDeEstado } from './dominio/estado/estado.ts';
-import type { Partida } from './dominio/estado/partida.ts';
-import type { VolumenesPorCanal } from './dominio/audio/volumenes.ts';
+import type { AudioDelNavegador } from '#escenario/adaptadores/audio/audio-del-navegador';
+import type { ControlesDelTeclado } from '#escenario/adaptadores/dom/controles-del-teclado';
+import type { InterfazDelNavegador } from '#escenario/adaptadores/dom/interfaz-del-navegador';
+import type { RelojDelNavegador } from '#escenario/adaptadores/dom/reloj-del-navegador';
+import type { VideoDelNavegador } from '#escenario/adaptadores/dom/video-del-navegador';
+import type { JuegoEnCurso } from '#escenario/aplicacion/partida/juego-en-curso';
+import type { VolumenDelJuego } from '#escenario/aplicacion/audio/volumen-del-juego';
+import type { VozDelHost } from '#escenario/aplicacion/audio/voz-del-host';
+import type { VozEnOrden } from '#escenario/aplicacion/audio/voz-en-orden';
+import { cumpleCondicion, leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { valorDe } from '#escenario/dominio/estado/estado';
+import type { LectorDeEstado } from '#escenario/dominio/estado/estado';
+import type { Partida } from '#escenario/dominio/estado/partida';
+import type { VolumenesPorCanal } from '#escenario/dominio/audio/volumenes';
 import type { EmisorDeEventos } from './emisor-de-eventos.ts';
 import type { CambiosDeVolumen, EventosDeJuego, Juego, NombreDeEvento, OpcionesDeVoz } from './juego.ts';
 import type { PausaDelJuego } from './pausa-del-juego.ts';
-import type { Escenario } from './puertos/escenario.ts';
-import type { PanelDeDepuracion } from './puertos/panel-de-depuracion.ts';
+import type { Escenario } from '#escenario/puertos/escenario';
+import type { PanelDeDepuracion } from '#escenario/puertos/panel-de-depuracion';
 
 /** Los adaptadores del navegador que el juego usa y que, al final, hay que destruir. */
 export interface AdaptadoresDelJuego {

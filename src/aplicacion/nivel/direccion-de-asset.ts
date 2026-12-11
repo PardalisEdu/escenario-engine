@@ -1,11 +1,11 @@
 // Calcula la dirección completa de un archivo de assets de un nivel: junto a su `nivel.json`,
 // o bajo `raizDeAssets` si el host la dio (docs/DISENO-3.0.md sección 8.3).
 
-import type { AssetsDeNivel } from '../../dominio/assets/assets-de-nivel.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import { rutaDesdeLaRaizDeAssets } from '../../dominio/assets/ruta-de-asset.ts';
-import type { Cargador } from '../../puertos/cargador.ts';
-import type { CuadrosDeAsset } from '../../dominio/escenas/minijuego.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { rutaDesdeLaRaizDeAssets } from '#escenario/dominio/assets/ruta-de-asset';
+import type { Cargador } from '#escenario/puertos/cargador';
+import type { CuadrosDeAsset } from '#escenario/dominio/escenas/minijuego';
 
 /** De dónde salen los assets de un nivel. */
 export interface UbicacionDeAssets {

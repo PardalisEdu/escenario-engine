@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
 import { CamaraDeEscena } from './camara-de-escena.ts';
-import { Reparto } from '../nivel/reparto.ts';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 const IMAGEN: ImagenDeEscena = {
   direcciones: ['spr.svg'],

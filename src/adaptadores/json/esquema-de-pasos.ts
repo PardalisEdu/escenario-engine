@@ -2,7 +2,7 @@
 // La tabla de equivalencias está en src/dominio/paso.ts; la explicación para quien escribe niveles, en docs/NIVELES.md.
 
 import { z } from 'zod';
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
 import type {
   Opcion,
   PalabraDeVocabulario,
@@ -17,7 +17,7 @@ import type {
   PasoDeMinijuego,
   PasoDeSecuencia,
   PasosOSecuencia,
-} from '../../dominio/escenas/paso.ts';
+} from '#escenario/dominio/escenas/paso';
 import { esquemaDeCondicion } from './esquema-de-condicion.ts';
 import { FORMAS_DE_PASOS_DE_ESCENA } from './esquema-de-pasos-de-escena.ts';
 import type { FormaDePaso } from './esquema-de-pasos-de-escena.ts';

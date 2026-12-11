@@ -7,8 +7,8 @@
 //
 // Ejemplo: "Te {falta_o_faltan} {faltan}." → "Te falta el maíz." o "Te faltan las tortillas y el maíz."
 
-import { NOMBRE_DEL_DINERO, numeroDe, objetivosQueFaltan } from '../estado/estado.ts';
-import type { DeclaracionDeEstado, EstadoDeNivel } from '../estado/estado.ts';
+import { NOMBRE_DEL_DINERO, numeroDe, objetivosQueFaltan } from '#escenario/dominio/estado/estado';
+import type { DeclaracionDeEstado, EstadoDeNivel } from '#escenario/dominio/estado/estado';
 import { numeroGramaticalDe } from './numero-gramatical.ts';
 
 /** Las variables que el motor calcula y que se pueden escribir entre llaves en cualquier texto. */

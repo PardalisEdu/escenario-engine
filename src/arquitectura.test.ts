@@ -25,7 +25,7 @@ const PAQUETES_POR_ADAPTADOR: Record<string, readonly string[]> = {
 const ADAPTADORES_DEL_NAVEGADOR = ['adaptadores/dom', 'adaptadores/audio', 'adaptadores/red'];
 
 // Encuentra la ruta de cada importación. Acepta estas formas:
-//   import { a } from './archivo.ts'     import './archivo.ts'     await import('./archivo.ts')
+//   import { a } from '#escenario/dominio/nivel/nivel'     import './archivo.ts'     await import('./archivo.ts')
 const EXPRESION_DE_IMPORTACION = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 
 // Encuentra usos de los objetos globales del navegador, como `window.innerWidth` o `document.body`.
@@ -106,8 +106,9 @@ function revisarArchivo(rutaEnSrc: string, contenido: string): string[] {
   for (const coincidencia of contenido.matchAll(EXPRESION_DE_IMPORTACION)) {
     const importado = coincidencia[1]!; // el grupo 1 siempre existe cuando la expresión coincide
     const esRutaRelativa = importado.startsWith('.');
+    const esAlias = importado.startsWith('#escenario/');
 
-    if (!esRutaRelativa) {
+    if (!esRutaRelativa && !esAlias) {
       const nombreDelPaquete = importado.split('/')[0]!;
       if (!paquetesPermitidos.includes(nombreDelPaquete) && !paquetesPermitidos.includes(importado)) {
         problemas.push(`${rutaEnSrc}: importa el paquete "${importado}", que la capa ${capa} no puede usar`);
@@ -115,7 +116,9 @@ function revisarArchivo(rutaEnSrc: string, contenido: string): string[] {
       continue;
     }
 
-    const rutaImportada = posix.join(posix.dirname(rutaEnSrc), importado);
+    const rutaImportada = esAlias
+      ? posix.normalize(importado.slice('#escenario/'.length))
+      : posix.join(posix.dirname(rutaEnSrc), importado);
     const capaImportada = capaDe(rutaImportada);
     if (!capasPermitidas.includes(capaImportada)) {
       const permitidas = capasPermitidas.join(', ');
@@ -186,6 +189,21 @@ test('un adaptador no puede importar de otro adaptador', () => {
     'adaptadores/dom/globo.ts: importa adaptadores/three/piso.ts, ' +
       'pero la capa adaptadores/dom solo puede importar de dominio, puertos, adaptadores/dom',
   ]);
+});
+
+test('los alias siguen las mismas reglas de dependencia que las rutas relativas', () => {
+  expect(revisarArchivo('aplicacion/nivel/jugar-nivel.ts', "import type { Nivel } from '#escenario/dominio/nivel/nivel';"))
+    .toEqual([]);
+  expect(revisarArchivo('aplicacion/nivel/jugar-nivel.ts', "await import('#escenario/adaptadores/three/escenario-de-three');"))
+    .toEqual([
+      'aplicacion/nivel/jugar-nivel.ts: importa adaptadores/three/escenario-de-three, ' +
+        'pero la capa aplicacion solo puede importar de dominio, puertos, aplicacion',
+    ]);
+  expect(revisarArchivo('adaptadores/dom/globo.ts', "export { Piso } from '#escenario/adaptadores/three/piso';"))
+    .toEqual([
+      'adaptadores/dom/globo.ts: importa adaptadores/three/piso, ' +
+        'pero la capa adaptadores/dom solo puede importar de dominio, puertos, adaptadores/dom',
+    ]);
 });
 
 test('cada librería externa vive en su adaptador', () => {

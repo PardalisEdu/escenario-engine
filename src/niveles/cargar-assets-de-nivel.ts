@@ -1,14 +1,14 @@
 // Trae el manifiesto (`assets.json`) de cada carpeta de assets de un nivel y los une.
 // Los problemas se anotan en el diagnóstico; una carpeta con problemas no impide revisar las demás.
 
-import { leerManifiesto } from '../adaptadores/json/manifiesto-en-json.ts';
-import { unirManifiestos } from '../dominio/assets/assets-de-nivel.ts';
-import type { AssetsDeNivel, ManifiestoDeCarpeta } from '../dominio/assets/assets-de-nivel.ts';
-import type { Diagnostico } from '../dominio/validacion/diagnostico.ts';
-import { ErrorDeEscenario } from '../dominio/validacion/error-de-escenario.ts';
-import { NOMBRE_DEL_MANIFIESTO } from '../dominio/assets/manifiesto.ts';
-import { direccionDeArchivoDeAssets } from '../aplicacion/nivel/direccion-de-asset.ts';
-import type { UbicacionDeAssets } from '../aplicacion/nivel/direccion-de-asset.ts';
+import { leerManifiesto } from '#escenario/adaptadores/json/manifiesto-en-json';
+import { unirManifiestos } from '#escenario/dominio/assets/assets-de-nivel';
+import type { AssetsDeNivel, ManifiestoDeCarpeta } from '#escenario/dominio/assets/assets-de-nivel';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { NOMBRE_DEL_MANIFIESTO } from '#escenario/dominio/assets/manifiesto';
+import { direccionDeArchivoDeAssets } from '#escenario/aplicacion/nivel/direccion-de-asset';
+import type { UbicacionDeAssets } from '#escenario/aplicacion/nivel/direccion-de-asset';
 
 /** Lee y reúne las carpetas de assets en el orden que indica el nivel. */
 export async function cargarAssetsDeNivel(

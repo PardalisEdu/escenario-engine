@@ -2,7 +2,7 @@
 
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative, sep } from 'node:path';
-import { describirError, ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
+import { describirError, ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
 import { esErrorDeInexistente } from './error-de-inexistente.ts';
 
 /**

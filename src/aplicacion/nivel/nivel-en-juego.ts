@@ -1,25 +1,25 @@
 // Lo que se le pide a `jugarNivel` (jugar-nivel.ts), lo que necesita del exterior, cómo avisa de lo que pasa
 // y lo que entrega: el nivel que se está jugando.
 
-import type { EstadoDeNivel, VariablesDeEstado } from '../../dominio/estado/estado.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { PalabraDeVocabulario } from '../../dominio/escenas/paso.ts';
-import type { ProgresoDeCarga } from '../../dominio/nivel/progreso-de-carga.ts';
-import type { Audio } from '../../puertos/audio.ts';
-import type { CinematicaEnCodigo } from '../../dominio/escenas/cinematica-en-codigo.ts';
-import type { Controles } from '../../puertos/controles.ts';
-import type { Escenario } from '../../puertos/escenario.ts';
-import type { Interfaz } from '../../puertos/interfaz.ts';
-import type { Minijuego } from '../../dominio/escenas/minijuego.ts';
-import type { PanelDeDepuracion } from '../../puertos/panel-de-depuracion.ts';
-import type { Reloj } from '../../puertos/reloj.ts';
-import type { Video } from '../../puertos/video.ts';
+import type { EstadoDeNivel, VariablesDeEstado } from '#escenario/dominio/estado/estado';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { PalabraDeVocabulario } from '#escenario/dominio/escenas/paso';
+import type { ProgresoDeCarga } from '#escenario/dominio/nivel/progreso-de-carga';
+import type { Audio } from '#escenario/puertos/audio';
+import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
+import type { Controles } from '#escenario/puertos/controles';
+import type { Escenario } from '#escenario/puertos/escenario';
+import type { Interfaz } from '#escenario/puertos/interfaz';
+import type { Minijuego } from '#escenario/dominio/escenas/minijuego';
+import type { PanelDeDepuracion } from '#escenario/puertos/panel-de-depuracion';
+import type { Reloj } from '#escenario/puertos/reloj';
+import type { Video } from '#escenario/puertos/video';
 import type { UbicacionDeAssets } from './direccion-de-asset.ts';
-import type { DialogoDelNivel } from '../dialogos/conversacion.ts';
-import type { FundidoDePantalla } from '../escenas/fundido-de-pantalla.ts';
-import type { CierreDeMinijuego } from '../minijuegos/jugar-minijuego.ts';
-import type { VocesDelNivel } from '../audio/voces-del-nivel.ts';
+import type { DialogoDelNivel } from '#escenario/aplicacion/dialogos/conversacion';
+import type { FundidoDePantalla } from '#escenario/aplicacion/escenas/fundido-de-pantalla';
+import type { CierreDeMinijuego } from '#escenario/aplicacion/minijuegos/jugar-minijuego';
+import type { VocesDelNivel } from '#escenario/aplicacion/audio/voces-del-nivel';
 
 /** Lo que hace falta para el modo depuración (docs/DISENO-3.0.md sección 9.3). */
 export interface HerramientasDeDepuracion {

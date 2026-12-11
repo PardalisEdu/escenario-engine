@@ -4,7 +4,7 @@
 //
 // No tiene pruebas automáticas porque necesita un navegador; se verifica a mano en la demo.
 
-import type { Reloj } from '../../puertos/reloj.ts';
+import type { Reloj } from '#escenario/puertos/reloj';
 
 /**
  * Lo más que puede durar un cuadro para el juego. Al volver a una pestaña que estuvo oculta,

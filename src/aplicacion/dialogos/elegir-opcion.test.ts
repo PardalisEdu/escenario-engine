@@ -1,17 +1,17 @@
 import { expect, test } from 'bun:test';
-import { crearMapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { InterfazDeMemoria } from '../../adaptadores/memoria/interfaz-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import { crearEstadoDeNivel } from '../../dominio/estado/estado.ts';
-import type { Opcion } from '../../dominio/escenas/paso.ts';
+import { crearMapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { InterfazDeMemoria } from '#escenario/adaptadores/memoria/interfaz-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import { crearEstadoDeNivel } from '#escenario/dominio/estado/estado';
+import type { Opcion } from '#escenario/dominio/escenas/paso';
 import { elegirOpcion } from './elegir-opcion.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
-import { Reparto } from '../nivel/reparto.ts';
-import { VocesDelNivel } from '../audio/voces-del-nivel.ts';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
+import { VocesDelNivel } from '#escenario/aplicacion/audio/voces-del-nivel';
 
 const OPCIONES: Opcion[] = [
   { imagen: 'img_rosa', texto: 'El rosa', audio: 'vo_rosa', alElegir: { tipo: 'pasos', pasos: [] } },

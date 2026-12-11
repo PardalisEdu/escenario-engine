@@ -6,7 +6,7 @@
 //   const espera = reloj.esperar(2, senal);
 //   await reloj.avanzar(2);   // ahora `espera` ya terminó
 
-import type { Reloj } from '../../puertos/reloj.ts';
+import type { Reloj } from '#escenario/puertos/reloj';
 
 /** Margen para que sumar decimales (0.1 + 0.2) no deje una espera sin vencer por un error de redondeo. */
 const TOLERANCIA_EN_SEGUNDOS = 0.000_000_001;

@@ -3,8 +3,8 @@
 // Uso:
 //   const cargador = new CargadorDeMemoria({ 'niveles/casa/nivel.json': { mapa: 'mapa.tmj' } });
 
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { Cargador } from '../../puertos/cargador.ts';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Cargador } from '#escenario/puertos/cargador';
 
 export class CargadorDeMemoria implements Cargador {
   private readonly archivos: Readonly<Record<string, unknown>>;

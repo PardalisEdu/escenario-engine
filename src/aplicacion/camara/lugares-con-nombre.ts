@@ -2,11 +2,11 @@
 // los personajes que están en el escenario, los puntos del mapa y los objetos del decorado con id.
 // Los usa la cámara libre del modo depuración para saber dónde está lo que se mira y qué se tocó.
 
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import { centroDeRectangulo, distanciaEntre } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import { centroDeRectangulo, distanciaEntre } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /** Algo del lugar que tiene nombre, y dónde está ahora. */
 export interface LugarConNombre {

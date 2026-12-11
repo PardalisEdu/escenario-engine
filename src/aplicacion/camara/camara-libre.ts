@@ -10,15 +10,15 @@
 //
 // Solo existe cuando el juego se crea con `depurar: true`.
 
-import { GROSOR_DE_FRANJAS_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Contenido, Plano } from '../../dominio/nivel/contenido.ts';
-import { alejarPlano, girarPlano, redactarPlano } from '../../dominio/escenas/plano-de-camara.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import type { Escenario, Toque } from '../../puertos/escenario.ts';
-import type { OrdenDeDepuracion, PanelDeDepuracion } from '../../puertos/panel-de-depuracion.ts';
+import { GROSOR_DE_FRANJAS_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Contenido, Plano } from '#escenario/dominio/nivel/contenido';
+import { alejarPlano, girarPlano, redactarPlano } from '#escenario/dominio/escenas/plano-de-camara';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import type { Escenario, Toque } from '#escenario/puertos/escenario';
+import type { OrdenDeDepuracion, PanelDeDepuracion } from '#escenario/puertos/panel-de-depuracion';
 import { buscarLugarMasCercano, reunirLugaresConNombre } from './lugares-con-nombre.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /** Un toque en el piso fija la mira en lo que tenga nombre y esté a esta distancia o menos. */
 const RADIO_PARA_FIJAR_LA_MIRA_EN_METROS = 1;

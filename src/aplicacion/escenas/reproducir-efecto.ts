@@ -6,10 +6,10 @@
 //
 // Cada efecto suena con unas notas cortas, o con el sonido que el paso nombre en `sonido` (un obturador).
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { PasoDeEfecto } from '../../dominio/escenas/paso.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { PasoDeEfecto } from '#escenario/dominio/escenas/paso';
 import { animarOpacidad } from './animar-opacidad.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
 
 /** Una nota de la musiquita de un efecto. */
 interface Nota {

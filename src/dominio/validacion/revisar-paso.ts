@@ -6,9 +6,9 @@
 // si el nombre del objetivo en `estado.lista` es singular o plural, y eso lo dice su artículo. Si no se sabe,
 // el texto dice «faltan»; por eso es advertencia y no error.
 
-import { numeroGramaticalDe } from '../dialogos/numero-gramatical.ts';
-import type { Paso, PasoDeCaminata, PasoDeEleccion, PasoDeLinea } from '../escenas/paso.ts';
-import { EFECTOS_DISPONIBLES } from '../escenas/paso.ts';
+import { numeroGramaticalDe } from '#escenario/dominio/dialogos/numero-gramatical';
+import type { Paso, PasoDeCaminata, PasoDeEleccion, PasoDeLinea } from '#escenario/dominio/escenas/paso';
+import { EFECTOS_DISPONIBLES } from '#escenario/dominio/escenas/paso';
 import { revisarPasoDeEscena } from './revisar-paso-de-escena.ts';
 import { revisarCondicion, revisarVariableDePon } from './revisar-variables.ts';
 import type { Revision } from './revision.ts';
@@ -17,7 +17,7 @@ import {
   nombresEntreLlaves,
   VARIABLE_DEL_VERBO_FALTAR,
   variablesDesconocidasEn,
-} from '../dialogos/texto-con-variables.ts';
+} from '#escenario/dominio/dialogos/texto-con-variables';
 
 export function revisarPaso(paso: Paso, ruta: string, revision: Revision): void {
   const errores = revision.diagnostico.errores;

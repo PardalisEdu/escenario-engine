@@ -1,9 +1,9 @@
 // Lo que comparten los archivos que convierten cada capa del mapa: la escala de píxeles a metros,
 // dónde anotar los problemas, y cómo leer las propiedades de un objeto de Tiled.
 
-import type { Diagnostico } from '../../dominio/validacion/diagnostico.ts';
-import type { Forma, Punto, Rectangulo } from '../../dominio/mundo/geometria.ts';
-import type { Mira } from '../../dominio/mundo/mundo.ts';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
+import type { Forma, Punto, Rectangulo } from '#escenario/dominio/mundo/geometria';
+import type { Mira } from '#escenario/dominio/mundo/mundo';
 import type { CapaDeTiled, ObjetoDeTiled } from './mapa-de-tiled.ts';
 
 export interface Conversion {

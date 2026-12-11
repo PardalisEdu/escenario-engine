@@ -1,19 +1,19 @@
 import { expect, spyOn, test } from 'bun:test';
-import { crearMapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { InterfazDeMemoria } from '../../adaptadores/memoria/interfaz-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import { crearEstadoDeNivel, valorDe } from '../../dominio/estado/estado.ts';
-import type { AnimacionDeImagen, ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '../../dominio/escenas/minijuego.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { crearMapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { InterfazDeMemoria } from '#escenario/adaptadores/memoria/interfaz-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import { crearEstadoDeNivel, valorDe } from '#escenario/dominio/estado/estado';
+import type { AnimacionDeImagen, ContextoDeMinijuego, Minijuego, ResultadoDeMinijuego } from '#escenario/dominio/escenas/minijuego';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 import { jugarMinijuego } from './jugar-minijuego.ts';
 import type { CierreDeMinijuego } from './jugar-minijuego.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
-import { Reparto } from '../nivel/reparto.ts';
-import { VocesDelNivel } from '../audio/voces-del-nivel.ts';
-import { VozEnOrden } from '../audio/voz-en-orden.ts';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
+import { VocesDelNivel } from '#escenario/aplicacion/audio/voces-del-nivel';
+import { VozEnOrden } from '#escenario/aplicacion/audio/voz-en-orden';
 
 /** Una escena con adaptadores falsos donde el host registró esos minijuegos. El jugador ya tiene un globo. */
 function crearEscena(minijuegos: Record<string, Minijuego>) {

@@ -7,7 +7,7 @@
 // Estado: falta el campo `momento` de cada nivel (dónde quedó el jugador): al volver a un nivel,
 // el jugador empieza en su inicio.
 
-import { esObjetoPlano } from '../validacion/es-objeto-plano.ts';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
 import type { DeclaracionDeEstado, ValorDeEstado, VariablesDeEstado } from './estado.ts';
 
 /** Versión del formato de partida. Una partida con otra versión se ignora con advertencia. */

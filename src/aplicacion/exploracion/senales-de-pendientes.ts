@@ -5,17 +5,17 @@
 // Solo se ven mientras el jugador explora: en un diálogo o una cinemática se quitan, para no distraer.
 // Tampoco se ven sobre lo que el jugador ya tiene a la mano: ahí ya está el aviso de «puedes hablar».
 
-import { cumpleCondicion } from '../../dominio/estado/condicion.ts';
-import type { Interlocutor } from '../../dominio/nivel/contenido.ts';
-import { estaVisibleElDecorado } from '../../dominio/mundo/decorado-visible.ts';
-import { centroDeRectangulo } from '../../dominio/mundo/geometria.ts';
-import type { Interactuable } from '../../dominio/mundo/interactuable-cercano.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Escenario, LugarEnPantalla } from '../../puertos/escenario.ts';
-import type { Interfaz } from '../../puertos/interfaz.ts';
-import { calcularAlturaDelDecorado } from '../../dominio/mundo/altura-del-decorado.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import { cumpleCondicion } from '#escenario/dominio/estado/condicion';
+import type { Interlocutor } from '#escenario/dominio/nivel/contenido';
+import { estaVisibleElDecorado } from '#escenario/dominio/mundo/decorado-visible';
+import { centroDeRectangulo } from '#escenario/dominio/mundo/geometria';
+import type { Interactuable } from '#escenario/dominio/mundo/interactuable-cercano';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Escenario, LugarEnPantalla } from '#escenario/puertos/escenario';
+import type { Interfaz } from '#escenario/puertos/interfaz';
+import { calcularAlturaDelDecorado } from '#escenario/dominio/mundo/altura-del-decorado';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /**
  * Cuánto más arriba de la cabeza va la estrellita. Poco: si flota muy alto parece señalar lo que está detrás

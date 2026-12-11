@@ -2,19 +2,19 @@
 // a quien lo creó. En el navegador, `crear.ts` entrega estas piezas y convierte cada aviso en un evento
 // de los que el host escucha con `juego.on(...)`.
 
-import type { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { VariablesDeEstado } from '../../dominio/estado/estado.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import type { Partida } from '../../dominio/estado/partida.ts';
-import type { PalabraDeVocabulario } from '../../dominio/escenas/paso.ts';
-import type { ProgresoDeCarga } from '../../dominio/nivel/progreso-de-carga.ts';
-import type { Cargador } from '../../puertos/cargador.ts';
-import type { CinematicaEnCodigo } from '../../dominio/escenas/cinematica-en-codigo.ts';
-import type { Minijuego } from '../../dominio/escenas/minijuego.ts';
-import type { DialogoDelNivel } from '../dialogos/conversacion.ts';
-import type { CierreDeMinijuego } from '../minijuegos/jugar-minijuego.ts';
-import type { FuenteDeNiveles } from '../nivel/leer-nivel-por-jugar.ts';
-import type { HerramientasDeDepuracion, PuertosParaJugar } from '../nivel/nivel-en-juego.ts';
+import type { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { VariablesDeEstado } from '#escenario/dominio/estado/estado';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { Partida } from '#escenario/dominio/estado/partida';
+import type { PalabraDeVocabulario } from '#escenario/dominio/escenas/paso';
+import type { ProgresoDeCarga } from '#escenario/dominio/nivel/progreso-de-carga';
+import type { Cargador } from '#escenario/puertos/cargador';
+import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
+import type { Minijuego } from '#escenario/dominio/escenas/minijuego';
+import type { DialogoDelNivel } from '#escenario/aplicacion/dialogos/conversacion';
+import type { CierreDeMinijuego } from '#escenario/aplicacion/minijuegos/jugar-minijuego';
+import type { FuenteDeNiveles } from '#escenario/aplicacion/nivel/leer-nivel-por-jugar';
+import type { HerramientasDeDepuracion, PuertosParaJugar } from '#escenario/aplicacion/nivel/nivel-en-juego';
 
 /** Un cambio en las variables del nivel que se juega. */
 export interface CambioDeEstadoDelNivel {

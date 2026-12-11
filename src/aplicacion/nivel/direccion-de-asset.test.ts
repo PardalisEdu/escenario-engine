@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { CargadorDeMemoria } from '../../adaptadores/memoria/cargador-de-memoria.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
+import { CargadorDeMemoria } from '#escenario/adaptadores/memoria/cargador-de-memoria';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
 import { buscarCuadrosDeAsset, direccionDeArchivoDeAssets } from './direccion-de-asset.ts';
 
 const CARGADOR = new CargadorDeMemoria({});

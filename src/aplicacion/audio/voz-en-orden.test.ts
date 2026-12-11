@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
 import { VozEnOrden } from './voz-en-orden.ts';
 
 /** Deja correr las promesas pendientes, como si pasara un instante. */

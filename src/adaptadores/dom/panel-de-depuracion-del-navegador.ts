@@ -4,8 +4,8 @@
 //
 // Se verifica a mano en la demo (`?depurar` en la dirección); no tiene pruebas automáticas porque necesita un navegador.
 
-import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
-import type { OrdenDeDepuracion, PanelDeDepuracion } from '../../puertos/panel-de-depuracion.ts';
+import type { GrosorDeFranjas } from '#escenario/dominio/nivel/contenido';
+import type { OrdenDeDepuracion, PanelDeDepuracion } from '#escenario/puertos/panel-de-depuracion';
 import { altoDeLaFranjaEnCss } from './franjas-de-cine.ts';
 
 /** Cómo se ve la guía de cada franja: oscura pero transparente, con borde punteado, para ver lo que tapa. */

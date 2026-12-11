@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../nivel/contenido.ts';
-import type { Contenido } from '../nivel/contenido.ts';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
 import { crearDiagnostico } from './diagnostico.ts';
-import type { Paso } from '../escenas/paso.ts';
+import type { Paso } from '#escenario/dominio/escenas/paso';
 import { revisarPaso } from './revisar-paso.ts';
 import type { Revision } from './revision.ts';
 

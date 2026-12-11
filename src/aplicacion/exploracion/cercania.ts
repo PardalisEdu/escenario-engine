@@ -1,18 +1,18 @@
 // Sabe qué tiene el jugador a la mano (un personaje con quien hablar o un objeto que usar)
 // y se lo señala con un aviso encima. Es lo que usa la tecla de hablar para saber con quién.
 
-import { estaVisibleElDecorado } from '../../dominio/mundo/decorado-visible.ts';
-import { centroDeRectangulo } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { buscarInteractuableCercano } from '../../dominio/mundo/interactuable-cercano.ts';
-import type { Interactuable } from '../../dominio/mundo/interactuable-cercano.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Escenario, LugarEnPantalla } from '../../puertos/escenario.ts';
-import type { Interfaz } from '../../puertos/interfaz.ts';
-import { calcularAlturaDelDecorado } from '../../dominio/mundo/altura-del-decorado.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import { estaVisibleElDecorado } from '#escenario/dominio/mundo/decorado-visible';
+import { centroDeRectangulo } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { buscarInteractuableCercano } from '#escenario/dominio/mundo/interactuable-cercano';
+import type { Interactuable } from '#escenario/dominio/mundo/interactuable-cercano';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Escenario, LugarEnPantalla } from '#escenario/puertos/escenario';
+import type { Interfaz } from '#escenario/puertos/interfaz';
+import { calcularAlturaDelDecorado } from '#escenario/dominio/mundo/altura-del-decorado';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 export interface PiezasDeCercania {
   readonly nivel: Nivel;

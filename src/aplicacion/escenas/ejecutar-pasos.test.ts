@@ -1,13 +1,13 @@
 import { expect, test } from 'bun:test';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { AlVolver, Contenido } from '../../dominio/nivel/contenido.ts';
-import { crearEstadoDeNivel, valorDe } from '../../dominio/estado/estado.ts';
-import type { Paso } from '../../dominio/escenas/paso.ts';
-import type { ResultadoDeMinijuego } from '../../dominio/escenas/minijuego.ts';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { AlVolver, Contenido } from '#escenario/dominio/nivel/contenido';
+import { crearEstadoDeNivel, valorDe } from '#escenario/dominio/estado/estado';
+import type { Paso } from '#escenario/dominio/escenas/paso';
+import type { ResultadoDeMinijuego } from '#escenario/dominio/escenas/minijuego';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { ejecutarPasos } from './ejecutar-pasos.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 const CONTENIDO: Contenido = {
   meta: {

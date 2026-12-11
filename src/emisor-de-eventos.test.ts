@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
-import type { Partida } from './dominio/estado/partida.ts';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Partida } from '#escenario/dominio/estado/partida';
 import { crearAvisosParaElHost, EmisorDeEventos } from './emisor-de-eventos.ts';
 
 test('quien escucha un evento recibe su dato', () => {

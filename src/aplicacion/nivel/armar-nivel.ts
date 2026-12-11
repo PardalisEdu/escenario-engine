@@ -1,29 +1,29 @@
 // Arma un nivel: lo monta en el escenario y crea todas sus piezas (estado, cámara, escenas, control del jugador,
 // señales), ya conectadas entre sí. Ponerlo en marcha es cosa de jugar-nivel.ts.
 
-import { crearEstadoDeNivel } from '../../dominio/estado/estado.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import { crearMapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import type { MapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import { DISTANCIA_DEL_ACOMPANANTE_POR_DEFECTO_EN_METROS } from '../../dominio/mundo/seguir.ts';
-import { crearTerreno } from '../../dominio/mundo/terreno.ts';
-import { completarTexto } from '../../dominio/dialogos/texto-con-variables.ts';
-import type { Escenario } from '../../puertos/escenario.ts';
-import { Acompanante } from '../exploracion/acompanante.ts';
+import { crearEstadoDeNivel } from '#escenario/dominio/estado/estado';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import { crearMapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import type { MapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import { DISTANCIA_DEL_ACOMPANANTE_POR_DEFECTO_EN_METROS } from '#escenario/dominio/mundo/seguir';
+import { crearTerreno } from '#escenario/dominio/mundo/terreno';
+import { completarTexto } from '#escenario/dominio/dialogos/texto-con-variables';
+import type { Escenario } from '#escenario/puertos/escenario';
+import { Acompanante } from '#escenario/aplicacion/exploracion/acompanante';
 import { avisarDeLaCarga } from './avisar-de-la-carga.ts';
-import { CamaraDeEscena } from '../camara/camara-de-escena.ts';
-import { Cercania } from '../exploracion/cercania.ts';
-import { ComentariosDeZona } from '../exploracion/comentarios-de-zona.ts';
-import { decirLinea } from '../dialogos/decir-linea.ts';
+import { CamaraDeEscena } from '#escenario/aplicacion/camara/camara-de-escena';
+import { Cercania } from '#escenario/aplicacion/exploracion/cercania';
+import { ComentariosDeZona } from '#escenario/aplicacion/exploracion/comentarios-de-zona';
+import { decirLinea } from '#escenario/aplicacion/dialogos/decir-linea';
 import { buscarCuadrosDeAsset, buscarDireccionDeAsset } from './direccion-de-asset.ts';
-import { EscenasDelNivel } from '../escenas/escenas-del-nivel.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
-import { Exploracion } from '../exploracion/exploracion.ts';
-import { FlechaDeSalida } from '../exploracion/flecha-de-salida.ts';
-import { FundidoDePantalla } from '../escenas/fundido-de-pantalla.ts';
+import { EscenasDelNivel } from '#escenario/aplicacion/escenas/escenas-del-nivel';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
+import { Exploracion } from '#escenario/aplicacion/exploracion/exploracion';
+import { FlechaDeSalida } from '#escenario/aplicacion/exploracion/flecha-de-salida';
+import { FundidoDePantalla } from '#escenario/aplicacion/escenas/fundido-de-pantalla';
 import type { AvisosDelNivel, PedidoDeJuego, PuertosParaJugar } from './nivel-en-juego.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
 import {
   crearImagenDeEscena,
   prepararEscenografia,
@@ -31,10 +31,10 @@ import {
   prepararPersonajes,
 } from './preparar-escena.ts';
 import { Reparto } from './reparto.ts';
-import { SalidaDelNivel } from '../exploracion/salida-del-nivel.ts';
-import { SenalesDePendientes } from '../exploracion/senales-de-pendientes.ts';
+import { SalidaDelNivel } from '#escenario/aplicacion/exploracion/salida-del-nivel';
+import { SenalesDePendientes } from '#escenario/aplicacion/exploracion/senales-de-pendientes';
 import { VisibilidadDelDecorado } from './visibilidad-del-decorado.ts';
-import { VocesDelNivel } from '../audio/voces-del-nivel.ts';
+import { VocesDelNivel } from '#escenario/aplicacion/audio/voces-del-nivel';
 
 /** Un nivel con todas sus piezas ya creadas y conectadas entre sí, listo para ponerse en marcha. */
 export interface NivelArmado {

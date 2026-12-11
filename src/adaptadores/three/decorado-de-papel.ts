@@ -6,7 +6,7 @@
 // montar otro lugar; aquí solo se lleva la cuenta de cada una por su lugar en la lista.
 
 import type { Group, Mesh, Object3D } from 'three';
-import type { DecoradoDeEscena, ImagenDeEscena, Toque } from '../../puertos/escenario.ts';
+import type { DecoradoDeEscena, ImagenDeEscena, Toque } from '#escenario/puertos/escenario';
 import type { AlmacenDeTexturas } from './almacen-de-texturas.ts';
 import type { AnimacionesDeHojas } from './animaciones-de-hojas.ts';
 import type { DecoradoListo } from './armar-escenografia.ts';

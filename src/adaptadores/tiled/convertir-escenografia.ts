@@ -1,10 +1,10 @@
 // Convierte las capas del mapa que son escenografía: `suelo`, `telones`, `decorado` y `piso`.
 
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import type { Condicion } from '../../dominio/estado/condicion.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { ALTURA_DE_LO_COLGADO_POR_DEFECTO_EN_METROS, CLASES_DE_DECORADO } from '../../dominio/mundo/mundo.ts';
-import type { ClaseDeDecorado, Decorado, Suelo, Telon } from '../../dominio/mundo/mundo.ts';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import type { Condicion } from '#escenario/dominio/estado/condicion';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { ALTURA_DE_LO_COLGADO_POR_DEFECTO_EN_METROS, CLASES_DE_DECORADO } from '#escenario/dominio/mundo/mundo';
+import type { ClaseDeDecorado, Decorado, Suelo, Telon } from '#escenario/dominio/mundo/mundo';
 import {
   aMetros,
   anotarError,

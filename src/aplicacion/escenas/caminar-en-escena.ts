@@ -7,11 +7,11 @@
 // Si el diálogo se interrumpe, el personaje se queda donde iba. Si una cinemática se salta,
 // el personaje queda ya en su punto (`colocarEnEscena`).
 
-import { buscarCamino } from '../../dominio/mundo/buscar-camino.ts';
-import { acercarse } from '../../dominio/mundo/caminar.ts';
-import { VELOCIDAD_DEL_JUGADOR_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
+import { buscarCamino } from '#escenario/dominio/mundo/buscar-camino';
+import { acercarse } from '#escenario/dominio/mundo/caminar';
+import { VELOCIDAD_DEL_JUGADOR_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
 
 /** Quién camina y hasta dónde. */
 export interface CaminataPorHacer {

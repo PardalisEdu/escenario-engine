@@ -14,13 +14,13 @@
 //   llega `voz`, gana `voz`: es lo más concreto que pidió el host. Un id que el nivel no tiene no es un error
 //   (el host puede pasar de un nivel a otro con la misma tabla): se avisa una vez y se usa la voz normal.
 
-import { TONO_MAXIMO, TONO_MINIMO, VELOCIDAD_MAXIMA, VELOCIDAD_MINIMA, VOZ_NORMAL } from '../../dominio/audio/ajustes-de-voz.ts';
-import type { AjustesDeVoz } from '../../dominio/audio/ajustes-de-voz.ts';
-import { describirValor } from '../../dominio/validacion/describir-valor.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import type { FrasePorDecir } from '../../puertos/audio.ts';
+import { TONO_MAXIMO, TONO_MINIMO, VELOCIDAD_MAXIMA, VELOCIDAD_MINIMA, VOZ_NORMAL } from '#escenario/dominio/audio/ajustes-de-voz';
+import type { AjustesDeVoz } from '#escenario/dominio/audio/ajustes-de-voz';
+import { describirValor } from '#escenario/dominio/validacion/describir-valor';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { FrasePorDecir } from '#escenario/puertos/audio';
 import type { VocesDelNivel } from './voces-del-nivel.ts';
 import type { VozEnOrden } from './voz-en-orden.ts';
 

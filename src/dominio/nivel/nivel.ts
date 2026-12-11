@@ -1,9 +1,9 @@
 // Un nivel ya leído y validado: lo que el motor necesita para jugarlo.
 //
-import type { AssetsDeNivel } from '../assets/assets-de-nivel.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
 import type { Contenido } from './contenido.ts';
 import type { DescripcionDeNivel } from './descripcion-de-nivel.ts';
-import type { Mundo } from '../mundo/mundo.ts';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
 
 export interface Nivel {
   readonly descripcion: DescripcionDeNivel;

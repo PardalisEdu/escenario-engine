@@ -10,11 +10,11 @@
 //     se avisa en ese mismo momento: así, cuando un diálogo calla un comentario, el host recibe el fin
 //     del comentario antes que el inicio del diálogo, y nunca se le enciman.
 
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import { puntoDentroDeForma } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Zona } from '../../dominio/mundo/mundo.ts';
-import type { PasoDeLinea } from '../../dominio/escenas/paso.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import { puntoDentroDeForma } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Zona } from '#escenario/dominio/mundo/mundo';
+import type { PasoDeLinea } from '#escenario/dominio/escenas/paso';
 
 /** Lo que los comentarios necesitan para funcionar. */
 export interface PiezasDeComentarios {

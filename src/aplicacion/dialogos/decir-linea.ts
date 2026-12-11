@@ -9,7 +9,7 @@
 //
 // Diferencia con la versión 2.0: el texto aparece completo de una vez, no letra por letra.
 
-import type { PasoDeLinea } from '../../dominio/escenas/paso.ts';
+import type { PasoDeLinea } from '#escenario/dominio/escenas/paso';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 import { ponerPosesDeLinea } from './poses-de-linea.ts';
 

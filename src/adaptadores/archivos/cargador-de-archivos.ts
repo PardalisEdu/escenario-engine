@@ -2,8 +2,8 @@
 
 import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
-import { describirError, ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { Cargador } from '../../puertos/cargador.ts';
+import { describirError, ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Cargador } from '#escenario/puertos/cargador';
 import { esErrorDeInexistente } from './error-de-inexistente.ts';
 
 export class CargadorDeArchivos implements Cargador {

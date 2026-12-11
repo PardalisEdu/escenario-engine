@@ -18,7 +18,7 @@ import type {
   PasoDeSalida,
   PasoDeSonido,
   PasoDeVideo,
-} from '../../dominio/escenas/paso.ts';
+} from '#escenario/dominio/escenas/paso';
 
 /** Un paso se reconoce por una clave que solo él lleva; con ella se elige el esquema que lo lee. */
 export interface FormaDePaso {

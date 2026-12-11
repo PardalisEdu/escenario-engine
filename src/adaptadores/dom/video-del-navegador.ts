@@ -3,7 +3,7 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador.
 
-import type { ResultadoDeVideo, Video } from '../../puertos/video.ts';
+import type { ResultadoDeVideo, Video } from '#escenario/puertos/video';
 
 export class VideoDelNavegador implements Video {
   private readonly elementoDelJuego: HTMLElement;

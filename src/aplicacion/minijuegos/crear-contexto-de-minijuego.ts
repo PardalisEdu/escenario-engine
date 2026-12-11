@@ -4,14 +4,14 @@
 //
 // El minijuego es código del host: todo lo que pide se revisa, y nada de lo que pide puede fallar con un error.
 
-import { senalDeAccion } from '../escenas/senal-de-accion.ts';
-import type { AjustesDeVoz } from '../../dominio/audio/ajustes-de-voz.ts';
-import { cumpleCondicion, leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { valorDe } from '../../dominio/estado/estado.ts';
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import { VOLUMEN_MAXIMO, VOLUMEN_MINIMO } from '../../dominio/audio/volumenes.ts';
-import type { OpcionesDeSonido } from '../../puertos/audio.ts';
+import { senalDeAccion } from '#escenario/aplicacion/escenas/senal-de-accion';
+import type { AjustesDeVoz } from '#escenario/dominio/audio/ajustes-de-voz';
+import { cumpleCondicion, leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { valorDe } from '#escenario/dominio/estado/estado';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import { VOLUMEN_MAXIMO, VOLUMEN_MINIMO } from '#escenario/dominio/audio/volumenes';
+import type { OpcionesDeSonido } from '#escenario/puertos/audio';
 import type {
   AnimacionDeImagen,
   AssetsParaMinijuego,
@@ -19,9 +19,9 @@ import type {
   ContextoDeMinijuego,
   CuadrosDeAsset,
   ImagenAnimable,
-} from '../../dominio/escenas/minijuego.ts';
+} from '#escenario/dominio/escenas/minijuego';
 import { animarImagenDeMinijuego } from './animar-imagen-de-minijuego.ts';
-import type { PiezasDeEscena } from '../dialogos/piezas-de-escena.ts';
+import type { PiezasDeEscena } from '#escenario/aplicacion/dialogos/piezas-de-escena';
 
 /**
  * Lo más lento y lo más rápido que un minijuego puede tocar un sonido: dos octavas abajo y dos arriba.

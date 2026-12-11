@@ -10,20 +10,20 @@
 //
 // Si hay algún error no se entrega manifiesto: uno a medias sería peor que ninguno.
 
-import { armarManifiesto } from '../dominio/assets/armar-manifiesto.ts';
-import type { ArchivoDeAsset } from '../dominio/assets/armar-manifiesto.ts';
-import { crearDiagnostico } from '../dominio/validacion/diagnostico.ts';
-import type { Diagnostico } from '../dominio/validacion/diagnostico.ts';
-import { ErrorDeEscenario } from '../dominio/validacion/error-de-escenario.ts';
-import type { Lectura } from '../dominio/nivel/lectura.ts';
+import { armarManifiesto } from '#escenario/dominio/assets/armar-manifiesto';
+import type { ArchivoDeAsset } from '#escenario/dominio/assets/armar-manifiesto';
+import { crearDiagnostico } from '#escenario/dominio/validacion/diagnostico';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { Lectura } from '#escenario/dominio/nivel/lectura';
 import {
   CONFIGURACION_DE_ASSETS_VACIA,
   NOMBRE_DE_LA_CONFIGURACION_DE_ASSETS,
   NOMBRE_DEL_MANIFIESTO,
-} from '../dominio/assets/manifiesto.ts';
-import type { ConfiguracionDeAssets, Manifiesto } from '../dominio/assets/manifiesto.ts';
-import { leerSvg } from '../adaptadores/svg/leer-svg.ts';
-import { MENSAJE_SOLO_SVG, esImagenDePixeles, tipoDeArchivoDeAsset } from '../dominio/assets/ruta-de-asset.ts';
+} from '#escenario/dominio/assets/manifiesto';
+import type { ConfiguracionDeAssets, Manifiesto } from '#escenario/dominio/assets/manifiesto';
+import { leerSvg } from '#escenario/adaptadores/svg/leer-svg';
+import { MENSAJE_SOLO_SVG, esImagenDePixeles, tipoDeArchivoDeAsset } from '#escenario/dominio/assets/ruta-de-asset';
 
 /**
  * Lo que `generarManifiesto` necesita de afuera: cómo recorrer la carpeta y cómo leer la configuración.

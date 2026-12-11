@@ -12,8 +12,8 @@ import {
   SpriteMaterial,
   Vector3,
 } from 'three';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { GuiaDeDepuracion } from '../../dominio/mundo/guias-de-depuracion.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { GuiaDeDepuracion } from '#escenario/dominio/mundo/guias-de-depuracion';
 import type { CreadorDeLienzos } from './texturas.ts';
 
 /** Las guías se dibujan un poco arriba del piso y por encima de todo, para que nada las tape. */

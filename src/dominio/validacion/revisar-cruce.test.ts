@@ -1,10 +1,10 @@
 import { expect, test } from 'bun:test';
-import { leerCondicionDeTexto } from '../estado/condicion.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../nivel/contenido.ts';
-import type { Contenido } from '../nivel/contenido.ts';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
 import { crearDiagnostico } from './diagnostico.ts';
 import type { Diagnostico } from './diagnostico.ts';
-import type { Mundo } from '../mundo/mundo.ts';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
 import { revisarCruce } from './revisar-cruce.ts';
 
 /** Un contenido y un mundo pequeños que coinciden. Cada prueba cambia solo lo que quiere comprobar. */

@@ -2,8 +2,8 @@
 // Un minijuego es una función que escribe el host: recibe un elemento del DOM a pantalla completa,
 // dibuja lo que quiera dentro y devuelve una promesa con el resultado.
 
-import type { CambiosDeEstado, LectorDeEstado } from '../estado/estado.ts';
-import type { Idioma } from '../dialogos/idioma.ts';
+import type { CambiosDeEstado, LectorDeEstado } from '#escenario/dominio/estado/estado';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
 
 /** Cómo tocar un sonido desde un minijuego. */
 export interface OpcionesDeSonidoParaMinijuego {

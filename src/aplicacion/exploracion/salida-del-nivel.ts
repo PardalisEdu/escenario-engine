@@ -5,12 +5,12 @@
 //   - si se cumple lo que la salida requiere, el nivel avisa del destino;
 //   - si no, se ejecutan los pasos de `siBloqueada` (por ejemplo, alguien dice qué falta).
 
-import { cumpleCondicion } from '../../dominio/estado/condicion.ts';
-import { puntoDentroDeForma } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Conversacion } from '../dialogos/conversacion.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { cumpleCondicion } from '#escenario/dominio/estado/condicion';
+import { puntoDentroDeForma } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Conversacion } from '#escenario/aplicacion/dialogos/conversacion';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 export interface PiezasDeLaSalida {
   readonly nivel: Nivel;

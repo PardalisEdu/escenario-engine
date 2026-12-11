@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import type { Zona } from '../../dominio/mundo/mundo.ts';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import type { Zona } from '#escenario/dominio/mundo/mundo';
 import { ComentariosDeZona } from './comentarios-de-zona.ts';
 
 const CONTENIDO: Contenido = {

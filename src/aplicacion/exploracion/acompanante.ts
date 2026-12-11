@@ -8,14 +8,14 @@
 // - Durante un diálogo o una cinemática no sigue a nadie: ahí lo mueven los pasos `camina`, `mira` y `anima`.
 //   Al terminar la escena vuelve a seguir desde donde quedó.
 
-import { buscarCamino } from '../../dominio/mundo/buscar-camino.ts';
-import { acercarse } from '../../dominio/mundo/caminar.ts';
-import { distanciaEntre } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { MapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import { debeEmpezarASeguir, lugarParaSeguir } from '../../dominio/mundo/seguir.ts';
-import type { Lado } from '../../dominio/mundo/seguir.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import { buscarCamino } from '#escenario/dominio/mundo/buscar-camino';
+import { acercarse } from '#escenario/dominio/mundo/caminar';
+import { distanciaEntre } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { MapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import { debeEmpezarASeguir, lugarParaSeguir } from '#escenario/dominio/mundo/seguir';
+import type { Lado } from '#escenario/dominio/mundo/seguir';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /** Si su lugar se movió más que esto desde donde terminaba la ruta, la ruta ya no sirve y se busca otra. */
 const DISTANCIA_PARA_BUSCAR_OTRA_RUTA_EN_METROS = 0.5;

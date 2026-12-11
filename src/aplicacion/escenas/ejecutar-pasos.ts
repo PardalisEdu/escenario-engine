@@ -15,11 +15,11 @@
 //   - los que tardan y dejan algo cambiado (camina, camara, fundido, anima) dejan su resultado final;
 //   - los que ocurren de una vez (mira, aparece, desaparece, musica, sale, acompana) ocurren igual.
 
-import { cumpleCondicion } from '../../dominio/estado/condicion.ts';
-import type { AlVolver, Contenido } from '../../dominio/nivel/contenido.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
-import type { Paso, PasoDeEleccion, PasoDeJuntos, PasoDeMinijuego, PasosOSecuencia } from '../../dominio/escenas/paso.ts';
-import { completarTexto } from '../../dominio/dialogos/texto-con-variables.ts';
+import { cumpleCondicion } from '#escenario/dominio/estado/condicion';
+import type { AlVolver, Contenido } from '#escenario/dominio/nivel/contenido';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
+import type { Paso, PasoDeEleccion, PasoDeJuntos, PasoDeMinijuego, PasosOSecuencia } from '#escenario/dominio/escenas/paso';
+import { completarTexto } from '#escenario/dominio/dialogos/texto-con-variables';
 import type { AccionesDePaso } from './acciones-de-paso.ts';
 import { esperarOCancelar } from './esperar-o-cancelar.ts';
 

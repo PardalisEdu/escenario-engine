@@ -6,13 +6,13 @@
 //   const resultado = await validarNivel('niveles/barrio/nivel.json', { minijuegos: ['Tortilleria'] });
 //   if (resultado.errores.length > 0) { ... }
 
-import { CargadorDeArchivos } from './adaptadores/archivos/cargador-de-archivos.ts';
+import { CargadorDeArchivos } from '#escenario/adaptadores/archivos/cargador-de-archivos';
 // Se importa con otro nombre porque la función pública de este archivo también se llama `validarNivel`.
-import { validarNivel as validarNivelConCargador } from './niveles/validar-nivel.ts';
-import type { ResultadoDeValidacion } from './dominio/nivel/nivel.ts';
+import { validarNivel as validarNivelConCargador } from '#escenario/niveles/validar-nivel';
+import type { ResultadoDeValidacion } from '#escenario/dominio/nivel/nivel';
 
-export { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
-export type { Nivel, ResultadoDeValidacion } from './dominio/nivel/nivel.ts';
+export { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+export type { Nivel, ResultadoDeValidacion } from '#escenario/dominio/nivel/nivel';
 
 export interface OpcionesDeValidacion {
   /**

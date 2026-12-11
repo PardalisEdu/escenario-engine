@@ -2,7 +2,7 @@
 // Aquí solo se crean, con sus texturas ya cargadas; ponerlas en la escena es cosa de escenario-de-three.ts.
 
 import type { Mesh, Object3D, Texture } from 'three';
-import type { DecoradoDeEscena, Escenografia } from '../../puertos/escenario.ts';
+import type { DecoradoDeEscena, Escenografia } from '#escenario/puertos/escenario';
 import type { AlmacenDeTexturas } from './almacen-de-texturas.ts';
 import {
   crearHojaAcostada,

@@ -1,20 +1,20 @@
 import { expect, test } from 'bun:test';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { CargadorDeMemoria } from '../../adaptadores/memoria/cargador-de-memoria.ts';
-import { ControlesDeMemoria } from '../../adaptadores/memoria/controles-de-memoria.ts';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { InterfazDeMemoria } from '../../adaptadores/memoria/interfaz-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
-import { VideoDeMemoria } from '../../adaptadores/memoria/video-de-memoria.ts';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '../../dominio/nivel/contenido.ts';
-import type { Cinematica } from '../../dominio/nivel/contenido.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
-import type { VariablesDeEstado } from '../../dominio/estado/estado.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Paso } from '../../dominio/escenas/paso.ts';
-import type { CinematicaEnCodigo } from '../../dominio/escenas/cinematica-en-codigo.ts';
-import { jugarNivel } from '../nivel/jugar-nivel.ts';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { CargadorDeMemoria } from '#escenario/adaptadores/memoria/cargador-de-memoria';
+import { ControlesDeMemoria } from '#escenario/adaptadores/memoria/controles-de-memoria';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { InterfazDeMemoria } from '#escenario/adaptadores/memoria/interfaz-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
+import { VideoDeMemoria } from '#escenario/adaptadores/memoria/video-de-memoria';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { AJUSTES_DEL_MUNDO_POR_DEFECTO } from '#escenario/dominio/nivel/contenido';
+import type { Cinematica } from '#escenario/dominio/nivel/contenido';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { VariablesDeEstado } from '#escenario/dominio/estado/estado';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Paso } from '#escenario/dominio/escenas/paso';
+import type { CinematicaEnCodigo } from '#escenario/dominio/escenas/cinematica-en-codigo';
+import { jugarNivel } from '#escenario/aplicacion/nivel/jugar-nivel';
 
 /**
  * Una sala de 10 × 4 metros. Tommy (el jugador) empieza en (2, 3) y camina a 2 metros por segundo.

@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import type { Plano } from '../nivel/contenido.ts';
+import type { Plano } from '#escenario/dominio/nivel/contenido';
 import {
   alejarPlano,
   girarPlano,

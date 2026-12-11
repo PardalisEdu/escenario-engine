@@ -1,10 +1,10 @@
 // Los informes de texto que la línea de comandos muestra: después de validar un nivel y después de generar
 // un manifiesto de assets. Cada uno devuelve las líneas de texto; quien llama decide dónde imprimirlas.
 
-import { NOMBRE_DEL_MANIFIESTO } from '../dominio/assets/manifiesto.ts';
-import type { Manifiesto } from '../dominio/assets/manifiesto.ts';
+import { NOMBRE_DEL_MANIFIESTO } from '#escenario/dominio/assets/manifiesto';
+import type { Manifiesto } from '#escenario/dominio/assets/manifiesto';
 import type { ResultadoDeGenerar } from './generar-manifiesto.ts';
-import type { ResultadoDeValidacion } from '../dominio/nivel/nivel.ts';
+import type { ResultadoDeValidacion } from '#escenario/dominio/nivel/nivel';
 
 /**
  * Escribe una cantidad con su sustantivo en singular o plural, como se dice en español.

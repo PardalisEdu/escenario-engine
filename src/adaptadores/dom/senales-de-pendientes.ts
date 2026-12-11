@@ -4,7 +4,7 @@
 // Se colocan en cada cuadro. Para no rehacer la página tantas veces, se reusan las señales que ya existen
 // y solo se crean o se esconden las que sobran o faltan.
 
-import type { LugarEnPantalla } from '../../puertos/escenario.ts';
+import type { LugarEnPantalla } from '#escenario/puertos/escenario';
 import { crearDibujo, crearOculto } from './elementos.ts';
 import { SenalEnPantalla } from './senal-en-pantalla.ts';
 

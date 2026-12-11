@@ -4,7 +4,7 @@
 // Las rutas usan los nombres del archivo de contenido (por ejemplo "npcs.tortu.dialogo[1].dice[2]"),
 // para que los mensajes de error apunten a lo que escribió quien hizo el nivel.
 
-import type { Contenido, Interlocutor } from '../nivel/contenido.ts';
+import type { Contenido, Interlocutor } from '#escenario/dominio/nivel/contenido';
 import type { Paso, PasosOSecuencia } from './paso.ts';
 
 /** Lo que quiere saber quien recorre los pasos. */

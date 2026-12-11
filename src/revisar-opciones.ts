@@ -5,10 +5,10 @@
 // en vez de aparecer más tarde como un error difícil de rastrear. Todos los problemas se dicen juntos.
 // `revisarLoRecibido` es la puerta: revisa el elemento y las opciones, y es lo que llama `crearEscenario()`.
 
-import { revisarDondeMontar } from './adaptadores/dom/revisar-elemento.ts';
-import { describirValor } from './dominio/validacion/describir-valor.ts';
-import { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
-import { esObjetoPlano } from './dominio/validacion/es-objeto-plano.ts';
+import { revisarDondeMontar } from '#escenario/adaptadores/dom/revisar-elemento';
+import { describirValor } from '#escenario/dominio/validacion/describir-valor';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
 import type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
 
 /**

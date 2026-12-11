@@ -1,8 +1,8 @@
 // Hace que un paso `elige` se vea y se oiga: muestra la pregunta con sus opciones como tarjetas,
 // las lee en voz alta una por una mientras las resalta (nada requiere leer) y espera la elección.
 
-import type { Opcion } from '../../dominio/escenas/paso.ts';
-import type { OpcionPorMostrar } from '../../puertos/interfaz.ts';
+import type { Opcion } from '#escenario/dominio/escenas/paso';
+import type { OpcionPorMostrar } from '#escenario/puertos/interfaz';
 import type { PiezasDeEscena } from './piezas-de-escena.ts';
 
 /** Lo que se le va a preguntar al jugador. */

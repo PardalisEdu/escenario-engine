@@ -3,14 +3,14 @@
 //
 // Lo que recibe y lo que entrega está en nivel-en-juego.ts.
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { crearGuiasDelMundo } from '../../dominio/mundo/guias-de-depuracion.ts';
-import type { Audio } from '../../puertos/audio.ts';
-import type { Escenario } from '../../puertos/escenario.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { crearGuiasDelMundo } from '#escenario/dominio/mundo/guias-de-depuracion';
+import type { Audio } from '#escenario/puertos/audio';
+import type { Escenario } from '#escenario/puertos/escenario';
 import { armarNivel } from './armar-nivel.ts';
 import type { NivelArmado } from './armar-nivel.ts';
-import { atenderToque } from '../exploracion/atender-toque.ts';
-import type { CamaraLibre } from '../camara/camara-libre.ts';
+import { atenderToque } from '#escenario/aplicacion/exploracion/atender-toque';
+import type { CamaraLibre } from '#escenario/aplicacion/camara/camara-libre';
 import { buscarDireccionDeAsset } from './direccion-de-asset.ts';
 import type { AvisosDelNivel, NivelEnJuego, PedidoDeJuego, PuertosParaJugar } from './nivel-en-juego.ts';
 
@@ -74,7 +74,7 @@ async function prepararDepuracion(
   const nivel = pedido.nivel;
   await escenario.mostrarGuias(crearGuiasDelMundo(nivel.mundo));
   // La cámara libre se importa hasta que hace falta: así el modo depuración no pesa en producción.
-  const modulo = await import('../camara/camara-libre.ts');
+  const modulo = await import('#escenario/aplicacion/camara/camara-libre');
   return new modulo.CamaraLibre({
     contenido: nivel.contenido,
     puntos: nivel.mundo.puntos,

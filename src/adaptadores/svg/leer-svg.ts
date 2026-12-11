@@ -2,7 +2,7 @@
 
 import { DOMParser, ParseError, onErrorStopParsing } from '@xmldom/xmldom';
 import type { Element } from '@xmldom/xmldom';
-import type { Medidas } from '../../dominio/assets/manifiesto.ts';
+import type { Medidas } from '#escenario/dominio/assets/manifiesto';
 
 const ESPACIO_XLINK = 'http://www.w3.org/1999/xlink';
 // En viewBox se admiten listas como "0 0 90 160" y "0,0,90,160".

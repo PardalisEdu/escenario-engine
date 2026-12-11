@@ -2,8 +2,8 @@
 // duración y seguimiento), cómo se encuadra a mano con la cámara libre del modo depuración
 // (docs/DISENO-3.0.md sección 9.3) y cómo se escribe un plano como renglón de `mundo.planos`.
 
-import type { AjustesDeCamara, Plano } from '../nivel/contenido.ts';
-import type { Punto } from '../mundo/geometria.ts';
+import type { AjustesDeCamara, Plano } from '#escenario/dominio/nivel/contenido';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
 
 /** A qué punto del piso mira la cámara y desde dónde lo mira. */
 export interface Encuadre {

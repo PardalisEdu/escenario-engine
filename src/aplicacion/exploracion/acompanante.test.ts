@@ -1,11 +1,11 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { distanciaEntre } from '../../dominio/mundo/geometria.ts';
-import { crearMapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import type { Terreno } from '../../dominio/mundo/terreno.ts';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { distanciaEntre } from '#escenario/dominio/mundo/geometria';
+import { crearMapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import type { Terreno } from '#escenario/dominio/mundo/terreno';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
 import { Acompanante } from './acompanante.ts';
-import { Reparto } from '../nivel/reparto.ts';
+import { Reparto } from '#escenario/aplicacion/nivel/reparto';
 
 /** Una calle de 10 × 4 metros con un puesto en medio, que deja pasar solo por el frente (y > 3). */
 const TERRENO: Terreno = {

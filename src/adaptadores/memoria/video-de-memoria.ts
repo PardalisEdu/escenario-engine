@@ -1,7 +1,7 @@
 // Video falso para las pruebas: no reproduce nada. Anota qué video se pidió, y la prueba decide
 // cuándo «termina» con `terminarVideo()`.
 
-import type { ResultadoDeVideo, Video } from '../../puertos/video.ts';
+import type { ResultadoDeVideo, Video } from '#escenario/puertos/video';
 
 export class VideoDeMemoria implements Video {
   /** Las direcciones de los videos que se han pedido, en orden. */

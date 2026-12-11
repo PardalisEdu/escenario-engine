@@ -8,8 +8,8 @@
 //
 // Si el id es de un personaje, se anima al personaje; solo si ningún personaje se llama así, al objeto.
 
-import type { PasoDeAnimacion } from '../../dominio/escenas/paso.ts';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
+import type { PasoDeAnimacion } from '#escenario/dominio/escenas/paso';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
 import type { PiezasDeDireccion } from './piezas-de-direccion.ts';
 
 export async function animarEnEscena(

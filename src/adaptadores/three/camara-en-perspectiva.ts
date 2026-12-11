@@ -6,8 +6,8 @@
 // más de cielo y de piso. En una más ancha, el ángulo vertical se queda igual y se ve más a los lados.
 
 import { PerspectiveCamera } from 'three';
-import type { AjustesDeCamara } from '../../dominio/nivel/contenido.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
+import type { AjustesDeCamara } from '#escenario/dominio/nivel/contenido';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
 
 /**
  * Ángulo de visión vertical en la pantalla de referencia (16:9).

@@ -2,8 +2,8 @@
 // su texto y el número de la tecla que la elige. El texto y su traducción llevan su idioma en `lang`, para que
 // un lector de pantalla pronuncie «water» en inglés.
 
-import type { OpcionPorMostrar } from '../../puertos/interfaz.ts';
-import { otroIdioma } from '../../dominio/dialogos/idioma.ts';
+import type { OpcionPorMostrar } from '#escenario/puertos/interfaz';
+import { otroIdioma } from '#escenario/dominio/dialogos/idioma';
 import { crearConTexto, crearEnIdioma, crearOculto } from './elementos.ts';
 
 export class TarjetasDeOpciones {

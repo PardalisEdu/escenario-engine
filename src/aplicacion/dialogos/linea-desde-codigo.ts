@@ -1,12 +1,12 @@
 // Arma el paso `dice` que pide una cinemática escrita en código con `escena.dice(...)`, revisando lo que
 // el validador revisa en un nivel: la tarjeta de vocabulario completa y que existan las poses que nombra.
 
-import type { AssetsDeNivel } from '../../dominio/assets/assets-de-nivel.ts';
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
-import type { PalabraDeVocabulario, PasoDeLinea } from '../../dominio/escenas/paso.ts';
-import { problemaDeImagen } from '../../dominio/validacion/revisar-assets.ts';
-import type { OpcionesDeLinea } from '../../dominio/escenas/cinematica-en-codigo.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import { esObjetoPlano } from '#escenario/dominio/validacion/es-objeto-plano';
+import type { PalabraDeVocabulario, PasoDeLinea } from '#escenario/dominio/escenas/paso';
+import { problemaDeImagen } from '#escenario/dominio/validacion/revisar-assets';
+import type { OpcionesDeLinea } from '#escenario/dominio/escenas/cinematica-en-codigo';
 
 /** Lo que pidió la llamada a `escena.dice`. */
 export interface LineaPedidaDesdeCodigo {

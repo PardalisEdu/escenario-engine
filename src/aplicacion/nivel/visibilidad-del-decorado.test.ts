@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import { leerCondicionDeTexto } from '../../dominio/estado/condicion.ts';
-import { crearEstadoDeNivel } from '../../dominio/estado/estado.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import { leerCondicionDeTexto } from '#escenario/dominio/estado/condicion';
+import { crearEstadoDeNivel } from '#escenario/dominio/estado/estado';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 import { VisibilidadDelDecorado } from './visibilidad-del-decorado.ts';
 
 /** Una banca que siempre se ve, el letrero de las verduras (se quita al comprarlas) y una flecha del final. */

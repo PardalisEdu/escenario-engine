@@ -9,7 +9,7 @@
 // (cámara, personajes, sonido, fundidos, video). Quien las crea con las piezas de un nivel es
 // crear-acciones-de-paso.ts.
 
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
 import type {
   Opcion,
   PasoDeAnimacion,
@@ -19,8 +19,8 @@ import type {
   PasoDeFundido,
   PasoDeLinea,
   PasoDeMirada,
-} from '../../dominio/escenas/paso.ts';
-import type { ResultadoDeMinijuego } from '../../dominio/escenas/minijuego.ts';
+} from '#escenario/dominio/escenas/paso';
+import type { ResultadoDeMinijuego } from '#escenario/dominio/escenas/minijuego';
 
 /** Todas las acciones que el ejecutor de pasos puede pedir. */
 export interface AccionesDePaso {

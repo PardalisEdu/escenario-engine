@@ -4,7 +4,7 @@
 import { expect, test } from 'bun:test';
 import { Mesh, MeshBasicMaterial, PerspectiveCamera, PlaneGeometry } from 'three';
 import type { Object3D } from 'three';
-import type { Toque } from '../../puertos/escenario.ts';
+import type { Toque } from '#escenario/puertos/escenario';
 import { buscarToque } from './toques-del-lienzo.ts';
 
 /** El centro de un lienzo de 100 × 100: la línea sale derecho hacia donde mira la cámara. */

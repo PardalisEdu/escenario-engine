@@ -12,6 +12,13 @@
   ],
   "type": "module",
   "sideEffects": false,
+  "imports": {
+    "#escenario/adaptadores/*": "./dist/adaptadores/*.js",
+    "#escenario/aplicacion/*": "./dist/aplicacion/*.js",
+    "#escenario/dominio/*": "./dist/dominio/*.js",
+    "#escenario/niveles/*": "./dist/niveles/*.js",
+    "#escenario/puertos/*": "./dist/puertos/*.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

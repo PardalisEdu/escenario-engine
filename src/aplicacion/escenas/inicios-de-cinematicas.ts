@@ -2,12 +2,12 @@
 // a una zona, o que se cumpla un objetivo. Solo dice cuáles empiezan; reproducirlas es cosa de cinematicas.ts.
 // (Las de inicio `manual` no aparecen aquí: esas las pide el host.)
 
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import { tieneValor } from '../../dominio/estado/estado.ts';
-import { puntoDentroDeForma } from '../../dominio/mundo/geometria.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Zona } from '../../dominio/mundo/mundo.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import { tieneValor } from '#escenario/dominio/estado/estado';
+import { puntoDentroDeForma } from '#escenario/dominio/mundo/geometria';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Zona } from '#escenario/dominio/mundo/mundo';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 export interface PiezasDeLosInicios {
   readonly contenido: Contenido;

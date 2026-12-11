@@ -2,10 +2,10 @@
 // Se revisa en cada cuadro, pero solo se le avisa al escenario cuando un objeto cambia: así un letrero
 // se quita en el mismo momento en que se compra lo que anunciaba, también a media cinemática.
 
-import { estaVisibleElDecorado } from '../../dominio/mundo/decorado-visible.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import type { Escenario } from '../../puertos/escenario.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
+import { estaVisibleElDecorado } from '#escenario/dominio/mundo/decorado-visible';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import type { Escenario } from '#escenario/puertos/escenario';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
 
 /** Lo que necesita la visibilidad del decorado para saber qué esconder y a quién avisarle. */
 export interface PiezasDeLaVisibilidad {

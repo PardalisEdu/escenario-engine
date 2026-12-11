@@ -2,9 +2,9 @@
 // Es la única fuente de esos datos para la aplicación: el control del jugador, las caminatas
 // de los diálogos y los globos preguntan y cambian aquí, y el reparto avisa al escenario.
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Mira } from '../../dominio/mundo/mundo.ts';
-import type { Escenario, ImagenDeEscena, PersonajeDeEscena } from '../../puertos/escenario.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Mira } from '#escenario/dominio/mundo/mundo';
+import type { Escenario, ImagenDeEscena, PersonajeDeEscena } from '#escenario/puertos/escenario';
 
 /** El dibujo que un personaje tiene puesto: su imagen o animación y si la animación se repite. */
 export interface DibujoDePersonaje {

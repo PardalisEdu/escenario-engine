@@ -1,37 +1,37 @@
 // `crearEscenario()`: la única puerta de entrada del motor en el navegador (docs/DISENO-3.0.md sección 4).
 // Es la raíz de composición: el único lugar que crea los adaptadores del navegador y se los entrega a la aplicación.
 
-import { AudioDelNavegador } from './adaptadores/audio/audio-del-navegador.ts';
-import { ControlesDelTeclado } from './adaptadores/dom/controles-del-teclado.ts';
+import { AudioDelNavegador } from '#escenario/adaptadores/audio/audio-del-navegador';
+import { ControlesDelTeclado } from '#escenario/adaptadores/dom/controles-del-teclado';
 import {
   crearLienzo,
   leerDensidadDePantalla,
   leerSiSePrefiereMenosMovimiento,
   vigilarLaVisibilidadDeLaPagina,
-} from './adaptadores/dom/entorno-del-navegador.ts';
-import { InterfazDelNavegador } from './adaptadores/dom/interfaz-del-navegador.ts';
-import { RelojDelNavegador } from './adaptadores/dom/reloj-del-navegador.ts';
-import { VideoDelNavegador } from './adaptadores/dom/video-del-navegador.ts';
-import { CargadorDeRed } from './adaptadores/red/cargador-de-red.ts';
-import { EscenarioDeThree } from './adaptadores/three/escenario-de-three.ts';
-import { JuegoEnCurso } from './aplicacion/partida/juego-en-curso.ts';
-import { leerNivelPorJugar } from './aplicacion/nivel/leer-nivel-por-jugar.ts';
-import type { FuenteDeNiveles, NivelPorJugar } from './aplicacion/nivel/leer-nivel-por-jugar.ts';
-import type { HerramientasDeDepuracion } from './aplicacion/nivel/nivel-en-juego.ts';
-import { validarNivel } from './niveles/validar-nivel.ts';
-import { VolumenDelJuego } from './aplicacion/audio/volumen-del-juego.ts';
-import { VozDelHost } from './aplicacion/audio/voz-del-host.ts';
-import { VozEnOrden } from './aplicacion/audio/voz-en-orden.ts';
-import { describirError, ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
-import { leerPartida } from './dominio/estado/partida.ts';
-import type { Partida } from './dominio/estado/partida.ts';
+} from '#escenario/adaptadores/dom/entorno-del-navegador';
+import { InterfazDelNavegador } from '#escenario/adaptadores/dom/interfaz-del-navegador';
+import { RelojDelNavegador } from '#escenario/adaptadores/dom/reloj-del-navegador';
+import { VideoDelNavegador } from '#escenario/adaptadores/dom/video-del-navegador';
+import { CargadorDeRed } from '#escenario/adaptadores/red/cargador-de-red';
+import { EscenarioDeThree } from '#escenario/adaptadores/three/escenario-de-three';
+import { JuegoEnCurso } from '#escenario/aplicacion/partida/juego-en-curso';
+import { leerNivelPorJugar } from '#escenario/aplicacion/nivel/leer-nivel-por-jugar';
+import type { FuenteDeNiveles, NivelPorJugar } from '#escenario/aplicacion/nivel/leer-nivel-por-jugar';
+import type { HerramientasDeDepuracion } from '#escenario/aplicacion/nivel/nivel-en-juego';
+import { validarNivel } from '#escenario/niveles/validar-nivel';
+import { VolumenDelJuego } from '#escenario/aplicacion/audio/volumen-del-juego';
+import { VozDelHost } from '#escenario/aplicacion/audio/voz-del-host';
+import { VozEnOrden } from '#escenario/aplicacion/audio/voz-en-orden';
+import { describirError, ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import { leerPartida } from '#escenario/dominio/estado/partida';
+import type { Partida } from '#escenario/dominio/estado/partida';
 import { crearAvisosParaElHost, EmisorDeEventos } from './emisor-de-eventos.ts';
 import type { Juego } from './juego.ts';
 import { JuegoCreado } from './juego-creado.ts';
 import type { AdaptadoresDelJuego } from './juego-creado.ts';
 import type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
 import { PausaDelJuego } from './pausa-del-juego.ts';
-import type { PanelDeDepuracion } from './puertos/panel-de-depuracion.ts';
+import type { PanelDeDepuracion } from '#escenario/puertos/panel-de-depuracion';
 import { revisarLoRecibido } from './revisar-opciones.ts';
 
 /**
@@ -165,7 +165,7 @@ async function importarPanelDeDepuracion(
   opciones: OpcionesDeEscenario,
 ): Promise<CreadorDelPanelDeDepuracion | undefined> {
   if (opciones.depurar !== true) return undefined;
-  const modulo = await import('./adaptadores/dom/panel-de-depuracion-del-navegador.ts');
+  const modulo = await import('#escenario/adaptadores/dom/panel-de-depuracion-del-navegador');
   return (elemento) => new modulo.PanelDeDepuracionDelNavegador(elemento);
 }
 

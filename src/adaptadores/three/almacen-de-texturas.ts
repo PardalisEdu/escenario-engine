@@ -7,7 +7,7 @@
 // (docs/DISENO-3.0.md sección 8.4): `empezarOtroLugar()` al montar, y `liberarLasQueSobran()` cuando ya cargó.
 
 import type { Texture } from 'three';
-import type { ImagenDeEscena } from '../../puertos/escenario.ts';
+import type { ImagenDeEscena } from '#escenario/puertos/escenario';
 import { cargarTextura } from './texturas.ts';
 import type { FabricaDeTexturas } from './texturas.ts';
 

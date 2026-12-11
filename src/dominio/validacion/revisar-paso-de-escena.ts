@@ -2,8 +2,8 @@
 // Lo que nombran del mapa (puntos) y de los assets (animaciones, sonidos, videos) se revisa aparte,
 // al cruzar el contenido con el mapa y con los assets.
 
-import { CAMARA_AL_JUGADOR } from '../escenas/paso.ts';
-import type { Paso, PasoDeCamara } from '../escenas/paso.ts';
+import { CAMARA_AL_JUGADOR } from '#escenario/dominio/escenas/paso';
+import type { Paso, PasoDeCamara } from '#escenario/dominio/escenas/paso';
 import type { Revision } from './revision.ts';
 
 export function revisarPasoDeEscena(paso: Paso, ruta: string, revision: Revision): void {

@@ -1,6 +1,6 @@
 // Interpola la opacidad con el reloj del juego. Al cancelar, deja el último valor dibujado.
 
-import type { Reloj } from '../../puertos/reloj.ts';
+import type { Reloj } from '#escenario/puertos/reloj';
 
 interface CambioDeOpacidad {
   readonly desde: number;

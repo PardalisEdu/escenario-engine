@@ -5,9 +5,9 @@
 // Cada texto lleva su idioma en el atributo `lang`: así un lector de pantalla dice «Lettuce?» en inglés y su
 // traducción en español, aunque la página esté en un solo idioma.
 
-import type { LugarEnPantalla } from '../../puertos/escenario.ts';
-import type { GloboPorMostrar } from '../../puertos/interfaz.ts';
-import { otroIdioma } from '../../dominio/dialogos/idioma.ts';
+import type { LugarEnPantalla } from '#escenario/puertos/escenario';
+import type { GloboPorMostrar } from '#escenario/puertos/interfaz';
+import { otroIdioma } from '#escenario/dominio/dialogos/idioma';
 import { crearConTexto, crearEnIdioma, crearOculto } from './elementos.ts';
 
 /** Separación entre el globo y la cabeza de quien habla, y entre el globo y la orilla del juego. */

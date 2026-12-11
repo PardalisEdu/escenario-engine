@@ -9,9 +9,9 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador.
 
-import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
-import type { LugarEnPantalla } from '../../puertos/escenario.ts';
-import type { GloboPorMostrar, Interfaz, OpcionPorMostrar } from '../../puertos/interfaz.ts';
+import type { GrosorDeFranjas } from '#escenario/dominio/nivel/contenido';
+import type { LugarEnPantalla } from '#escenario/puertos/escenario';
+import type { GloboPorMostrar, Interfaz, OpcionPorMostrar } from '#escenario/puertos/interfaz';
 import { crearBotonConDibujo, crearConTexto, crearDibujo, crearOculto } from './elementos.ts';
 import { EsperaParaVolverAHablar } from './espera-para-volver-a-hablar.ts';
 import { ESTILOS_DE_LA_INTERFAZ } from './estilos-de-la-interfaz.ts';

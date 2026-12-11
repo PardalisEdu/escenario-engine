@@ -8,8 +8,8 @@
 
 import { Plane, Raycaster, Vector2, Vector3 } from 'three';
 import type { Camera, Object3D } from 'three';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Toque, ToqueAAlgo } from '../../puertos/escenario.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Toque, ToqueAAlgo } from '#escenario/puertos/escenario';
 
 /**
  * Si el dedo se movió más que esto entre apoyar y soltar, fue un arrastre y no un toque.

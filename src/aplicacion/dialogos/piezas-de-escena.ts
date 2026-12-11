@@ -1,21 +1,21 @@
 // Lo que comparten las acciones que hacen que un paso de diálogo se vea y se oiga
 // (decir una línea, elegir una opción, caminar): los puertos y los datos del nivel que necesitan.
 
-import type { Contenido } from '../../dominio/nivel/contenido.ts';
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import type { Idioma } from '../../dominio/dialogos/idioma.ts';
-import type { Decorado } from '../../dominio/mundo/mundo.ts';
-import type { PalabraDeVocabulario } from '../../dominio/escenas/paso.ts';
-import type { MapaDeCaminos } from '../../dominio/mundo/rejilla-de-caminos.ts';
-import type { Audio } from '../../puertos/audio.ts';
-import type { Escenario, ImagenDeEscena } from '../../puertos/escenario.ts';
-import type { Interfaz } from '../../puertos/interfaz.ts';
-import type { CuadrosDeAsset, Minijuego } from '../../dominio/escenas/minijuego.ts';
-import type { Reloj } from '../../puertos/reloj.ts';
-import type { EstadoEnJuego } from '../../dominio/estado/estado-en-juego.ts';
-import type { CierreDeMinijuego } from '../minijuegos/jugar-minijuego.ts';
-import type { Reparto } from '../nivel/reparto.ts';
-import type { VocesDelNivel } from '../audio/voces-del-nivel.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { Decorado } from '#escenario/dominio/mundo/mundo';
+import type { PalabraDeVocabulario } from '#escenario/dominio/escenas/paso';
+import type { MapaDeCaminos } from '#escenario/dominio/mundo/rejilla-de-caminos';
+import type { Audio } from '#escenario/puertos/audio';
+import type { Escenario, ImagenDeEscena } from '#escenario/puertos/escenario';
+import type { Interfaz } from '#escenario/puertos/interfaz';
+import type { CuadrosDeAsset, Minijuego } from '#escenario/dominio/escenas/minijuego';
+import type { Reloj } from '#escenario/puertos/reloj';
+import type { EstadoEnJuego } from '#escenario/dominio/estado/estado-en-juego';
+import type { CierreDeMinijuego } from '#escenario/aplicacion/minijuegos/jugar-minijuego';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
+import type { VocesDelNivel } from '#escenario/aplicacion/audio/voces-del-nivel';
 
 export interface PiezasDeEscena {
   readonly contenido: Contenido;

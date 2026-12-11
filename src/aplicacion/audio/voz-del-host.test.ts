@@ -1,7 +1,7 @@
 import { expect, spyOn, test } from 'bun:test';
-import { AudioDeMemoria } from '../../adaptadores/memoria/audio-de-memoria.ts';
-import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';
-import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
+import { AudioDeMemoria } from '#escenario/adaptadores/memoria/audio-de-memoria';
+import { RelojDeMemoria } from '#escenario/adaptadores/memoria/reloj-de-memoria';
+import { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
 import { VocesDelNivel } from './voces-del-nivel.ts';
 import { VozDelHost } from './voz-del-host.ts';
 import { VozEnOrden } from './voz-en-orden.ts';

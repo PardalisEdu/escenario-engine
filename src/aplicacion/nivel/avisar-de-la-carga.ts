@@ -1,8 +1,8 @@
 // Cuenta las imágenes de un nivel conforme cargan y le avisa del avance a quien lo pidió,
 // para que el host dibuje su barra de carga (opción `alCargar`, docs/DISENO-3.0.md sección 4).
 
-import type { ProgresoDeCarga } from '../../dominio/nivel/progreso-de-carga.ts';
-import type { Escenario, Escenografia, ImagenDeEscena, PersonajeDeEscena } from '../../puertos/escenario.ts';
+import type { ProgresoDeCarga } from '#escenario/dominio/nivel/progreso-de-carga';
+import type { Escenario, Escenografia, ImagenDeEscena, PersonajeDeEscena } from '#escenario/puertos/escenario';
 
 /** Todo lo que un nivel va a pedirle al escenario que cargue antes de poder jugarse. */
 export interface ImagenesDelNivel {

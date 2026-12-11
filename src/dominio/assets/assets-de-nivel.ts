@@ -4,7 +4,7 @@
 // en dos carpetas, gana la que aparece primero y se advierte: así un nivel puede reemplazar a propósito
 // un asset común, sin que pase inadvertido.
 
-import type { Diagnostico } from '../validacion/diagnostico.ts';
+import type { Diagnostico } from '#escenario/dominio/validacion/diagnostico';
 import type { Asset, Manifiesto } from './manifiesto.ts';
 
 /** Un asset junto con la carpeta de donde sale. */

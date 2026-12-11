@@ -38,9 +38,9 @@
 //
 // Los mensajes de error siempre usan los nombres del contenido, que son los que conoce quien lo escribe.
 
-import type { Condicion } from '../estado/condicion.ts';
-import type { CambiosDeEstado } from '../estado/estado.ts';
-import type { Idioma } from '../dialogos/idioma.ts';
+import type { Condicion } from '#escenario/dominio/estado/condicion';
+import type { CambiosDeEstado } from '#escenario/dominio/estado/estado';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
 
 /** Una palabra de vocabulario: la tarjeta que se muestra junto a una línea. */
 export interface PalabraDeVocabulario {

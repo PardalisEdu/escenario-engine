@@ -1,11 +1,11 @@
 // El objeto `juego` que entrega `crearEscenario()` y los eventos que emite (docs/DISENO-3.0.md sección 4).
 
-import type { OrigenDeDialogo } from './aplicacion/dialogos/conversacion.ts';
-import type { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
-import type { LectorDeEstado, VariablesDeEstado } from './dominio/estado/estado.ts';
-import type { Idioma } from './dominio/dialogos/idioma.ts';
-import type { Partida } from './dominio/estado/partida.ts';
-import type { VolumenesPorCanal } from './dominio/audio/volumenes.ts';
+import type { OrigenDeDialogo } from '#escenario/aplicacion/dialogos/conversacion';
+import type { ErrorDeEscenario } from '#escenario/dominio/validacion/error-de-escenario';
+import type { LectorDeEstado, VariablesDeEstado } from '#escenario/dominio/estado/estado';
+import type { Idioma } from '#escenario/dominio/dialogos/idioma';
+import type { Partida } from '#escenario/dominio/estado/partida';
+import type { VolumenesPorCanal } from '#escenario/dominio/audio/volumenes';
 
 /** Lo que cambia `juego.ajustarVolumenes()`: solo los canales que se escriben. Cada uno va de 0 a 1. */
 export interface CambiosDeVolumen {

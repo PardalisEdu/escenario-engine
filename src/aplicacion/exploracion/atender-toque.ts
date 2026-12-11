@@ -9,13 +9,13 @@
 //
 // Mientras hay un diálogo en curso, los toques al escenario no hacen nada.
 
-import type { Punto } from '../../dominio/mundo/geometria.ts';
-import { lugarParaHablarCon, lugarParaUsar } from '../../dominio/mundo/lugar-para-hablar.ts';
-import type { Nivel } from '../../dominio/nivel/nivel.ts';
-import type { Toque } from '../../puertos/escenario.ts';
-import type { Conversacion } from '../dialogos/conversacion.ts';
+import type { Punto } from '#escenario/dominio/mundo/geometria';
+import { lugarParaHablarCon, lugarParaUsar } from '#escenario/dominio/mundo/lugar-para-hablar';
+import type { Nivel } from '#escenario/dominio/nivel/nivel';
+import type { Toque } from '#escenario/puertos/escenario';
+import type { Conversacion } from '#escenario/aplicacion/dialogos/conversacion';
 import type { Exploracion } from './exploracion.ts';
-import type { Reparto } from '../nivel/reparto.ts';
+import type { Reparto } from '#escenario/aplicacion/nivel/reparto';
 import type { SalidaDelNivel } from './salida-del-nivel.ts';
 
 export interface PiezasParaAtenderToques {

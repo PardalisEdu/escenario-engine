@@ -11,9 +11,9 @@
 
 import { CircleGeometry, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Object3D, Texture } from 'three';
-import { centroDeRectangulo } from '../../dominio/mundo/geometria.ts';
-import type { Punto, Rectangulo } from '../../dominio/mundo/geometria.ts';
-import type { DecoradoDeEscena } from '../../puertos/escenario.ts';
+import { centroDeRectangulo } from '#escenario/dominio/mundo/geometria';
+import type { Punto, Rectangulo } from '#escenario/dominio/mundo/geometria';
+import type { DecoradoDeEscena } from '#escenario/puertos/escenario';
 
 /**
  * Orden en que se dibujan las piezas. Lo que está pegado al piso va siempre antes que lo que está parado;

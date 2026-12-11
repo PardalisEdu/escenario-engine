@@ -1,0 +1,10 @@
+{
+  "type": "module",
+  "imports": {
+    "#escenario/adaptadores/*": "./adaptadores/*.ts",
+    "#escenario/aplicacion/*": "./aplicacion/*.ts",
+    "#escenario/dominio/*": "./dominio/*.ts",
+    "#escenario/niveles/*": "./niveles/*.ts",
+    "#escenario/puertos/*": "./puertos/*.ts"
+  }
+}

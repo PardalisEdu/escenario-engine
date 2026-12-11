@@ -5,11 +5,11 @@
 // - que todo personaje al que se mueve, voltea, anima o hace reaccionar esté alguna vez en el escenario;
 // - que lo que anima un paso `anima` sea un personaje o un objeto del decorado con id.
 
-import type { Contenido } from '../nivel/contenido.ts';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
 import type { Diagnostico } from './diagnostico.ts';
-import type { Mundo } from '../mundo/mundo.ts';
-import type { Paso } from '../escenas/paso.ts';
-import { recorrerPasos } from '../escenas/recorrer-pasos.ts';
+import type { Mundo } from '#escenario/dominio/mundo/mundo';
+import type { Paso } from '#escenario/dominio/escenas/paso';
+import { recorrerPasos } from '#escenario/dominio/escenas/recorrer-pasos';
 
 /** Lo que comparten las revisiones de este archivo. */
 interface CruceDeEscena {

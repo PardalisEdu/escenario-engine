@@ -4,12 +4,12 @@
 // - Una voz que falta es una advertencia: el motor usa voz sintetizada (nada requiere leer).
 // - Una clave que existe pero es de otro tipo (una imagen donde va un audio) es un error.
 
-import type { AssetsDeNivel } from '../assets/assets-de-nivel.ts';
-import type { Contenido } from '../nivel/contenido.ts';
+import type { AssetsDeNivel } from '#escenario/dominio/assets/assets-de-nivel';
+import type { Contenido } from '#escenario/dominio/nivel/contenido';
 import type { Diagnostico } from './diagnostico.ts';
-import type { Asset } from '../assets/manifiesto.ts';
-import type { Paso, PasoDeAnimacion, PasoDeLinea } from '../escenas/paso.ts';
-import { recorrerPasos } from '../escenas/recorrer-pasos.ts';
+import type { Asset } from '#escenario/dominio/assets/manifiesto';
+import type { Paso, PasoDeAnimacion, PasoDeLinea } from '#escenario/dominio/escenas/paso';
+import { recorrerPasos } from '#escenario/dominio/escenas/recorrer-pasos';
 
 /** Lo que comparten las revisiones de este archivo. */
 interface RevisionDeAssets {

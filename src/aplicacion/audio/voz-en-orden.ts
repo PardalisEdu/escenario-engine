@@ -17,10 +17,10 @@
 //   gasta el tiempo a la que sigue, que si no se callaría antes de terminar.
 // - Lo demás (sonidos, música, volumen) pasa directo al audio.
 
-import { senalDeAccion } from '../escenas/senal-de-accion.ts';
-import type { VolumenesDeAudio } from '../../dominio/audio/volumenes.ts';
-import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '../../puertos/audio.ts';
-import type { Reloj } from '../../puertos/reloj.ts';
+import { senalDeAccion } from '#escenario/aplicacion/escenas/senal-de-accion';
+import type { VolumenesDeAudio } from '#escenario/dominio/audio/volumenes';
+import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '#escenario/puertos/audio';
+import type { Reloj } from '#escenario/puertos/reloj';
 
 /**
  * Lo más que se espera a que la voz sintetizada termine una frase. Hay dispositivos cuya voz nunca avisa

@@ -4,8 +4,8 @@
 // - si está escrita en código, el host la registró;
 // - no lleva pasos que necesitan al jugador (`elige`, `juego`), ni directo ni dentro de una secuencia.
 
-import type { Cinematica } from '../nivel/contenido.ts';
-import type { Paso } from '../escenas/paso.ts';
+import type { Cinematica } from '#escenario/dominio/nivel/contenido';
+import type { Paso } from '#escenario/dominio/escenas/paso';
 import { revisarCondicion } from './revisar-variables.ts';
 import type { Revision } from './revision.ts';
 

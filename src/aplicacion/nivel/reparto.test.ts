@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { EscenarioDeMemoria } from '../../adaptadores/memoria/escenario-de-memoria.ts';
-import type { ImagenDeEscena, PersonajeDeEscena } from '../../puertos/escenario.ts';
+import { EscenarioDeMemoria } from '#escenario/adaptadores/memoria/escenario-de-memoria';
+import type { ImagenDeEscena, PersonajeDeEscena } from '#escenario/puertos/escenario';
 import { Reparto } from './reparto.ts';
 
 const IMAGEN: ImagenDeEscena = {
