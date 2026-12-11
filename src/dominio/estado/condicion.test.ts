@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { cumpleCondicion, igualdadesDeTextoEn, leerCondicionDeTexto, variablesQueUsa } from './condicion.ts';
+import { cumpleCondicion, leerCondicionDeTexto, reunirReferenciasDeCondicion } from './condicion.ts';
 import type { Condicion } from './condicion.ts';
 import { conCambios, crearEstadoDeNivel } from './estado.ts';
 
@@ -89,7 +89,7 @@ test('las variables que usa una condición incluyen las de sus partes y no "obje
     ],
   };
 
-  expect(variablesQueUsa(condicion)).toEqual(['limones', 'globo', 'charlas.tortu']);
+  expect(reunirReferenciasDeCondicion(condicion).nombres).toEqual(['limones', 'globo', 'charlas.tortu']);
 });
 
 test('una comparación se lee con su variable, su signo y su número, con o sin espacios y con "tengo"', () => {
@@ -121,7 +121,7 @@ test('en una comparación, una variable sin valor cuenta como cero', () => {
 });
 
 test('una comparación usa la variable que nombra', () => {
-  expect(variablesQueUsa(leerCondicionDeTexto('dinero >= 10'))).toEqual(['dinero']);
+  expect(reunirReferenciasDeCondicion(leerCondicionDeTexto('dinero >= 10')).nombres).toEqual(['dinero']);
 });
 
 test('con un texto a la derecha, "=" pregunta si la variable guarda justo ese texto', () => {
@@ -164,12 +164,12 @@ test('encuentra las igualdades de texto dentro de "no", "todas" y "alguna"', () 
     ],
   };
 
-  expect(igualdadesDeTextoEn(condicion)).toEqual([
+  expect(reunirReferenciasDeCondicion(condicion).igualdadesDeTexto).toEqual([
     { tipo: 'textoIgual', nombre: 'premio', texto: 'globo' },
     { tipo: 'textoIgual', nombre: 'salsa', texto: 'verde' },
   ]);
 });
 
 test('una igualdad de texto usa la variable que nombra', () => {
-  expect(variablesQueUsa(leerCondicionDeTexto('premio = pizarron'))).toEqual(['premio']);
+  expect(reunirReferenciasDeCondicion(leerCondicionDeTexto('premio = pizarron')).nombres).toEqual(['premio']);
 });

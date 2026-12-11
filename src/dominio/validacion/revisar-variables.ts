@@ -5,7 +5,7 @@
 // una variable `charlas.<id>` por cada NPC e interactivo (el motor la marca sola al hablar con él)
 // y una variable `vista.<id>` por cada cinemática (el motor la marca sola cuando termina).
 
-import { igualdadesDeTextoEn, variablesQueUsa } from '#escenario/dominio/estado/condicion';
+import { reunirReferenciasDeCondicion } from '#escenario/dominio/estado/condicion';
 import type { Condicion, CondicionDeTextoIgual } from '#escenario/dominio/estado/condicion';
 import { PREFIJO_DE_CHARLAS, PREFIJO_DE_VISTAS } from '#escenario/dominio/nivel/contenido';
 import type { Contenido } from '#escenario/dominio/nivel/contenido';
@@ -55,12 +55,13 @@ export function reunirVariablesDeclaradas(contenido: Contenido): Set<string> {
 export function revisarCondicion(condicion: Condicion | undefined, ruta: string, revision: Revision): void {
   if (condicion === undefined) return;
 
-  for (const nombre of variablesQueUsa(condicion)) {
+  const referencias = reunirReferenciasDeCondicion(condicion);
+  for (const nombre of referencias.nombres) {
     if (revision.variablesDeclaradas.has(nombre)) continue;
     const motivo = explicarPorQueNoEstaDeclarada(nombre);
     revision.diagnostico.errores.push(`condición "${nombre}" usada en ${ruta}: ${motivo}`);
   }
-  for (const igualdad of igualdadesDeTextoEn(condicion)) {
+  for (const igualdad of referencias.igualdadesDeTexto) {
     revisarIgualdadDeTexto(igualdad, ruta, revision);
   }
 }

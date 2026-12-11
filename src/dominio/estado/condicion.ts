@@ -152,49 +152,39 @@ function cumpleComparacion(condicion: CondicionDeComparacion, estado: EstadoDeNi
   }
 }
 
-/**
- * Las igualdades de texto (`premio = pizarron`) que hay dentro de una condición, en orden.
- * Sirve para revisar que el texto de la derecha esté bien escrito.
- */
-export function igualdadesDeTextoEn(condicion: Condicion): CondicionDeTextoIgual[] {
-  switch (condicion.tipo) {
-    case 'textoIgual':
-      return [condicion];
-    case 'variable':
-    case 'comparacion':
-    case 'objetivosCompletos':
-      return [];
-    case 'no':
-      return igualdadesDeTextoEn(condicion.condicion);
-    case 'todas':
-    case 'alguna': {
-      const igualdades: CondicionDeTextoIgual[] = [];
-      for (const parte of condicion.condiciones) {
-        igualdades.push(...igualdadesDeTextoEn(parte));
-      }
-      return igualdades;
-    }
-  }
+/** Referencias que revisa el validador, en el orden en que aparecen en la condición. */
+interface ReferenciasDeCondicion {
+  readonly nombres: string[];
+  readonly igualdadesDeTexto: CondicionDeTextoIgual[];
 }
 
-/** Los nombres de las variables que menciona una condición. Sirve para revisar que estén declaradas. */
-export function variablesQueUsa(condicion: Condicion): string[] {
+/** Reúne los nombres de variables y las comparaciones de texto, incluso en condiciones anidadas. */
+export function reunirReferenciasDeCondicion(condicion: Condicion): ReferenciasDeCondicion {
+  const referencias: ReferenciasDeCondicion = { nombres: [], igualdadesDeTexto: [] };
+  anotarReferencias(condicion, referencias);
+  return referencias;
+}
+
+function anotarReferencias(condicion: Condicion, referencias: ReferenciasDeCondicion): void {
   switch (condicion.tipo) {
     case 'variable':
     case 'comparacion':
+      referencias.nombres.push(condicion.nombre);
+      break;
     case 'textoIgual':
-      return [condicion.nombre];
+      referencias.nombres.push(condicion.nombre);
+      referencias.igualdadesDeTexto.push(condicion);
+      break;
     case 'objetivosCompletos':
-      return [];
+      break;
     case 'no':
-      return variablesQueUsa(condicion.condicion);
+      anotarReferencias(condicion.condicion, referencias);
+      break;
     case 'todas':
-    case 'alguna': {
-      const nombres: string[] = [];
+    case 'alguna':
       for (const parte of condicion.condiciones) {
-        nombres.push(...variablesQueUsa(parte));
+        anotarReferencias(parte, referencias);
       }
-      return nombres;
-    }
+      break;
   }
 }
