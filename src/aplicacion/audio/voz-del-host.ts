@@ -24,18 +24,6 @@ import type { FrasePorDecir } from '#escenario/puertos/audio';
 import type { VocesDelNivel } from './voces-del-nivel.ts';
 import type { VozEnOrden } from './voz-en-orden.ts';
 
-/** Lo que el host puede pedir al decir algo. */
-export interface OpcionesParaDecir {
-  /** En qué idioma está el texto: decide el acento de la voz sintetizada. */
-  readonly idioma: Idioma;
-  /** Clave de una voz grabada en los assets del nivel actual. Si falta o no está, se usa el proveedor de voz si está configurado. */
-  readonly clave?: string;
-  /** Tono y velocidad de la voz sintetizada, como en `meta.personajes` (docs/NIVELES.md). `undefined` = normal. */
-  readonly voz?: { readonly tono?: number; readonly velocidad?: number };
-  /** Id de un personaje del nivel actual: se usa su voz de `meta.personajes`. Si también llega `voz`, gana `voz`. */
-  readonly quien?: string;
-}
-
 /** Lo que la voz del host necesita del motor. */
 export interface PiezasDeLaVozDelHost {
   /** La fila de voces: también pone el tope de tiempo si la voz del dispositivo nunca avisa que terminó. */
