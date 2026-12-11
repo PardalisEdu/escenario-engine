@@ -2,7 +2,7 @@
 // mientras usa la cámara libre (docs/DISENO-3.0.md sección 9.3), y el texto con el que el motor le responde.
 // Solo existe cuando el juego se crea con `depurar: true`.
 
-import type { GrosorDeFranjas } from '../dominio/contenido.ts';
+import type { GrosorDeFranjas } from '../dominio/nivel/contenido.ts';
 
 /** Lo que pide quien depura. */
 export type OrdenDeDepuracion =

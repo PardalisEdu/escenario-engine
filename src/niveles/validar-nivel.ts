@@ -9,14 +9,14 @@
 
 import { leerContenido, leerDescripcionDeNivel } from '../adaptadores/json/nivel-en-json.ts';
 import { leerMundo } from '../adaptadores/tiled/mundo-de-tiled.ts';
-import { crearDiagnostico } from '../dominio/diagnostico.ts';
-import type { Diagnostico } from '../dominio/diagnostico.ts';
-import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
-import type { Nivel, ResultadoDeValidacion } from '../dominio/nivel.ts';
-import { revisarAssetsDelMundo } from '../dominio/revisar-assets-del-mundo.ts';
-import { revisarAssets } from '../dominio/revisar-assets.ts';
-import { revisarCruce } from '../dominio/revisar-cruce.ts';
-import { revisarEnlaces } from '../dominio/revisar-enlaces.ts';
+import { crearDiagnostico } from '../dominio/validacion/diagnostico.ts';
+import type { Diagnostico } from '../dominio/validacion/diagnostico.ts';
+import { ErrorDeEscenario } from '../dominio/validacion/error-de-escenario.ts';
+import type { Nivel, ResultadoDeValidacion } from '../dominio/nivel/nivel.ts';
+import { revisarAssetsDelMundo } from '../dominio/validacion/revisar-assets-del-mundo.ts';
+import { revisarAssets } from '../dominio/validacion/revisar-assets.ts';
+import { revisarCruce } from '../dominio/validacion/revisar-cruce.ts';
+import { revisarEnlaces } from '../dominio/validacion/revisar-enlaces.ts';
 import type { Cargador } from '../puertos/cargador.ts';
 import { cargarAssetsDeNivel } from './cargar-assets-de-nivel.ts';
 

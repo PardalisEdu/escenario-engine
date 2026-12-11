@@ -3,10 +3,10 @@
 // Importar este archivo no toca `window` ni `document`; solo `crearEscenario()` necesita navegador.
 
 export { crearEscenario } from './crear.ts';
-export { ErrorDeEscenario } from './dominio/error-de-escenario.ts';
+export { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
 
 export type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
-export type { ProgresoDeCarga } from './dominio/progreso-de-carga.ts';
+export type { ProgresoDeCarga } from './dominio/nivel/progreso-de-carga.ts';
 export type {
   AvisoDeCinematica,
   AvisoDeDialogo,
@@ -29,11 +29,11 @@ export type {
   LectorDeEstado,
   ValorDeEstado,
   VariablesDeEstado,
-} from './dominio/estado.ts';
-export type { Idioma } from './dominio/idioma.ts';
-export type { OrigenDeDialogo } from './aplicacion/conversacion.ts';
-export type { Partida } from './dominio/partida.ts';
-export type { VolumenesPorCanal } from './dominio/volumenes.ts';
+} from './dominio/estado/estado.ts';
+export type { Idioma } from './dominio/dialogos/idioma.ts';
+export type { OrigenDeDialogo } from './aplicacion/dialogos/conversacion.ts';
+export type { Partida } from './dominio/estado/partida.ts';
+export type { VolumenesPorCanal } from './dominio/audio/volumenes.ts';
 
 export type {
   AnimacionDeImagen,
@@ -45,7 +45,7 @@ export type {
   Minijuego,
   OpcionesDeSonidoParaMinijuego,
   ResultadoDeMinijuego,
-} from './dominio/minijuego.ts';
+} from './dominio/escenas/minijuego.ts';
 export type {
   CinematicaEnCodigo,
   EscenaDeCinematica,
@@ -54,4 +54,4 @@ export type {
   OpcionesDeDuracion,
   OpcionesDeLinea,
   VideoPorIdioma,
-} from './dominio/cinematica-en-codigo.ts';
+} from './dominio/escenas/cinematica-en-codigo.ts';

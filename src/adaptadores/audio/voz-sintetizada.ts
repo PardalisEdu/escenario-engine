@@ -7,9 +7,9 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador con voz.
 
-import type { AjustesDeVoz } from '../../dominio/ajustes-de-voz.ts';
-import { VOZ_NORMAL } from '../../dominio/ajustes-de-voz.ts';
-import type { Idioma } from '../../dominio/idioma.ts';
+import type { AjustesDeVoz } from '../../dominio/audio/ajustes-de-voz.ts';
+import { VOZ_NORMAL } from '../../dominio/audio/ajustes-de-voz.ts';
+import type { Idioma } from '../../dominio/dialogos/idioma.ts';
 import type { ResultadoDeDecir } from '../../puertos/audio.ts';
 import { elegirVoz, etiquetaDeIdioma } from './elegir-voz.ts';
 

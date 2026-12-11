@@ -82,6 +82,22 @@ Todo lo de afuera (Three.js, el DOM, el audio, la red, Tiled) se conecta por med
 | `src/validar.ts` | Entrada pública sin navegador (`@pardalis/escenario-engine/validar`): arma lo necesario para validar un nivel del disco. | Todo menos `three/` y `dom/` |
 | `src/cli.ts` | La línea de comandos: valida niveles y genera manifiestos sin navegador. | Todo menos `three/` y `dom/` |
 
+### Carpetas por función en el centro del motor
+
+En `aplicacion/` y `dominio/`, elige la subcarpeta según el comportamiento o el dato que quieras cambiar.
+Cada prueba vive junto al archivo que prueba. Las subcarpetas forman parte de su capa y siguen sus mismas
+reglas de dependencia.
+
+- **`aplicacion/`** organiza el juego en `exploracion/`, `dialogos/`, `escenas/` y `minijuegos/`.
+  `nivel/` carga y monta cada nivel. `partida/` coordina el juego en curso y el cambio de nivel.
+  `camara/` controla los encuadres y la cámara de depuración, `audio/` maneja la voz y el volumen,
+  y `comandos/` interpreta los argumentos de la CLI.
+- **`dominio/`** reúne las reglas del mapa y el movimiento en `mundo/`, las variables y partidas en
+  `estado/` y las revisiones en `validacion/`. `nivel/` define cómo se describe un nivel.
+  `escenas/` contiene los pasos, los planos de cámara y los contratos de cinemáticas y minijuegos.
+  `dialogos/` trata el idioma y el texto, `audio/` define los ajustes de voz y volumen, y `assets/`
+  reúne los manifiestos, las rutas y las secuencias de cuadros.
+
 ### Los adaptadores
 
 | Carpeta | Tecnología | Implementa |

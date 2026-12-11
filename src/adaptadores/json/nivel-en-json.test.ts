@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import type { Contenido } from '../../dominio/contenido.ts';
-import type { Paso } from '../../dominio/paso.ts';
+import type { Contenido } from '../../dominio/nivel/contenido.ts';
+import type { Paso } from '../../dominio/escenas/paso.ts';
 import { leerContenido, leerDescripcionDeNivel } from './nivel-en-json.ts';
 
 const META = { id: 'tortilleria', titulo: 'La Tortillería', personajes: { tortu: { idioma: 'es', sprite: 'spr_tortu' } } };

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
-import { ErrorDeEscenario } from '../dominio/error-de-escenario.ts';
-import type { ConfiguracionDeAssets } from '../dominio/manifiesto.ts';
+import { ErrorDeEscenario } from '../dominio/validacion/error-de-escenario.ts';
+import type { ConfiguracionDeAssets } from '../dominio/assets/manifiesto.ts';
 import { generarManifiesto, generarYEscribirManifiesto } from './generar-manifiesto.ts';
 
 /** El contenido de un archivo falso: texto, o bytes. */

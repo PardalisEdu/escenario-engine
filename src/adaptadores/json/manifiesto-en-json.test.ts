@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import type { Manifiesto } from '../../dominio/manifiesto.ts';
+import type { Manifiesto } from '../../dominio/assets/manifiesto.ts';
 import { leerConfiguracionDeAssets, leerManifiesto, redactarManifiesto } from './manifiesto-en-json.ts';
 
 const MANIFIESTO: Manifiesto = {

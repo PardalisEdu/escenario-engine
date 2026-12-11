@@ -4,7 +4,7 @@
 //
 // Se verifica a mano en la demo (`?depurar` en la dirección); no tiene pruebas automáticas porque necesita un navegador.
 
-import type { GrosorDeFranjas } from '../../dominio/contenido.ts';
+import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
 import type { OrdenDeDepuracion, PanelDeDepuracion } from '../../puertos/panel-de-depuracion.ts';
 import { altoDeLaFranjaEnCss } from './franjas-de-cine.ts';
 

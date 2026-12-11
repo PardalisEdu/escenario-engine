@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import { ErrorDeEscenario } from '../../dominio/error-de-escenario.ts';
+import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
 import { CargadorDeArchivos } from './cargador-de-archivos.ts';
 
 // Estas pruebas leen archivos que ya existen en el repositorio, para no crear archivos temporales.

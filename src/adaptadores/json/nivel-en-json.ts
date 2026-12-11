@@ -3,9 +3,9 @@
 // El manifiesto `assets.json` se lee en `manifiesto-en-json.ts`.
 
 import { z } from 'zod';
-import type { Contenido } from '../../dominio/contenido.ts';
-import type { DescripcionDeNivel } from '../../dominio/descripcion-de-nivel.ts';
-import type { Lectura } from '../../dominio/lectura.ts';
+import type { Contenido } from '../../dominio/nivel/contenido.ts';
+import type { DescripcionDeNivel } from '../../dominio/nivel/descripcion-de-nivel.ts';
+import type { Lectura } from '../../dominio/nivel/lectura.ts';
 import { esquemaDeContenido } from './esquema-de-contenido.ts';
 import { leerJsonConEsquema } from './leer-json.ts';
 

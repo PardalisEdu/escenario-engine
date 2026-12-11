@@ -8,7 +8,7 @@
 
 import { Plane, Raycaster, Vector2, Vector3 } from 'three';
 import type { Camera, Object3D } from 'three';
-import type { Punto } from '../../dominio/geometria.ts';
+import type { Punto } from '../../dominio/mundo/geometria.ts';
 import type { Toque, ToqueAAlgo } from '../../puertos/escenario.ts';
 
 /**

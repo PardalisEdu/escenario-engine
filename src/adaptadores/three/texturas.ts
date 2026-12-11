@@ -8,7 +8,7 @@
 
 import { CanvasTexture, ImageLoader, SRGBColorSpace } from 'three';
 import type { Texture } from 'three';
-import { ErrorDeEscenario } from '../../dominio/error-de-escenario.ts';
+import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
 
 /** Crea un lienzo suelto del tamaño pedido. Lo entrega `crear.ts`, porque crear elementos es cosa del DOM. */
 export type CreadorDeLienzos = (anchoEnPixeles: number, altoEnPixeles: number) => HTMLCanvasElement;

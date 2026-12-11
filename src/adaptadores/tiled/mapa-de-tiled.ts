@@ -5,8 +5,8 @@
 // Los nombres de campos en inglés (`layers`, `objects`, `polygon`…) son los del formato de Tiled:
 // https://doc.mapeditor.org/en/stable/reference/json-map-format/
 
-import { esObjetoPlano } from '../../dominio/es-objeto-plano.ts';
-import type { Punto } from '../../dominio/geometria.ts';
+import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
+import type { Punto } from '../../dominio/mundo/geometria.ts';
 
 /** Cómo está dibujado un objeto en Tiled. */
 export type FiguraDeTiled = 'punto' | 'rectangulo' | 'elipse' | 'poligono' | 'linea';

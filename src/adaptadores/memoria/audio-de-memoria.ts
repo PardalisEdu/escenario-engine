@@ -1,8 +1,8 @@
 // Audio falso para las pruebas: no suena. Anota lo que se le pidió decir, y la prueba decide
 // cuándo «termina de hablar» con `terminarDeHablar()`.
 
-import { VOLUMENES_POR_DEFECTO } from '../../dominio/volumenes.ts';
-import type { VolumenesDeAudio } from '../../dominio/volumenes.ts';
+import { VOLUMENES_POR_DEFECTO } from '../../dominio/audio/volumenes.ts';
+import type { VolumenesDeAudio } from '../../dominio/audio/volumenes.ts';
 import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '../../puertos/audio.ts';
 
 /** Un sonido que se pidió tocar, con las opciones que traía. */

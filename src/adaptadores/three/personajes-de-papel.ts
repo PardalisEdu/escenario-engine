@@ -8,8 +8,8 @@
 
 import { Group } from 'three';
 import type { Mesh, Object3D, Scene } from 'three';
-import type { Punto } from '../../dominio/geometria.ts';
-import type { Mira } from '../../dominio/mundo.ts';
+import type { Punto } from '../../dominio/mundo/geometria.ts';
+import type { Mira } from '../../dominio/mundo/mundo.ts';
 import type { ImagenDeEscena, PersonajeDeEscena, Toque } from '../../puertos/escenario.ts';
 import type { AlmacenDeTexturas } from './almacen-de-texturas.ts';
 import type { AnimacionesDeHojas } from './animaciones-de-hojas.ts';

@@ -3,7 +3,7 @@
 // un lector de pantalla pronuncie «water» en inglés.
 
 import type { OpcionPorMostrar } from '../../puertos/interfaz.ts';
-import { otroIdioma } from '../../dominio/idioma.ts';
+import { otroIdioma } from '../../dominio/dialogos/idioma.ts';
 import { crearConTexto, crearEnIdioma, crearOculto } from './elementos.ts';
 
 export class TarjetasDeOpciones {

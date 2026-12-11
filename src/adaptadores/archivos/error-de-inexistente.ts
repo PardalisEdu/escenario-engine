@@ -1,6 +1,6 @@
 // Reconoce el error que da el sistema de archivos cuando algo no existe. Lo usan el cargador y las carpetas de disco.
 
-import { esObjetoPlano } from '../../dominio/es-objeto-plano.ts';
+import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
 
 /** Código con el que el sistema avisa que un archivo o carpeta no existe. */
 const CODIGO_DE_INEXISTENTE = 'ENOENT';

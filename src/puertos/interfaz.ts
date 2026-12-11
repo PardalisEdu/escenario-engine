@@ -2,9 +2,9 @@
 // (globos, opciones, tarjetas de vocabulario) y los toques que eso recibe.
 // La aplicación decide qué se muestra y cuándo; el adaptador decide cómo se ve.
 
-import type { GrosorDeFranjas } from '../dominio/contenido.ts';
-import type { Idioma } from '../dominio/idioma.ts';
-import type { PalabraDeVocabulario } from '../dominio/paso.ts';
+import type { GrosorDeFranjas } from '../dominio/nivel/contenido.ts';
+import type { Idioma } from '../dominio/dialogos/idioma.ts';
+import type { PalabraDeVocabulario } from '../dominio/escenas/paso.ts';
 import type { LugarEnPantalla } from './escenario.ts';
 
 /** Lo que lleva un globo de diálogo. */

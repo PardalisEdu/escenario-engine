@@ -9,7 +9,7 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador.
 
-import type { GrosorDeFranjas } from '../../dominio/contenido.ts';
+import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
 import type { LugarEnPantalla } from '../../puertos/escenario.ts';
 import type { GloboPorMostrar, Interfaz, OpcionPorMostrar } from '../../puertos/interfaz.ts';
 import { crearBotonConDibujo, crearConTexto, crearDibujo, crearOculto } from './elementos.ts';

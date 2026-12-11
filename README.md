@@ -123,6 +123,20 @@ bun ejemplo/servidor.ts    # la demo, en http://localhost:3000
 
 Antes de cambiar código, lee [`AGENTS.md`](AGENTS.md): explica la arquitectura y las reglas.
 
+### Dónde empezar según lo que quieres cambiar
+
+| Si quieres cambiar… | Empieza en |
+| --- | --- |
+| Cómo se abre un nivel | [`src/aplicacion/nivel/jugar-nivel.ts`](src/aplicacion/nivel/jugar-nivel.ts) |
+| Cómo se mueve o interactúa el jugador | [`src/aplicacion/exploracion/`](src/aplicacion/exploracion/) y las reglas de [`src/dominio/mundo/`](src/dominio/mundo/) |
+| Cómo se muestra un diálogo o se elige una respuesta | [`src/aplicacion/dialogos/`](src/aplicacion/dialogos/) |
+| Cuándo empieza una cinemática o cómo se ejecuta cada paso | [`src/aplicacion/escenas/`](src/aplicacion/escenas/) |
+| Cómo se encuadra una escena o cambia el volumen | [`src/aplicacion/camara/`](src/aplicacion/camara/) y [`src/aplicacion/audio/`](src/aplicacion/audio/) |
+| Cómo se ejecuta un minijuego | [`src/aplicacion/minijuegos/`](src/aplicacion/minijuegos/) |
+| Cómo se guarda la partida o cambia una variable | [`src/dominio/estado/`](src/dominio/estado/) y [`src/aplicacion/partida/`](src/aplicacion/partida/) |
+| Qué se comprueba al leer un nivel | [`src/niveles/validar-nivel.ts`](src/niveles/validar-nivel.ts) y las reglas de [`src/dominio/validacion/`](src/dominio/validacion/) |
+| Cómo se dibuja el escenario o aparece un control en pantalla | [`src/adaptadores/three/`](src/adaptadores/three/) y [`src/adaptadores/dom/`](src/adaptadores/dom/) |
+
 ## Licencia
 
 [MPL-2.0](LICENSE).

@@ -1,11 +1,11 @@
 // Escenario falso para las pruebas: no dibuja nada. Recuerda lo que se le pidió
 // y deja que la prueba simule toques del jugador.
 
-import type { AjustesDeCamara } from '../../dominio/contenido.ts';
-import { ErrorDeEscenario } from '../../dominio/error-de-escenario.ts';
-import type { Punto } from '../../dominio/geometria.ts';
-import type { GuiaDeDepuracion } from '../../dominio/guias-de-depuracion.ts';
-import type { Mira } from '../../dominio/mundo.ts';
+import type { AjustesDeCamara } from '../../dominio/nivel/contenido.ts';
+import { ErrorDeEscenario } from '../../dominio/validacion/error-de-escenario.ts';
+import type { Punto } from '../../dominio/mundo/geometria.ts';
+import type { GuiaDeDepuracion } from '../../dominio/mundo/guias-de-depuracion.ts';
+import type { Mira } from '../../dominio/mundo/mundo.ts';
 import type {
   Escenario,
   Escenografia,

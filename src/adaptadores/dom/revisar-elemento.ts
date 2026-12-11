@@ -2,7 +2,7 @@
 // sea de verdad un elemento de ella. Lo más común es que llegue `null`: es lo que devuelve
 // `document.querySelector` cuando no encuentra nada.
 
-import { describirValor } from '../../dominio/describir-valor.ts';
+import { describirValor } from '../../dominio/validacion/describir-valor.ts';
 
 /** El número con que el navegador marca a un elemento (y no a un texto o a un comentario de la página). */
 const TIPO_DE_NODO_ELEMENTO = 1;

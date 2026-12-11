@@ -2,7 +2,7 @@
 // que pide el nivel en `mundo.franjas`. Lo usan la interfaz, que dibuja las franjas de verdad, y el panel de
 // depuración, que enseña con una guía dónde quedarán mientras se encuadra un plano con la cámara libre.
 
-import type { GrosorDeFranjas } from '../../dominio/contenido.ts';
+import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
 
 /** Las franjas de siempre: casi una décima del alto cada una, como en el cine. */
 const PROPORCION_DE_LAS_FRANJAS_NORMALES = 0.09;

@@ -2,10 +2,10 @@
 // La aplicación decide dónde está cada cosa (en metros, sobre el plano visto desde arriba);
 // el adaptador decide cómo se ve.
 
-import type { AjustesDeCamara } from '../dominio/contenido.ts';
-import type { Punto, Rectangulo } from '../dominio/geometria.ts';
-import type { GuiaDeDepuracion } from '../dominio/guias-de-depuracion.ts';
-import type { ClaseDeDecorado, Mira } from '../dominio/mundo.ts';
+import type { AjustesDeCamara } from '../dominio/nivel/contenido.ts';
+import type { Punto, Rectangulo } from '../dominio/mundo/geometria.ts';
+import type { GuiaDeDepuracion } from '../dominio/mundo/guias-de-depuracion.ts';
+import type { ClaseDeDecorado, Mira } from '../dominio/mundo/mundo.ts';
 
 /** Una imagen lista para dibujarse: de dónde se descarga y cuánto mide. */
 export interface ImagenDeEscena {

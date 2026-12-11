@@ -5,7 +5,7 @@
 // - `leerConEsquema`: lectura desde dentro de otro esquema, conservando la ruta de cada problema.
 
 import { z } from 'zod';
-import type { Lectura } from '../../dominio/lectura.ts';
+import type { Lectura } from '../../dominio/nivel/lectura.ts';
 
 // Se pasan en cada lectura (`esquema.safeParse(json, { error: MENSAJES_EN_ESPANOL })`) en vez de
 // configurarlos para todo Zod, porque el host puede usar Zod por su cuenta y no debe cambiarle el idioma.

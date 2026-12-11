@@ -9,10 +9,10 @@
 import { CargadorDeArchivos } from './adaptadores/archivos/cargador-de-archivos.ts';
 // Se importa con otro nombre porque la función pública de este archivo también se llama `validarNivel`.
 import { validarNivel as validarNivelConCargador } from './niveles/validar-nivel.ts';
-import type { ResultadoDeValidacion } from './dominio/nivel.ts';
+import type { ResultadoDeValidacion } from './dominio/nivel/nivel.ts';
 
-export { ErrorDeEscenario } from './dominio/error-de-escenario.ts';
-export type { Nivel, ResultadoDeValidacion } from './dominio/nivel.ts';
+export { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
+export type { Nivel, ResultadoDeValidacion } from './dominio/nivel/nivel.ts';
 
 export interface OpcionesDeValidacion {
   /**

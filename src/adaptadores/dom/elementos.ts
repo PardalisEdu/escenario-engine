@@ -1,7 +1,7 @@
 // Ayudas para crear los elementos de la interfaz. Los textos siempre se ponen con `textContent`,
 // que nunca los interpreta como HTML: así un texto de un nivel no puede meter etiquetas en la página.
 
-import type { Idioma } from '../../dominio/idioma.ts';
+import type { Idioma } from '../../dominio/dialogos/idioma.ts';
 
 const ESPACIO_SVG = 'http://www.w3.org/2000/svg';
 

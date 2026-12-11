@@ -2,15 +2,15 @@
 // Los objetos son estrictos: una clave que el motor no conoce es un error, para atrapar errores de dedo.
 
 import { z } from 'zod';
-import { TONO_MAXIMO, TONO_MINIMO, VELOCIDAD_MAXIMA, VELOCIDAD_MINIMA, VOZ_NORMAL } from '../../dominio/ajustes-de-voz.ts';
-import type { AjustesDeVoz } from '../../dominio/ajustes-de-voz.ts';
-import type { Condicion } from '../../dominio/condicion.ts';
+import { TONO_MAXIMO, TONO_MINIMO, VELOCIDAD_MAXIMA, VELOCIDAD_MINIMA, VOZ_NORMAL } from '../../dominio/audio/ajustes-de-voz.ts';
+import type { AjustesDeVoz } from '../../dominio/audio/ajustes-de-voz.ts';
+import type { Condicion } from '../../dominio/estado/condicion.ts';
 import {
   AJUSTES_DEL_MUNDO_POR_DEFECTO,
   GROSORES_DE_FRANJAS,
   PREFIJO_DE_VISTAS,
   VELOCIDAD_DEL_JUGADOR_POR_DEFECTO,
-} from '../../dominio/contenido.ts';
+} from '../../dominio/nivel/contenido.ts';
 import type {
   AjustesDeCamara,
   AjustesDelMundo,
@@ -26,8 +26,8 @@ import type {
   Rama,
   Salida,
   SenalDePendiente,
-} from '../../dominio/contenido.ts';
-import { esObjetoPlano } from '../../dominio/es-objeto-plano.ts';
+} from '../../dominio/nivel/contenido.ts';
+import { esObjetoPlano } from '../../dominio/validacion/es-objeto-plano.ts';
 import { esquemaDeCondicion } from './esquema-de-condicion.ts';
 import { esquemaDeLinea, esquemaDePaso, esquemaDePasosOSecuencia } from './esquema-de-pasos.ts';
 

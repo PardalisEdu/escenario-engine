@@ -6,9 +6,9 @@
 // `revisarLoRecibido` es la puerta: revisa el elemento y las opciones, y es lo que llama `crearEscenario()`.
 
 import { revisarDondeMontar } from './adaptadores/dom/revisar-elemento.ts';
-import { describirValor } from './dominio/describir-valor.ts';
-import { ErrorDeEscenario } from './dominio/error-de-escenario.ts';
-import { esObjetoPlano } from './dominio/es-objeto-plano.ts';
+import { describirValor } from './dominio/validacion/describir-valor.ts';
+import { ErrorDeEscenario } from './dominio/validacion/error-de-escenario.ts';
+import { esObjetoPlano } from './dominio/validacion/es-objeto-plano.ts';
 import type { OpcionesDeEscenario } from './opciones-de-escenario.ts';
 
 /**

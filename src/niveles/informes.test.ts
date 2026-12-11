@@ -1,5 +1,5 @@
 import { expect, test } from 'bun:test';
-import type { Asset, Manifiesto } from '../dominio/manifiesto.ts';
+import type { Asset, Manifiesto } from '../dominio/assets/manifiesto.ts';
 import { redactarInformeDeAssets, redactarInformeDeValidacion } from './informes.ts';
 
 /** Un manifiesto con tantos audios como se pida; al informe solo le importa cuántos assets hay. */

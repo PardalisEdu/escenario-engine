@@ -6,7 +6,7 @@ import { escribirTexto, leerArchivo, listarArchivos } from './adaptadores/archiv
 import { leerConfiguracionDeAssets, redactarManifiesto } from './adaptadores/json/manifiesto-en-json.ts';
 import { generarYEscribirManifiesto } from './niveles/generar-manifiesto.ts';
 import { redactarInformeDeAssets, redactarInformeDeValidacion } from './niveles/informes.ts';
-import { interpretarComando, TEXTO_DE_AYUDA } from './aplicacion/interpretar-comando.ts';
+import { interpretarComando, TEXTO_DE_AYUDA } from './aplicacion/comandos/interpretar-comando.ts';
 import { validarNivel } from './validar.ts';
 import type { OpcionesDeValidacion } from './validar.ts';
 

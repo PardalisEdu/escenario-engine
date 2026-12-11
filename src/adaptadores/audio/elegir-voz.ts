@@ -13,7 +13,7 @@
 // Las voces «de broma» de Apple (Albert, Bad News, Bells, Zarvox…) se descartan: en macOS y en iOS llegan
 // marcadas como en-US y, por orden alfabético, antes que Samantha. Sin esto, Bobby podía hablar con burbujas.
 
-import type { Idioma } from '../../dominio/idioma.ts';
+import type { Idioma } from '../../dominio/dialogos/idioma.ts';
 
 /** Lo que hace falta saber de una voz del dispositivo. `SpeechSynthesisVoice` lo cumple. */
 export interface VozDisponible {

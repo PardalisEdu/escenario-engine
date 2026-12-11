@@ -1,8 +1,8 @@
 // El puerto del audio: voces y sonidos. Nada del juego requiere leer, así que todo lo que se muestra se dice.
 
-import type { AjustesDeVoz } from '../dominio/ajustes-de-voz.ts';
-import type { Idioma } from '../dominio/idioma.ts';
-import type { VolumenesDeAudio } from '../dominio/volumenes.ts';
+import type { AjustesDeVoz } from '../dominio/audio/ajustes-de-voz.ts';
+import type { Idioma } from '../dominio/dialogos/idioma.ts';
+import type { VolumenesDeAudio } from '../dominio/audio/volumenes.ts';
 
 /** Cómo terminó de decirse un texto. */
 export type ResultadoDeDecir =

@@ -1,6 +1,6 @@
 // Panel de depuración falso para las pruebas: la prueba da las órdenes y lee el texto que el motor mostró.
 
-import type { GrosorDeFranjas } from '../../dominio/contenido.ts';
+import type { GrosorDeFranjas } from '../../dominio/nivel/contenido.ts';
 import type { OrdenDeDepuracion, PanelDeDepuracion } from '../../puertos/panel-de-depuracion.ts';
 
 export class PanelDeDepuracionDeMemoria implements PanelDeDepuracion {

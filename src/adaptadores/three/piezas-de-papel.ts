@@ -11,8 +11,8 @@
 
 import { CircleGeometry, DoubleSide, Mesh, MeshBasicMaterial, PlaneGeometry } from 'three';
 import type { Object3D, Texture } from 'three';
-import { centroDeRectangulo } from '../../dominio/geometria.ts';
-import type { Punto, Rectangulo } from '../../dominio/geometria.ts';
+import { centroDeRectangulo } from '../../dominio/mundo/geometria.ts';
+import type { Punto, Rectangulo } from '../../dominio/mundo/geometria.ts';
 import type { DecoradoDeEscena } from '../../puertos/escenario.ts';
 
 /**

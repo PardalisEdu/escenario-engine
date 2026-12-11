@@ -7,7 +7,7 @@
 
 import type { LugarEnPantalla } from '../../puertos/escenario.ts';
 import type { GloboPorMostrar } from '../../puertos/interfaz.ts';
-import { otroIdioma } from '../../dominio/idioma.ts';
+import { otroIdioma } from '../../dominio/dialogos/idioma.ts';
 import { crearConTexto, crearEnIdioma, crearOculto } from './elementos.ts';
 
 /** Separación entre el globo y la cabeza de quien habla, y entre el globo y la orilla del juego. */

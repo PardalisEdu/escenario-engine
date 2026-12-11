@@ -38,7 +38,8 @@ const EXPRESION_DE_LINEA_DE_COMENTARIO = /^[ \t]*\/\/.*$/gm;
 
 /**
  * Dice a qué capa pertenece un archivo según su ruta dentro de `src/`.
- * Ejemplos: `dominio/estado.ts` → `dominio`; `adaptadores/three/piso.ts` → `adaptadores/three`; `crear.ts` → `raiz`.
+ * Ejemplos: `dominio/estado/estado.ts` → `dominio`; `adaptadores/three/piso.ts` → `adaptadores/three`;
+ * `crear.ts` → `raiz`.
  */
 function capaDe(rutaEnSrc: string): string {
   const partes = rutaEnSrc.split('/');
@@ -143,10 +144,10 @@ test('todos los archivos de src/ respetan las reglas de dependencia', () => {
 // Las pruebas siguientes comprueban que la revisión de verdad detecta cada falta.
 
 test('el dominio no puede importar de otra capa', () => {
-  const problemas = revisarArchivo('dominio/nivel.ts', `import type { Reloj } from '../puertos/reloj.ts';`);
+  const problemas = revisarArchivo('dominio/nivel/nivel.ts', `import type { Reloj } from '../../puertos/reloj.ts';`);
 
   expect(problemas).toEqual([
-    'dominio/nivel.ts: importa puertos/reloj.ts, pero la capa dominio solo puede importar de dominio',
+    'dominio/nivel/nivel.ts: importa puertos/reloj.ts, pero la capa dominio solo puede importar de dominio',
   ]);
 });
 
@@ -158,20 +159,21 @@ test('el dominio no puede importar paquetes', () => {
 
 test('la aplicación no puede importar un adaptador', () => {
   const problemas = revisarArchivo(
-    'aplicacion/cargar-nivel.ts',
-    `import { EscenarioDeThree } from '../adaptadores/three/escenario-de-three.ts';`,
+    'aplicacion/nivel/jugar-nivel.ts',
+    `import { EscenarioDeThree } from '../../adaptadores/three/escenario-de-three.ts';`,
   );
 
   expect(problemas).toEqual([
-    'aplicacion/cargar-nivel.ts: importa adaptadores/three/escenario-de-three.ts, ' +
+    'aplicacion/nivel/jugar-nivel.ts: importa adaptadores/three/escenario-de-three.ts, ' +
       'pero la capa aplicacion solo puede importar de dominio, puertos, aplicacion',
   ]);
 });
 
 test('una prueba de la aplicación sí puede usar los adaptadores de memoria', () => {
   const problemas = revisarArchivo(
-    'aplicacion/cargar-nivel.test.ts',
-    `import { test } from 'bun:test';\nimport { RelojDeMemoria } from '../adaptadores/memoria/reloj-de-memoria.ts';`,
+    'aplicacion/nivel/jugar-nivel.test.ts',
+    `import { test } from 'bun:test';
+import { RelojDeMemoria } from '../../adaptadores/memoria/reloj-de-memoria.ts';`,
   );
 
   expect(problemas).toEqual([]);

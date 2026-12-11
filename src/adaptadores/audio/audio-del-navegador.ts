@@ -9,8 +9,8 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador con sonido.
 
-import type { CanalDeAudio, VolumenesDeAudio } from '../../dominio/volumenes.ts';
-import { VOLUMENES_POR_DEFECTO, volumenDelCanal } from '../../dominio/volumenes.ts';
+import type { CanalDeAudio, VolumenesDeAudio } from '../../dominio/audio/volumenes.ts';
+import { VOLUMENES_POR_DEFECTO, volumenDelCanal } from '../../dominio/audio/volumenes.ts';
 import type { Audio, FrasePorDecir, OpcionesDeSonido, ResultadoDeDecir } from '../../puertos/audio.ts';
 import { VozSintetizada } from './voz-sintetizada.ts';
 
