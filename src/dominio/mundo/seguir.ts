@@ -7,6 +7,7 @@
 // Su lugar está a un lado del otro y **un poco atrás** (más lejos de la cámara, con `y` menor). Así, al caminar
 // de lado, no queda delante del jugador tapándolo: el dibujo de quien sigue queda detrás del suyo.
 
+import { acercarse } from './caminar.ts';
 import { distanciaEntre } from './geometria.ts';
 import type { Punto } from './geometria.ts';
 import { esCaminable } from './terreno.ts';
@@ -88,16 +89,5 @@ export function lugarParaSeguir(
   for (const candidato of candidatos) {
     if (esCaminable(candidato, terreno)) return candidato;
   }
-  return puntoADistanciaDesde(posicionDelOtro, posicion, distanciaEnMetros);
-}
-
-/** El punto que queda a `distanciaEnMetros` de `centro`, en la línea que va hacia `haciaDonde`. */
-function puntoADistanciaDesde(centro: Punto, haciaDonde: Punto, distanciaEnMetros: number): Punto {
-  const distancia = distanciaEntre(centro, haciaDonde);
-  if (distancia <= distanciaEnMetros) return haciaDonde;
-  const proporcion = distanciaEnMetros / distancia;
-  return {
-    x: centro.x + (haciaDonde.x - centro.x) * proporcion,
-    y: centro.y + (haciaDonde.y - centro.y) * proporcion,
-  };
+  return acercarse(posicionDelOtro, posicion, distanciaEnMetros);
 }

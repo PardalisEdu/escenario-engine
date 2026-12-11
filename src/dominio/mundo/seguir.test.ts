@@ -41,3 +41,13 @@ test('si atrás no se puede pisar, se queda a la misma altura del otro', () => {
 
   expect(lugar).toEqual({ x: 4, y: 0.1 });
 });
+
+test('en un pasillo sin espacio a los lados, conserva la distancia desde donde viene', () => {
+  const pasillo: Terreno = {
+    pisos: [[{ x: 4.75, y: 0 }, { x: 5.25, y: 0 }, { x: 5.25, y: 4 }, { x: 4.75, y: 4 }]],
+    obstaculos: [],
+  };
+  const manera = { distanciaEnMetros: 1, lado: -1 } as const;
+  expect(lugarParaSeguir({ x: 5, y: 4 }, JUGADOR, manera, pasillo)).toEqual({ x: 5, y: 3 });
+  expect(lugarParaSeguir({ x: 5, y: 2.5 }, JUGADOR, manera, pasillo)).toEqual({ x: 5, y: 2.5 });
+});
