@@ -62,6 +62,7 @@ const OPCIONES_QUE_EXISTEN: Readonly<Record<keyof OpcionesDeEscenario, true>> = 
   alCargar: true,
   senal: true,
   depurar: true,
+  proveedorDeVoz: true,
 };
 
 export function revisarOpciones(opciones: unknown): RevisionDeOpciones {
@@ -175,6 +176,14 @@ function revisarAjustes(opciones: Record<string, unknown>, errores: string[]): v
   };
   const { idioma, iniciarCon, origenesPermitidos, raizDeAssets, alCargar, senal } = opciones;
 
+  const proveedor = opciones.proveedorDeVoz;
+  if (proveedor !== undefined && proveedor !== 'navegador') {
+    if (!esObjetoPlano(proveedor) || typeof proveedor.decir !== 'function') {
+      anotar('proveedorDeVoz', '"navegador" o un objeto con un método decir');
+    } else if (proveedor.destruir !== undefined && typeof proveedor.destruir !== 'function') {
+      errores.push(`opciones.proveedorDeVoz.destruir: debe ser una función; llegó ${describirValor(proveedor.destruir)}`);
+    }
+  }
   if (idioma !== undefined && idioma !== 'es' && idioma !== 'en') {
     anotar('idioma', '"es" o "en"');
   }

@@ -163,6 +163,18 @@ test('una opción que no existe solo se advierte, y el mensaje lista las que sí
   expect(revision.advertencias).toEqual([
     'opciones.minijuego: esa opción no existe y se ignora; las opciones son: niveles, nivel, minijuegos, ' +
       'cinematicas, partida, raizDeAssets, origenesPermitidos, idioma, iniciarCon, proyeccion, pausarAlOcultar, ' +
-      'alCargar, senal, depurar',
+      'alCargar, senal, depurar, proveedorDeVoz',
+  ]);
+});
+
+test('la voz acepta el navegador o un proveedor con sus métodos', () => {
+  const nivel = 'casa';
+  expect(revisarOpciones({ nivel, proveedorDeVoz: 'navegador' })).toEqual(SIN_PROBLEMAS);
+  expect(revisarOpciones({ nivel, proveedorDeVoz: { decir() {} } })).toEqual(SIN_PROBLEMAS);
+  expect(revisarOpciones({ nivel, proveedorDeVoz: {} }).errores).toEqual([
+    'opciones.proveedorDeVoz: debe ser "navegador" o un objeto con un método decir; llegó un objeto',
+  ]);
+  expect(revisarOpciones({ nivel, proveedorDeVoz: { decir() {}, destruir: 1 } }).errores).toEqual([
+    'opciones.proveedorDeVoz.destruir: debe ser una función; llegó 1',
   ]);
 });

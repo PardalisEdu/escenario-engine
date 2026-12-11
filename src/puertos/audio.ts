@@ -8,15 +8,33 @@ import type { VolumenesDeAudio } from '#escenario/dominio/audio/volumenes';
 export type ResultadoDeDecir =
   /** Se oyó, con la voz grabada o con la sintetizada (o se canceló a media voz). */
   | 'dicho'
-  /** No se pudo decir de ninguna forma: el dispositivo no tiene voz sintetizada. */
+  /** No se pudo decir de ninguna forma: no hay una voz disponible. */
   | 'sin_voz';
+
+/** Una frase para la voz sintetizada. */
+export interface FraseSintetizada {
+  readonly texto: string;
+  readonly idioma: Idioma;
+  /** `undefined` = la voz normal. */
+  readonly voz: AjustesDeVoz | undefined;
+  /** De 0 a 1. */
+  readonly volumen: number;
+}
+
+/** Voz que usa el juego cuando falta la grabación o falla su reproducción. */
+export interface ProveedorDeVoz {
+  /** Termina al acabar la frase. Al abortarse la señal, calla y termina. */
+  decir(frase: FraseSintetizada, senal: AbortSignal): Promise<ResultadoDeDecir>;
+  /** Libera los recursos de esta instancia al destruir el juego. */
+  destruir?(): void;
+}
 
 /** Algo que se va a decir en voz alta. */
 export interface FrasePorDecir {
   readonly texto: string;
   /** En qué idioma está el texto: decide el acento de la voz sintetizada. */
   readonly idioma: Idioma;
-  /** Dirección completa de la voz grabada. `undefined` = no hay grabación: se usa voz sintetizada. */
+  /** Dirección completa de la voz grabada. `undefined` = no hay grabación: se usa el proveedor de voz si está configurado. */
   readonly direccionDeLaVoz?: string;
   /** Tono y velocidad de la voz sintetizada, si quien habla tiene los suyos. `undefined` = la voz normal. */
   readonly voz?: AjustesDeVoz;
@@ -36,7 +54,7 @@ export interface OpcionesDeSonido {
 export interface Audio {
   /**
    * Dice una frase en voz alta. Usa la voz grabada si la frase trae su dirección; si no la trae, o si
-   * no se puede reproducir, usa la voz sintetizada del dispositivo.
+   * no se puede reproducir, usa el proveedor de voz si está configurado.
    * La promesa termina cuando acaba de hablar, o en cuanto `senal` se dispara (y entonces se calla).
    */
   decir(frase: FrasePorDecir, senal: AbortSignal): Promise<ResultadoDeDecir>;

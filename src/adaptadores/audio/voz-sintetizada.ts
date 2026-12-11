@@ -7,26 +7,15 @@
 //
 // Se verifica a mano en la demo; no tiene pruebas automáticas porque necesita un navegador con voz.
 
-import type { AjustesDeVoz } from '#escenario/dominio/audio/ajustes-de-voz';
 import { VOZ_NORMAL } from '#escenario/dominio/audio/ajustes-de-voz';
 import type { Idioma } from '#escenario/dominio/dialogos/idioma';
-import type { ResultadoDeDecir } from '#escenario/puertos/audio';
+import type { FraseSintetizada, ProveedorDeVoz, ResultadoDeDecir } from '#escenario/puertos/audio';
 import { elegirVoz, etiquetaDeIdioma } from './elegir-voz.ts';
 
 /** Con qué acento habla la voz sintetizada en cada idioma, si el dispositivo no tiene una voz de ese idioma. */
 const ACENTO_POR_IDIOMA: Readonly<Record<Idioma, string>> = { es: 'es-MX', en: 'en-US' };
 
-/** Una frase para la voz sintetizada. */
-export interface FraseSintetizada {
-  readonly texto: string;
-  readonly idioma: Idioma;
-  /** `undefined` = la voz normal. */
-  readonly voz: AjustesDeVoz | undefined;
-  /** De 0 a 1. */
-  readonly volumen: number;
-}
-
-export class VozSintetizada {
+export class VozSintetizada implements ProveedorDeVoz {
   /** Las voces del dispositivo. Vacía mientras el navegador no las entrega. */
   private voces: readonly SpeechSynthesisVoice[] = [];
   /**
