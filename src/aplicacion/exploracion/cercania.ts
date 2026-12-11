@@ -27,7 +27,6 @@ export interface PiezasDeCercania {
 
 export class Cercania {
   private readonly piezas: PiezasDeCercania;
-  private estaElAvisoEnPantalla = false;
   /** Lo que tenía a la mano en el último cuadro, con el aviso encima. `undefined` = nada. */
   private cercanoConAviso: Interactuable | undefined;
 
@@ -59,11 +58,10 @@ export class Cercania {
       this.ocultar();
       return;
     }
-    this.cercanoConAviso = cercano;
-    if (!this.estaElAvisoEnPantalla) {
+    if (this.cercanoConAviso === undefined) {
       this.piezas.interfaz.mostrarAviso();
-      this.estaElAvisoEnPantalla = true;
     }
+    this.cercanoConAviso = cercano;
     this.piezas.interfaz.apuntarAviso(lugar);
   }
 
@@ -73,11 +71,9 @@ export class Cercania {
   }
 
   ocultar(): void {
+    if (this.cercanoConAviso === undefined) return;
     this.cercanoConAviso = undefined;
-    if (this.estaElAvisoEnPantalla) {
-      this.piezas.interfaz.ocultarAviso();
-      this.estaElAvisoEnPantalla = false;
-    }
+    this.piezas.interfaz.ocultarAviso();
   }
 
   /** Los personajes con diálogo (donde estén ahora) y los objetos del decorado que se pueden usar. */
